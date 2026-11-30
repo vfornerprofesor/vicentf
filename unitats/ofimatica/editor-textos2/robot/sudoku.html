@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ca">
+
+<head>
+    <base href="../../../../">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>R0-B0T · Sudoku del DOCUMENT 6</title>
+    <link rel="icon" type="image/x-icon" href="assets/icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --fons: #07100d;
+            --vora: #1f4a3c;
+            --verd: #39ff9e;
+            --roig: #ff4f6d;
+            --text: #cfeee2;
+            --text-suau: #7fa898;
+            --paper: #fbfaf5;
+            --tinta: #1d2522;
+            --linia: #a9b4e6;
+            --linia-gruixa: #2b4fc9;
+            --quadre: #e3f2f1;
+            --usuari: #1f5fd1;
+            --mono: 'Share Tech Mono', ui-monospace, 'DejaVu Sans Mono', monospace;
+            --cos: 'Nunito', 'Segoe UI', system-ui, sans-serif;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: var(--cos);
+            color: var(--text);
+            background:
+                radial-gradient(ellipse at 50% -10%, rgba(57, 255, 158, .10), transparent 60%),
+                repeating-linear-gradient(0deg, rgba(57, 255, 158, .035) 0 1px, transparent 1px 40px),
+                repeating-linear-gradient(90deg, rgba(57, 255, 158, .035) 0 1px, transparent 1px 40px),
+                var(--fons);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 12px 40px;
+        }
+
+        h1 {
+            font-family: var(--mono);
+            color: var(--verd);
+            font-size: 1.5rem;
+            margin: 0 0 4px;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .subtitol {
+            margin: 0 0 18px;
+            color: var(--text-suau);
+            text-align: center;
+            max-width: 520px;
+        }
+
+        /* Tauler amb els números de fila i columna al voltant */
+        .marc {
+            display: grid;
+            grid-template-columns: 24px auto;
+            grid-template-rows: 24px auto;
+        }
+
+        .etiquetes-col {
+            grid-column: 2;
+            display: grid;
+            grid-template-columns: repeat(9, 1fr);
+        }
+
+        .etiquetes-fila {
+            grid-row: 2;
+            display: grid;
+            grid-template-rows: repeat(9, 1fr);
+        }
+
+        .etiquetes-col span,
+        .etiquetes-fila span {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--mono);
+            font-size: .85rem;
+            color: var(--text-suau);
+        }
+
+        .tauler {
+            grid-column: 2;
+            grid-row: 2;
+            display: grid;
+            grid-template-columns: repeat(9, var(--mida));
+            grid-template-rows: repeat(9, var(--mida));
+            --mida: min(48px, calc((100vw - 60px) / 9));
+            background: var(--paper);
+            border: 3px solid var(--linia-gruixa);
+            border-radius: 4px;
+            box-shadow: 0 0 24px rgba(57, 255, 158, .15);
+        }
+
+        .cela {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-right: 1px solid var(--linia);
+            border-bottom: 1px solid var(--linia);
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: calc(var(--mida) * .55);
+            color: var(--tinta);
+            background: var(--paper);
+            cursor: pointer;
+            user-select: none;
+            transition: background-color .25s;
+        }
+
+        .cela.ombra { background: var(--quadre); }
+        .cela.dreta-gruixa { border-right: 2px solid var(--linia-gruixa); }
+        .cela.baix-gruixa { border-bottom: 2px solid var(--linia-gruixa); }
+        .cela.col-9 { border-right: none; }
+        .cela.fila-9 { border-bottom: none; }
+
+        .cela.donada { cursor: default; font-weight: bold; }
+        .cela.usuari { color: var(--usuari); }
+
+        .cela.mateix-grup { background: #fff6c9; }
+        .cela.mateix-grup.ombra { background: #f3ecc0; }
+        .cela.mateix-numero { background: #ffe58a; }
+        .cela.seleccionada { background: #ffd34f !important; }
+
+        .cela.be { background: #8ef0b4 !important; color: #0b5a2c; }
+        .cela.mal { background: #ff9aa9 !important; color: #8a0f22; }
+
+        /* Teclat numèric (útil en mòbil i tauleta) */
+        .teclat {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin-top: 18px;
+            width: min(100%, 460px);
+        }
+
+        button {
+            font-family: var(--mono);
+            font-size: 1.15rem;
+            padding: 10px 0;
+            border-radius: 8px;
+            border: 1px solid var(--vora);
+            background: #0d1a16;
+            color: var(--text);
+            cursor: pointer;
+        }
+
+        button:hover { border-color: var(--verd); color: var(--verd); }
+
+        .accions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .accions button { padding: 10px 18px; font-size: 1rem; }
+
+        #comprova {
+            background: var(--verd);
+            color: var(--fons);
+            border-color: var(--verd);
+            font-weight: bold;
+        }
+
+        #comprova:hover { filter: brightness(1.1); }
+
+        #esborra-tot.confirma { border-color: var(--roig); color: var(--roig); }
+
+        .missatge {
+            min-height: 1.5em;
+            margin: 14px 0 0;
+            font-family: var(--mono);
+            text-align: center;
+            max-width: 520px;
+        }
+
+        .missatge.ok { color: var(--verd); }
+        .missatge.ko { color: var(--roig); }
+
+        .ajuda {
+            margin-top: 22px;
+            max-width: 520px;
+            font-size: .9rem;
+            color: var(--text-suau);
+        }
+
+        .ajuda ul { padding-left: 20px; }
+    </style>
+</head>
+
+<body>
+    <h1>SUDOKU · DOCUMENT 6</h1>
+    <p class="subtitol">Fes clic en una casella buida i escriu un número. El que escrius es guarda en aquest navegador: pots tancar la pàgina i continuar després.</p>
+
+    <div class="marc">
+        <div class="etiquetes-col" id="etiquetes-col" aria-hidden="true"></div>
+        <div class="etiquetes-fila" id="etiquetes-fila" aria-hidden="true"></div>
+        <div class="tauler" id="tauler" role="grid" aria-label="Sudoku"></div>
+    </div>
+
+    <div class="teclat" id="teclat" aria-label="Teclat numèric"></div>
+
+    <div class="accions">
+        <button type="button" id="comprova">Comprova</button>
+        <button type="button" id="esborra-tot">Esborra-ho tot</button>
+    </div>
+
+    <p class="missatge" id="missatge" aria-live="polite"></p>
+
+    <div class="ajuda">
+        <ul>
+            <li>En cada fila, en cada columna i en cada quadre de 3×3 han d'estar els números de l'1 al 9, sense repetir-se.</li>
+            <li><strong>Comprova</strong> pinta durant 10 segons en <span style="color:#8ef0b4">verd</span> els números que has posat bé i en <span style="color:#ff9aa9">roig</span> els que estan malament.</li>
+            <li>Per a esborrar un número: tecla <strong>Supr</strong> o <strong>Retrocés</strong>, o el botó <strong>⌫</strong>. Amb les fletxes del teclat et pots moure pel tauler.</li>
+            <li>Les files es compten de dalt a baix i les columnes d'esquerra a dreta (els números grisos del voltant).</li>
+        </ul>
+    </div>
+
+    <script>
+        (function () {
+            // Sudoku del DOCUMENT 6 (el mateix que la imatge sudoku.png), fila a fila; 0 = buida.
+            var INICI = '068007000003501002900030104600710400350000006000360200041050020000008740200104090';
+            var CLAU = 'r0b0t-sudoku-doc6';
+            var SEGONS_COMPROVA = 10;
+
+            var donades = INICI.split('').map(Number);
+            var valors = carrega();
+            var solucio = resol(donades.slice());
+            var seleccionada = -1;
+            var temporitzador = null;
+
+            var tauler = document.getElementById('tauler');
+            var missatge = document.getElementById('missatge');
+            var celes = [];
+
+            // ---------- Estat guardat ----------
+            function carrega() {
+                try {
+                    var v = JSON.parse(localStorage.getItem(CLAU));
+                    if (Array.isArray(v) && v.length === 81) {
+                        // mai es poden sobreescriure les donades
+                        return v.map(function (x, i) { return donades[i] || (x >= 1 && x <= 9 ? x : 0); });
+                    }
+                } catch (e) { /* res */ }
+                return donades.slice();
+            }
+
+            function guarda() {
+                try { localStorage.setItem(CLAU, JSON.stringify(valors)); } catch (e) { /* res */ }
+            }
+
+            // ---------- Solucionador (la solució no està escrita enlloc) ----------
+            function possible(g, i, v) {
+                var r = Math.floor(i / 9), c = i % 9;
+                for (var k = 0; k < 9; k++) {
+                    if (g[r * 9 + k] === v || g[k * 9 + c] === v) return false;
+                }
+                var br = r - r % 3, bc = c - c % 3;
+                for (var a = 0; a < 3; a++) {
+                    for (var b = 0; b < 3; b++) {
+                        if (g[(br + a) * 9 + bc + b] === v) return false;
+                    }
+                }
+                return true;
+            }
+
+            function resol(g) {
+                var i = g.indexOf(0);
+                if (i === -1) return g;
+                for (var v = 1; v <= 9; v++) {
+                    if (possible(g, i, v)) {
+                        g[i] = v;
+                        if (resol(g)) return g;
+                        g[i] = 0;
+                    }
+                }
+                return null;
+            }
+
+            // ---------- Construcció del tauler ----------
+            for (var n = 1; n <= 9; n++) {
+                var sc = document.createElement('span');
+                sc.textContent = n;
+                document.getElementById('etiquetes-col').appendChild(sc);
+                var sf = document.createElement('span');
+                sf.textContent = n;
+                document.getElementById('etiquetes-fila').appendChild(sf);
+            }
+
+            for (var i = 0; i < 81; i++) {
+                var r = Math.floor(i / 9), c = i % 9;
+                var d = document.createElement('div');
+                d.className = 'cela';
+                d.setAttribute('role', 'gridcell');
+                d.dataset.i = i;
+                // quadres alterns ombrejats, com en la imatge
+                if ((Math.floor(r / 3) + Math.floor(c / 3)) % 2 === 1) d.classList.add('ombra');
+                if (c === 2 || c === 5) d.classList.add('dreta-gruixa');
+                if (r === 2 || r === 5) d.classList.add('baix-gruixa');
+                if (c === 8) d.classList.add('col-9');
+                if (r === 8) d.classList.add('fila-9');
+                if (donades[i]) d.classList.add('donada');
+                d.addEventListener('click', function () { selecciona(Number(this.dataset.i)); });
+                tauler.appendChild(d);
+                celes.push(d);
+            }
+
+            var teclat = document.getElementById('teclat');
+            ['1', '2', '3', '4', '5', '6', '7', '8', '9', '⌫'].forEach(function (t) {
+                var b = document.createElement('button');
+                b.type = 'button';
+                b.textContent = t;
+                b.setAttribute('aria-label', t === '⌫' ? 'Esborra' : 'Número ' + t);
+                b.addEventListener('click', function () { escriu(t === '⌫' ? 0 : Number(t)); });
+                teclat.appendChild(b);
+            });
+
+            // ---------- Interacció ----------
+            function pinta() {
+                var sr = Math.floor(seleccionada / 9), sc = seleccionada % 9;
+                var sv = seleccionada >= 0 ? valors[seleccionada] : 0;
+                celes.forEach(function (d, i) {
+                    var r = Math.floor(i / 9), c = i % 9;
+                    d.textContent = valors[i] || '';
+                    d.classList.toggle('usuari', !donades[i] && valors[i] > 0);
+                    d.classList.toggle('seleccionada', i === seleccionada);
+                    var grup = seleccionada >= 0 && (r === sr || c === sc ||
+                        (Math.floor(r / 3) === Math.floor(sr / 3) && Math.floor(c / 3) === Math.floor(sc / 3)));
+                    d.classList.toggle('mateix-grup', grup && i !== seleccionada);
+                    d.classList.toggle('mateix-numero', sv > 0 && valors[i] === sv && i !== seleccionada);
+                    d.setAttribute('aria-label', 'Fila ' + (r + 1) + ', columna ' + (c + 1) + (valors[i] ? ': ' + valors[i] : ': buida'));
+                });
+            }
+
+            function selecciona(i) {
+                seleccionada = i;
+                pinta();
+            }
+
+            function escriu(v) {
+                if (seleccionada < 0) {
+                    mostra('Primer fes clic en una casella buida.', '');
+                    return;
+                }
+                if (donades[seleccionada]) {
+                    mostra('Aquest número ja ve donat: no el pots canviar.', '');
+                    return;
+                }
+                valors[seleccionada] = v;
+                guarda();
+                pinta();
+                if (valors.indexOf(0) === -1) comprova();
+                else mostra('', '');
+            }
+
+            document.addEventListener('keydown', function (e) {
+                if (e.ctrlKey || e.metaKey || e.altKey) return;
+                if (/^[1-9]$/.test(e.key)) { escriu(Number(e.key)); e.preventDefault(); return; }
+                if (e.key === 'Backspace' || e.key === 'Delete' || e.key === '0') { escriu(0); e.preventDefault(); return; }
+                var mou = { ArrowUp: -9, ArrowDown: 9, ArrowLeft: -1, ArrowRight: 1 }[e.key];
+                if (mou !== undefined) {
+                    e.preventDefault();
+                    if (seleccionada < 0) { selecciona(0); return; }
+                    var r = Math.floor(seleccionada / 9), c = seleccionada % 9;
+                    if (mou === -9 && r > 0) r--;
+                    if (mou === 9 && r < 8) r++;
+                    if (mou === -1 && c > 0) c--;
+                    if (mou === 1 && c < 8) c++;
+                    selecciona(r * 9 + c);
+                }
+            });
+
+            function mostra(text, tipus) {
+                missatge.textContent = text;
+                missatge.className = 'missatge' + (tipus ? ' ' + tipus : '');
+            }
+
+            function comprova() {
+                if (!solucio) return;
+                clearTimeout(temporitzador);
+                // sense selecció, perquè els colors es vegen bé
+                seleccionada = -1;
+                pinta();
+                var be = 0, mal = 0;
+                celes.forEach(function (d, i) {
+                    d.classList.remove('be', 'mal');
+                    if (donades[i] || !valors[i]) return;
+                    if (valors[i] === solucio[i]) { d.classList.add('be'); be++; }
+                    else { d.classList.add('mal'); mal++; }
+                });
+                var buides = valors.filter(function (v) { return v === 0; }).length;
+                if (be + mal === 0) {
+                    mostra('Encara no has posat cap número.', '');
+                } else if (mal === 0 && buides === 0) {
+                    mostra('SUDOKU RESOLT! Ara busca els números de les cel·les que demanen les instruccions.', 'ok');
+                } else if (mal === 0) {
+                    mostra('Tots els números que has posat estan bé (' + be + '). Et queden ' + buides + ' caselles.', 'ok');
+                } else {
+                    mostra(be + ' bé i ' + mal + ' malament. Canvia els rojos.', 'ko');
+                }
+                temporitzador = setTimeout(function () {
+                    celes.forEach(function (d) { d.classList.remove('be', 'mal'); });
+                }, SEGONS_COMPROVA * 1000);
+            }
+
+            document.getElementById('comprova').addEventListener('click', comprova);
+
+            // Esborra-ho tot: cal fer clic dues vegades (sense finestres emergents)
+            var esborra = document.getElementById('esborra-tot');
+            var esperaConfirma = null;
+            esborra.addEventListener('click', function () {
+                if (!esborra.classList.contains('confirma')) {
+                    esborra.classList.add('confirma');
+                    esborra.textContent = 'Segur? Torna a fer clic';
+                    esperaConfirma = setTimeout(function () {
+                        esborra.classList.remove('confirma');
+                        esborra.textContent = 'Esborra-ho tot';
+                    }, 4000);
+                    return;
+                }
+                clearTimeout(esperaConfirma);
+                esborra.classList.remove('confirma');
+                esborra.textContent = 'Esborra-ho tot';
+                valors = donades.slice();
+                guarda();
+                celes.forEach(function (d) { d.classList.remove('be', 'mal'); });
+                pinta();
+                mostra('Tauler esborrat.', '');
+            });
+
+            pinta();
+        })();
+    </script>
+</body>
+
+</html>
