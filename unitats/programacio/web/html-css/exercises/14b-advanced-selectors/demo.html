@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: advanced selectors</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        /* =========================================================
+           Page frame (only to make the demo look tidy)
+           ========================================================= */
+        body {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f5f5f5;
+            color: #333333;
+            line-height: 1.5;
+        }
+
+        h1,
+        h2 {
+            color: #6d5fb3;
+        }
+
+        section {
+            background-color: white;
+            padding: 10px 25px 20px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+        }
+
+        .try {
+            background-color: #fff3b0;
+            padding: 8px 12px;
+            border-left: 5px solid #ffd166;
+        }
+
+        /* =========================================================
+           1. CHILD SELECTOR  >  : only the direct children
+           ========================================================= */
+        .family > p {
+            border-left: 4px solid #6d5fb3;
+            padding-left: 10px;
+        }
+
+        .inner {
+            background-color: #f4f1fb;
+            padding: 5px 15px;
+        }
+
+        /* =========================================================
+           2. ADJACENT SIBLING  +  : the one RIGHT AFTER
+           ========================================================= */
+        .date + p {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .date {
+            color: #888888;
+            font-size: 0.85rem;
+            margin-bottom: 0;
+        }
+
+        /* =========================================================
+           3. GENERAL SIBLING  ~  : ALL the ones after
+           ========================================================= */
+        .warning ~ p {
+            font-style: italic;
+            color: #e07a5f;
+        }
+
+        .warning {
+            font-weight: bold;
+            color: #c0392b;
+        }
+
+        /* =========================================================
+           4. POSITION: :first-child, :last-child, :nth-child()
+           ========================================================= */
+        .steps li:first-child {
+            font-weight: bold;
+        }
+
+        .steps li:last-child {
+            color: #6d5fb3;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background-color: #6d5fb3;
+            color: white;
+        }
+
+        th,
+        td {
+            padding: 10px;
+            text-align: left;
+        }
+
+        tbody tr:nth-child(even) {      /* 2, 4, 6... (odd = 1, 3, 5...) */
+            background-color: #f4f1fb;
+        }
+
+        tbody tr:first-child {
+            font-weight: bold;
+            color: #b8860b;
+        }
+
+        /* =========================================================
+           5. ATTRIBUTE SELECTORS  [ ]
+           ========================================================= */
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            display: block;
+            width: 100%;
+            padding: 8px;
+            margin: 4px 0 14px;
+            border: 1px solid #c9c1ec;
+            border-radius: 6px;
+        }
+
+        a[href^="https"] {              /* the href STARTS WITH https */
+            font-style: italic;
+            color: #e07a5f;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        button {
+            background-color: #6d5fb3;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* =========================================================
+           6. :focus : the field where you are writing now
+           ========================================================= */
+        input:focus,
+        textarea:focus {
+            border-color: #6d5fb3;
+            background-color: #fbfaff;
+        }
+
+        /* =========================================================
+           7. :not() : everything EXCEPT
+           ========================================================= */
+        .card {
+            padding: 10px 15px;
+            margin-bottom: 10px;
+            background-color: #fafafa;
+        }
+
+        .card:not(.featured) {
+            border-left: 6px solid #c9c1ec;
+        }
+
+        .featured {
+            border-left: 6px solid #ffd166;
+        }
+
+        /* =========================================================
+           8. PSEUDO-ELEMENT ::first-letter (two colons)
+           ========================================================= */
+        .featured p::first-letter {
+            font-size: 2rem;
+            color: #6d5fb3;
+        }
+
+        /* =========================================================
+           9. THE CASCADE: same specificity, the LAST one wins
+           ========================================================= */
+        .cascade p {
+            color: orange;
+        }
+
+        .cascade p {
+            color: #2e7d32;    /* this one wins: it comes later */
+        }
+
+        .cascade .special {
+            color: #c0392b;    /* a class is stronger than a tag, even if it comes before */
+        }
+
+        .cascade p.special {
+            /* (empty on purpose: write a colour here and see who wins) */
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Advanced selectors</h1>
+    <p>Open this file in the browser and in the editor at the same time. Change a value in the CSS, save and reload (F5).</p>
+    <p>In this demo the HTML has almost no classes: the selectors do all the work.</p>
+
+    <!-- ===================================================== -->
+    <section>
+        <h2>1. Child selector &gt;</h2>
+        <div class="family">
+            <p>I am a direct child of <code>.family</code>: I have the purple line.</p>
+            <p>Me too.</p>
+            <div class="inner">
+                <p>I am inside <code>.inner</code>, so I am a grandchild: no line for me.</p>
+            </div>
+        </div>
+        <p class="try">Try it: change <code>.family &gt; p</code> to <code>.family p</code> (a space). Now the grandchild has the line too.</p>
+    </section>
+
+    <!-- ===================================================== -->
+    <section>
+        <h2>2. Adjacent sibling +</h2>
+        <p class="date">25 November 2026</p>
+        <p>I am the paragraph right after the date: big and bold.</p>
+        <p>I am the second paragraph after the date: normal.</p>
+    </section>
+
+    <!-- ===================================================== -->
+    <section>
+        <h2>3. General sibling ~</h2>
+        <div>
+            <p>I am before the warning: normal.</p>
+            <p class="warning">Warning!</p>
+            <p>I am after the warning: italic.</p>
+            <p>Me too: italic.</p>
+        </div>
+        <p class="try">Try it: change <code>~</code> to <code>+</code>. How many paragraphs change now?</p>
+    </section>
+
+    <!-- ===================================================== -->
+    <section>
+        <h2>4. Position: :first-child, :last-child, :nth-child()</h2>
+        <ol class="steps">
+            <li>Turn on the computer (first: bold)</li>
+            <li>Open the editor</li>
+            <li>Write the code</li>
+            <li>Save and reload (last: purple)</li>
+        </ol>
+
+        <table>
+            <thead>
+                <tr><th>Position</th><th>Team</th><th>Points</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>1</td><td>Betxí FC</td><td>30</td></tr>
+                <tr><td>2</td><td>Onda CF</td><td>27</td></tr>
+                <tr><td>3</td><td>Vila-real B</td><td>25</td></tr>
+                <tr><td>4</td><td>Nules CF</td><td>21</td></tr>
+                <tr><td>5</td><td>Borriana CF</td><td>18</td></tr>
+                <tr><td>6</td><td>Alcora CF</td><td>12</td></tr>
+            </tbody>
+        </table>
+        <p class="try">Try it: change <code>even</code> to <code>odd</code>, and then to <code>3</code>. Add a rule for <code>tbody tr:last-child</code> in red.</p>
+    </section>
+
+    <!-- ===================================================== -->
+    <section>
+        <h2>5 and 6. Attributes and :focus</h2>
+        <form>
+            <label for="name">Name</label>
+            <input type="text" id="name">
+
+            <label for="email">Email</label>
+            <input type="email" id="email">
+
+            <label for="message">Message</label>
+            <textarea id="message" rows="3"></textarea>
+
+            <label><input type="checkbox"> I accept the rules</label>
+            <p><button type="submit">Send</button></p>
+        </form>
+        <p>
+            Links: <a href="https://developer.mozilla.org/">MDN (external, https)</a> ·
+            <a href="#top">Back to top (internal)</a>
+        </p>
+        <p class="try">Try it: the checkbox is an input, but it does not get the big style. Why? Then click on the fields to see <code>:focus</code>.</p>
+    </section>
+
+    <!-- ===================================================== -->
+    <section>
+        <h2>7 and 8. :not() and ::first-letter</h2>
+        <div class="card"><p>A normal card.</p></div>
+        <div class="card featured"><p>Once upon a time, a featured card had a big first letter.</p></div>
+        <div class="card"><p>Another normal card.</p></div>
+        <p class="try">Try it: change <code>::first-letter</code> to <code>::first-line</code>.</p>
+    </section>
+
+    <!-- ===================================================== -->
+    <section>
+        <h2>9. The cascade, live</h2>
+        <div class="cascade">
+            <p>Two rules with the same selector: the last one wins (green).</p>
+            <p class="special">I have a class: the class wins, even if its rule comes before (red).</p>
+        </div>
+        <p class="try">Try it: open DevTools (F12), click on these paragraphs and look at the <em>Styles</em> panel: the rules that lose are crossed out. Then write a colour in the empty <code>.cascade p.special</code> rule.</p>
+    </section>
+
+</body>
+
+</html>

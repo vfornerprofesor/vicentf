@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: the box model</title>
+
+    <style>
+        /* =========================================================
+           4. BOX-SIZING: put this at the top of every CSS file
+           "*" means all the elements.
+           ========================================================= */
+        * {
+            box-sizing: border-box;
+        }
+
+        /* =========================================================
+           Page frame (only to make the demo look tidy)
+           ========================================================= */
+        body {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f5f5f5;
+            color: #333333;
+            line-height: 1.5;
+        }
+
+        h1,
+        h2 {
+            color: #6d5fb3;
+        }
+
+        section {
+            background-color: white;
+            padding: 10px 25px 20px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+        }
+
+        .try {
+            background-color: #fff3b0;
+            padding: 8px 12px;
+            border-left: 5px solid #ffd166;
+        }
+
+        /* =========================================================
+           1. EVERYTHING IS A BOX
+           content -> padding -> border -> margin
+           ========================================================= */
+        .demo-box {
+            background-color: #c4baeb;   /* the background covers the content AND the padding */
+            padding: 20px;
+            border: 5px solid #6d5fb3;
+            margin: 30px;
+        }
+
+        .neighbour {
+            background-color: #eeeeee;
+            padding: 5px;
+        }
+
+        /* =========================================================
+           2. PADDING, BORDER, MARGIN
+           ========================================================= */
+        .pad {
+            background-color: #c4baeb;
+            border: 2px solid #333333;
+            margin-bottom: 15px;
+        }
+
+        .pad-1 { padding: 20px; }                 /* the same on the four sides */
+        .pad-2 { padding: 10px 40px; }            /* top-bottom  left-right */
+        .pad-4 { padding: 10px 20px 30px 60px; }  /* top right bottom left (clockwise) */
+
+        .b-solid  { border: 3px solid #e07a5f; }
+        .b-dashed { border: 3px dashed #e07a5f; }
+        .b-dotted { border: 3px dotted #e07a5f; }
+        .b-bottom { border-bottom: 4px solid red; } /* only one side */
+
+        .b-solid, .b-dashed, .b-dotted, .b-bottom {
+            padding: 10px;
+            margin-bottom: 40px;      /* space OUTSIDE, between the boxes */
+        }
+
+        /* =========================================================
+           3. WIDTH AND HEIGHT
+           ========================================================= */
+        .sized {
+            width: 300px;
+            height: 120px;
+            background-color: #ffd166;
+            padding: 10px;
+        }
+
+        .too-wide {
+            width: 1500px;
+            max-width: 100%;          /* never wider than its container */
+            background-color: #a8dadc;
+            padding: 10px;
+            margin-top: 15px;
+        }
+
+        img {
+            max-width: 100%;          /* images never stick out */
+            height: auto;             /* and they keep their proportions */
+        }
+
+        /* =========================================================
+           4. BOX-SIZING: the same box, two ways of measuring
+           ========================================================= */
+        .measure {
+            width: 300px;
+            padding: 20px;
+            border: 2px solid #6d5fb3;
+            background-color: #f4f1fb;
+            margin-bottom: 15px;
+        }
+
+        .content-box {
+            box-sizing: content-box;  /* the default of the browser: 300 + 40 + 4 = 344px */
+        }
+
+        .border-box {
+            box-sizing: border-box;   /* really 300px, padding and border included */
+        }
+
+        /* =========================================================
+           5. BLOCK AND INLINE
+           ========================================================= */
+        .tag {
+            background-color: #ffd166;
+            width: 200px;             /* an inline element ignores width... */
+            height: 60px;             /* ...height... */
+            margin: 20px;             /* ...and the vertical margins */
+            padding: 4px 8px;
+        }
+
+        .as-block        { display: block; }         /* takes the full line */
+        .as-inline       { display: inline; }        /* stays inside the text line */
+        .as-inline-block { display: inline-block; }  /* stays in the line, but accepts width and height */
+        .as-none         { display: none; }          /* disappears completely */
+
+        /* =========================================================
+           6. ROUNDED CORNERS AND SHADOWS
+           ========================================================= */
+        .card {
+            width: 250px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 12px;                         /* rounded corners */
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);   /* x  y  blur  colour */
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;       /* a perfect circle, if the box is square */
+        }
+
+        /* =========================================================
+           7. CENTRING A BOX
+           ========================================================= */
+        .container {
+            width: 90%;
+            max-width: 500px;
+            margin: 0 auto;           /* 0 top and bottom, auto left and right = centred */
+            background-color: #a8dadc;
+            padding: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>The box model</h1>
+    <p>Open this file in the browser and in the editor at the same time. Change a value in the CSS, save and reload (F5).</p>
+
+    <!-- ===================================================== -->
+    <section>
+        <h2>1. Everything is a box</h2>
+        <p class="neighbour">A neighbour above.</p>
+        <div class="demo-box">I am the content. Around me: padding (purple), border (dark line) and margin (the white space).</div>
+        <p class="neighbour">A neighbour below.</p>
+        <p class="try">Try it: open DevTools (F12), select the purple box and scroll down in the <em>Styles</em> panel. You will see the diagram of the box with the real numbers.</p>
+    </section>
+
+    <!-- ===================================================== -->
+    <section>
+        <h2>2. Padding, border, margin</h2>
+        <div class="pad pad-1">padding: 20px</div>
+        <div class="pad pad-2">padding: 10px 40px</div>
+        <div class="pad pad-4">padding: 10px 20px 30px 60px</div>
+
+        <div class="b-solid">border: solid</div>
+        <div class="b-dashed">border: dashed</div>
+        <div class="b-dotted">border: dotted</div>
+        <div class="b-bottom">border-bottom only</div>
+        <p class="try">Try it: change the <code>margin-bottom</code> of the borders to <code>0</code>. Then change <code>.pad-4</code>: which number is the left side?</p>
+    </section>
+
+    <!-- ===================================================== -->
+    <section>
+        <h2>3. Width and height</h2>
+        <div class="sized">width: 300px · height: 120px</div>
+        <div class="too-wide">width: 1500px, but max-width: 100%, so I never stick out.</div>
+        <p>This photo is 1200px wide, but it never sticks out:</p>
+        <img src="https://picsum.photos/id/1015/1200/400" alt="A river between mountains">
+        <p class="try">Try it: delete the <code>max-width</code> of <code>.too-wide</code> and of <code>img</code>. What happens to the page?</p>
+    </section>
+
+    <!-- ===================================================== -->
+    <section>
+        <h2>4. box-sizing: the fix</h2>
+        <div class="measure content-box">content-box: width 300px, but I am really 344px</div>
+        <div class="measure border-box">border-box: width 300px, and I am really 300px</div>
+        <p class="try">Try it: measure both boxes in DevTools. Then change <code>padding</code> to <code>50px</code>: only one box grows.</p>
+    </section>
+
+    <!-- ===================================================== -->
+    <section>
+        <h2>5. Block and inline</h2>
+        <p>Some text with a <span class="tag as-inline">inline</span> element inside. It ignores width, height and vertical margins.</p>
+        <p>Some text with an <span class="tag as-inline-block">inline-block</span> element inside. It stays in the line but accepts width and height.</p>
+        <p>Some text with a <span class="tag as-block">block</span> element inside. It takes the full line.</p>
+        <p>Some text with a <span class="tag as-none">none</span> element inside. You do not see it.</p>
+        <p class="try">Try it: <code>&lt;div&gt;</code>, <code>&lt;p&gt;</code> and <code>&lt;h1&gt;</code> are block; <code>&lt;span&gt;</code>, <code>&lt;a&gt;</code> and <code>&lt;strong&gt;</code> are inline. Change the class of a span and look how it moves.</p>
+    </section>
+
+    <!-- ===================================================== -->
+    <section>
+        <h2>6. Rounded corners and shadows</h2>
+        <div class="card">
+            <img class="avatar" src="https://picsum.photos/id/64/240/240" alt="A portrait">
+            <h3>Marc Ferrer</h3>
+            <p>A card with rounded corners and a soft shadow.</p>
+        </div>
+        <p class="try">Try it: change the <code>border-radius</code> of the card to <code>40px</code>, and the shadow to <code>0 10px 30px rgba(0, 0, 0, 0.4)</code>.</p>
+    </section>
+
+    <!-- ===================================================== -->
+    <section>
+        <h2>7. Centring a box</h2>
+        <div class="container">I am centred with <code>margin: 0 auto</code>. Make the window narrower and wider.</div>
+        <p class="try">Try it: delete the <code>width</code> and the <code>max-width</code>. Is it still centred? Why?</p>
+    </section>
+
+</body>
+
+</html>

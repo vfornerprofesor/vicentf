@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: CSS variables and good practice</title>
+
+    <!-- Look: this CSS is organised in the 5 sections of the lesson -->
+    <style>
+        /* ============ 1. Variables ============ */
+        /* :root = the whole document. A variable always starts with two dashes. */
+        :root {
+            --main-color: #6d5fb3;
+            --main-color-dark: #4f4488;
+            --accent-color: #ffd166;
+            --text-color: #2b2b2b;
+            --light-grey: #f5f5f5;
+
+            --font-text: Arial, Helvetica, sans-serif;
+
+            --radius: 12px;
+            --shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+
+            --space-s: 8px;     /* a spacing scale: 8, 16, 24, 32 */
+            --space-m: 16px;
+            --space-l: 24px;
+            --space-xl: 32px;
+        }
+
+        /* ============ 2. Reset and base ============ */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: var(--space-l);
+            font-family: var(--font-text);
+            color: var(--text-color);
+            background-color: var(--light-grey);
+            line-height: 1.5;
+        }
+
+        h1,
+        h2 {
+            color: var(--main-color);
+        }
+
+        /* ============ 3. Layout ============ */
+        .site-header {
+            background-color: var(--main-color);
+            color: white;
+            padding: var(--space-m) var(--space-l);
+            border-radius: var(--radius);
+            margin-bottom: var(--space-l);
+        }
+
+        .site-header h1 {
+            color: white;
+            margin: 0;
+        }
+
+        section {
+            background-color: white;
+            padding: var(--space-s) var(--space-l) var(--space-l);
+            margin-bottom: var(--space-l);
+            border-radius: var(--radius);
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-l);
+        }
+
+        /* ============ 4. Components ============ */
+        .button {
+            display: inline-block;
+            background-color: var(--main-color);
+            color: white;
+            text-decoration: none;
+            padding: var(--space-s) var(--space-m);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: background-color 0.3s ease;    /* the change of colour is smooth */
+        }
+
+        .button:hover {
+            background-color: var(--main-color-dark);
+        }
+
+        .card {
+            background-color: white;
+            padding: var(--space-m);
+            border: 1px solid #eeeeee;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;                  /* transition on the NORMAL state... */
+        }
+
+        .card:hover {
+            transform: translateY(-3px);                /* ...and the changes in :hover */
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-no-transition {
+            transition: none;
+        }
+
+        .card-no-transition:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+        }
+
+        .tag {
+            background-color: var(--accent-color);
+            padding: 2px var(--space-s);
+            border-radius: var(--radius);
+            font-size: 0.85rem;
+        }
+
+        .swatches {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-m);
+        }
+
+        .swatch {
+            width: 120px;
+            height: 70px;
+            border-radius: var(--radius);
+            padding: var(--space-s);
+            font-size: 0.8rem;
+            color: white;
+        }
+
+        .sw-main  { background-color: var(--main-color); }
+        .sw-dark  { background-color: var(--main-color-dark); }
+        .sw-acc   { background-color: var(--accent-color); color: var(--text-color); }
+        .sw-text  { background-color: var(--text-color); }
+        .sw-light { background-color: var(--light-grey); color: var(--text-color); border: 1px solid #dddddd; }
+
+        .try {
+            background-color: #fff3b0;
+            padding: var(--space-s) var(--space-m);
+            border-left: 5px solid var(--accent-color);
+        }
+
+        /* ============ 5. Media queries ============ */
+        @media (min-width: 768px) {
+            .cards {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <h1>CSS variables and good practice</h1>
+    </header>
+
+    <p>Open this file in the browser and in the editor at the same time. Change a value in the CSS, save and reload (F5).</p>
+
+    <!-- ===================================================== -->
+    <section>
+        <h2>1. CSS variables</h2>
+        <p>The main colour is written <strong>once</strong>, in <code>:root</code>, and used everywhere with <code>var(--main-color)</code>: the header, the titles, the buttons...</p>
+        <p><a class="button" href="#">A button</a> <a class="button" href="#">Another button</a></p>
+        <p class="try">Try it: in <code>:root</code>, change only <code>--main-color</code> to <code>#e07a5f</code>. How many things change? Then change <code>--radius</code> to <code>0</code>.</p>
+    </section>
+
+    <!-- ===================================================== -->
+    <section>
+        <h2>2. A small design system</h2>
+        <p>The few decisions of this page, all of them in <code>:root</code>:</p>
+        <div class="swatches">
+            <div class="swatch sw-main">--main-color</div>
+            <div class="swatch sw-dark">--main-color-dark</div>
+            <div class="swatch sw-acc">--accent-color</div>
+            <div class="swatch sw-text">--text-color</div>
+            <div class="swatch sw-light">--light-grey</div>
+        </div>
+        <p>One font, one radius, one shadow and a spacing scale: 8, 16, 24, 32px. No random numbers like 13px or 27px.</p>
+        <p class="try">Try it: change <code>--space-l</code> to <code>48px</code>: all the big spaces of the page change together.</p>
+    </section>
+
+    <!-- ===================================================== -->
+    <section>
+        <h2>3. Organising your CSS file</h2>
+        <p>Open the code of this page: the CSS has five parts, in this order: <strong>1. Variables</strong>, <strong>2. Reset and base</strong>, <strong>3. Layout</strong>, <strong>4. Components</strong> and <strong>5. Media queries</strong>.</p>
+    </section>
+
+    <!-- ===================================================== -->
+    <section>
+        <h2>4. Naming things</h2>
+        <p>The classes of this page say <strong>what</strong> things are, not how they look: <code>.site-header</code>, <code>.card</code>, <code>.button</code>, <code>.tag</code>. A class called <code>.purple-box</code> would lie the day you change the colour.</p>
+    </section>
+
+    <!-- ===================================================== -->
+    <section>
+        <h2>5. Transitions</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>With transition</h3>
+                <p>Put the mouse on top: I go up smoothly.</p>
+                <span class="tag">0.3s</span>
+            </div>
+            <div class="card">
+                <h3>With transition</h3>
+                <p>The transition is on the normal state, the changes are in <code>:hover</code>.</p>
+                <span class="tag">0.3s</span>
+            </div>
+            <div class="card card-no-transition">
+                <h3>No transition</h3>
+                <p>I jump at once.</p>
+                <span class="tag">0s</span>
+            </div>
+        </div>
+        <p class="try">Try it: change <code>0.3s</code> to <code>2s</code> (too slow) and to <code>0.1s</code>. Between 0.2s and 0.4s feels good.</p>
+    </section>
+
+</body>
+
+</html>

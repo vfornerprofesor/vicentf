@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: CSS Grid</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        /* =========================================================
+           Page frame (only to make the demo look tidy)
+           ========================================================= */
+        body {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f5f5f5;
+            color: #333333;
+            line-height: 1.5;
+        }
+
+        h1,
+        h2 {
+            color: #6d5fb3;
+        }
+
+        section {
+            background-color: white;
+            padding: 10px 25px 20px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+        }
+
+        .try {
+            background-color: #fff3b0;
+            padding: 8px 12px;
+            border-left: 5px solid #ffd166;
+        }
+
+        .label {
+            font-family: "Courier New", monospace;
+            font-size: 0.9rem;
+            margin: 15px 0 4px;
+        }
+
+        /* The boxes only need a colour to be visible: this is NOT grid */
+        .box {
+            background-color: #c4baeb;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .grid {
+            background-color: #eeeeee;
+            padding: 10px;
+        }
+
+        /* =========================================================
+           1. COLUMNS AND ROWS
+           ========================================================= */
+        .cols-fixed {
+            display: grid;
+            grid-template-columns: 200px 200px 200px;   /* three columns of 200px */
+            gap: 10px;
+        }
+
+        /* =========================================================
+           2. REPEAT AND FR (fraction of the free space)
+           ========================================================= */
+        .cols-equal {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);      /* three equal columns */
+            gap: 10px;
+        }
+
+        .cols-2-1 {
+            display: grid;
+            grid-template-columns: 2fr 1fr;             /* the first one is twice as wide */
+            gap: 10px;
+        }
+
+        /* =========================================================
+           3. GAP
+           ========================================================= */
+        .gap-same {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;                  /* same gap in both directions */
+        }
+
+        .gap-two {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5px 40px;              /* rows  columns */
+        }
+
+        /* =========================================================
+           4. AN IMAGE GALLERY
+           As many columns as fit, each one at least 220px wide.
+           ========================================================= */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;      /* fills the box without deforming the photo */
+            border-radius: 8px;
+        }
+
+        /* =========================================================
+           5. A PAGE LAYOUT
+           ========================================================= */
+        .layout {
+            display: grid;
+            grid-template-columns: 1fr 300px;   /* main content + sidebar */
+            gap: 30px;
+        }
+
+        .layout main {
+            background-color: #f4f1fb;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .layout aside {
+            background-color: #ffe8d6;
+            padding: 15px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>CSS Grid</h1>
+    <p>Open this file in the browser and in the editor at the same time. Change a value in the CSS, save and reload (F5).</p>
+    <p>Flexbox works in <strong>one</strong> direction (a row or a column). Grid works in <strong>two</strong> at once: columns and rows.</p>
+
+    <!-- ===================================================== -->
+    <section>
+        <h2>1. Columns and rows</h2>
+        <p class="label">grid-template-columns: 200px 200px 200px</p>
+        <div class="grid cols-fixed">
+            <div class="box">1</div><div class="box">2</div><div class="box">3</div>
+            <div class="box">4</div><div class="box">5</div><div class="box">6</div>
+            <div class="box">7</div>
+        </div>
+        <p class="try">Try it: there are 7 boxes and 3 columns. Where does the 7th go? Add a fourth <code>200px</code>.</p>
+    </section>
+
+    <!-- ===================================================== -->
+    <section>
+        <h2>2. repeat and fr</h2>
+        <p class="label">repeat(3, 1fr)</p>
+        <div class="grid cols-equal">
+            <div class="box">1fr</div><div class="box">1fr</div><div class="box">1fr</div>
+        </div>
+        <p class="label">2fr 1fr</p>
+        <div class="grid cols-2-1">
+            <div class="box">2fr</div><div class="box">1fr</div>
+        </div>
+        <p class="try">Try it: change <code>repeat(3, 1fr)</code> to <code>repeat(5, 1fr)</code>, and <code>2fr 1fr</code> to <code>1fr 3fr 1fr</code>.</p>
+    </section>
+
+    <!-- ===================================================== -->
+    <section>
+        <h2>3. gap</h2>
+        <p class="label">gap: 15px</p>
+        <div class="grid gap-same">
+            <div class="box">1</div><div class="box">2</div><div class="box">3</div>
+            <div class="box">4</div><div class="box">5</div><div class="box">6</div>
+        </div>
+        <p class="label">gap: 5px 40px (rows, columns)</p>
+        <div class="grid gap-two">
+            <div class="box">1</div><div class="box">2</div><div class="box">3</div>
+            <div class="box">4</div><div class="box">5</div><div class="box">6</div>
+        </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <section>
+        <h2>4. An image gallery</h2>
+        <div class="gallery">
+            <img src="https://picsum.photos/id/10/600/400" alt="A forest">
+            <img src="https://picsum.photos/id/11/600/400" alt="A lake">
+            <img src="https://picsum.photos/id/15/600/400" alt="A river with rocks">
+            <img src="https://picsum.photos/id/17/600/400" alt="A road in the countryside">
+            <img src="https://picsum.photos/id/28/600/400" alt="Trees in a forest">
+            <img src="https://picsum.photos/id/29/600/400" alt="Mountains">
+        </div>
+        <p class="try">Try it: make the window narrower, slowly: 4, 3, 2 and 1 column, with no media queries. Then change <code>220px</code> to <code>400px</code>. And delete <code>object-fit</code>.</p>
+    </section>
+
+    <!-- ===================================================== -->
+    <section>
+        <h2>5. A page layout with grid</h2>
+        <div class="layout">
+            <main>
+                <h3>Main content</h3>
+                <p>This column takes all the free space (1fr). Make the window wider: only this column grows.</p>
+                <p>The text of an article, a gallery, a form... everything important goes here.</p>
+            </main>
+            <aside>
+                <h3>Sidebar</h3>
+                <p>Always 300px.</p>
+                <ul>
+                    <li>Latest posts</li>
+                    <li>Links</li>
+                    <li>Contact</li>
+                </ul>
+            </aside>
+        </div>
+        <p class="try">Try it: put the sidebar on the left with <code>300px 1fr</code>. What happens if you also change the order in the HTML?</p>
+    </section>
+
+</body>
+
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- 1. THE VIEWPORT TAG: in the <head> of every page.
+         Without it, a phone pretends to be 980px wide and shows the page tiny. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: responsive design</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        /* =========================================================
+           Page frame (only to make the demo look tidy)
+           ========================================================= */
+        body {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f5f5f5;
+            color: #333333;
+            line-height: 1.5;
+        }
+
+        h1,
+        h2 {
+            color: #6d5fb3;
+        }
+
+        section {
+            background-color: white;
+            padding: 10px 25px 20px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+        }
+
+        .try {
+            background-color: #fff3b0;
+            padding: 8px 12px;
+            border-left: 5px solid #ffd166;
+        }
+
+        .card {
+            background-color: #c4baeb;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        /* =========================================================
+           THE SCREEN SIZE, LIVE: the same box, three media queries
+           ========================================================= */
+        .screen-size {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            padding: 10px;
+            text-align: center;
+            font-weight: bold;
+            color: white;
+            background-color: #e07a5f;     /* phone */
+        }
+
+        .screen-size::after {
+            content: "Phone (less than 768px)";
+        }
+
+        @media (min-width: 768px) {
+            .screen-size {
+                background-color: #6d5fb3; /* tablet */
+            }
+
+            .screen-size::after {
+                content: "Tablet (768px or more)";
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .screen-size {
+                background-color: #2e7d32; /* desktop */
+            }
+
+            .screen-size::after {
+                content: "Desktop (1024px or more)";
+            }
+        }
+
+        /* =========================================================
+           2. FLEXIBLE IMAGES
+           ========================================================= */
+        .flexible {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .scroll {
+            overflow-x: auto;      /* (only for the demo: the photo that sticks out scrolls inside its box) */
+        }
+
+        /* =========================================================
+           3. MEDIA QUERIES (desktop first: max-width)
+           ========================================================= */
+
+        /* Normal rules: they apply always */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .site-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            background-color: #2b2b40;
+            color: white;
+        }
+
+        .site-header nav {
+            display: flex;
+            gap: 20px;
+        }
+
+        .site-header a {
+            color: white;
+        }
+
+        /* Only when the screen is 768px wide or less */
+        @media (max-width: 768px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .site-header {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+
+        /* =========================================================
+           4. MOBILE FIRST (min-width)
+           ========================================================= */
+
+        /* Base: phone. One column. */
+        .cards-mf {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        /* From 768px up: two columns */
+        @media (min-width: 768px) {
+            .cards-mf {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* From 1024px up: three columns */
+        @media (min-width: 1024px) {
+            .cards-mf {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="screen-size"></div>
+
+    <h1>Responsive design</h1>
+    <p>Open this file in the browser and in the editor at the same time. Change a value in the CSS, save and reload (F5).</p>
+    <p>The coloured bar at the top tells you which media query is active now. Make the window narrower and wider, or open DevTools (F12) and press <strong>Ctrl + Shift + M</strong> to see the page on a phone.</p>
+
+    <!-- ===================================================== -->
+    <section>
+        <h2>1. The viewport tag</h2>
+        <p>Look at the <code>&lt;head&gt;</code> of this file: there is the <code>&lt;meta name="viewport"&gt;</code> tag.</p>
+        <p class="try">Try it: open the device mode (Ctrl + Shift + M) and choose a phone. Then delete the viewport tag and reload: the page becomes tiny.</p>
+    </section>
+
+    <!-- ===================================================== -->
+    <section>
+        <h2>2. Flexible images</h2>
+        <p>Two copies of the same photo, 1200px wide:</p>
+        <p><strong>With</strong> max-width: 100%</p>
+        <img class="flexible" src="https://picsum.photos/id/1036/1200/400" alt="A snowy mountain">
+        <p><strong>Without</strong> it (it sticks out on a small screen):</p>
+        <div class="scroll">
+            <img src="https://picsum.photos/id/1036/1200/400" alt="A snowy mountain">
+        </div>
+        <p class="try">Try it: make the window narrow and compare the two photos.</p>
+    </section>
+
+    <!-- ===================================================== -->
+    <section>
+        <h2>3. Media queries (desktop first)</h2>
+        <header class="site-header">
+            <strong>My site</strong>
+            <nav>
+                <a href="#">Home</a>
+                <a href="#">About</a>
+                <a href="#">Contact</a>
+            </nav>
+        </header>
+        <div class="cards">
+            <div class="card">Card 1</div>
+            <div class="card">Card 2</div>
+            <div class="card">Card 3</div>
+        </div>
+        <p class="try">Try it: under 768px the cards go into one column and the header becomes a column. Change <code>768px</code> to <code>1000px</code> and find the new breakpoint.</p>
+    </section>
+
+    <!-- ===================================================== -->
+    <section>
+        <h2>4. Mobile first</h2>
+        <div class="cards-mf">
+            <div class="card">Card 1</div>
+            <div class="card">Card 2</div>
+            <div class="card">Card 3</div>
+            <div class="card">Card 4</div>
+            <div class="card">Card 5</div>
+            <div class="card">Card 6</div>
+        </div>
+        <p class="try">Try it: 1 column on a phone, 2 from 768px and 3 from 1024px. Compare this CSS with the one of section 3: which one is shorter?</p>
+    </section>
+
+    <!-- ===================================================== -->
+    <section>
+        <h2>5. Testing on a phone</h2>
+        <p>The fastest test: grab the corner of the browser window and make it narrow, slowly. Where the design breaks, that is where your breakpoint goes.</p>
+    </section>
+
+</body>
+
+</html>

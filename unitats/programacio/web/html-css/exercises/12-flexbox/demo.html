@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: flexbox</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        /* =========================================================
+           Page frame (only to make the demo look tidy)
+           ========================================================= */
+        body {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f5f5f5;
+            color: #333333;
+            line-height: 1.5;
+        }
+
+        h1,
+        h2 {
+            color: #6d5fb3;
+        }
+
+        section {
+            background-color: white;
+            padding: 10px 25px 20px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+        }
+
+        .try {
+            background-color: #fff3b0;
+            padding: 8px 12px;
+            border-left: 5px solid #ffd166;
+        }
+
+        /* The boxes only need a colour to be visible: this is NOT flexbox */
+        .row {
+            background-color: #eeeeee;
+            margin-bottom: 15px;
+            padding: 10px;
+        }
+
+        .item {
+            background-color: #c4baeb;
+            padding: 15px 20px;
+            border-radius: 8px;
+        }
+
+        .label {
+            font-family: "Courier New", monospace;
+            font-size: 0.9rem;
+            margin: 0 0 4px;
+        }
+
+        /* =========================================================
+           1. THE CONTAINER AND THE ITEMS
+           display: flex goes on the PARENT, never on the children.
+           ========================================================= */
+        .flex {
+            display: flex;
+        }
+
+        /* =========================================================
+           2. DIRECTION
+           ========================================================= */
+        .dir-row    { flex-direction: row; }      /* the default: left to right */
+        .dir-column { flex-direction: column; }   /* top to bottom */
+
+        /* =========================================================
+           3. JUSTIFY-CONTENT: space ALONG the row
+           ========================================================= */
+        .jc-start   { justify-content: flex-start; }    /* all at the start (default) */
+        .jc-center  { justify-content: center; }        /* all in the centre */
+        .jc-end     { justify-content: flex-end; }      /* all at the end */
+        .jc-between { justify-content: space-between; } /* first at the start, last at the end */
+        .jc-around  { justify-content: space-around; }  /* equal space around each item */
+
+        /* =========================================================
+           4. ALIGN-ITEMS: space ACROSS the row
+           ========================================================= */
+        .tall {
+            height: 130px;
+        }
+
+        .ai-stretch { align-items: stretch; }      /* items fill the height (default) */
+        .ai-center  { align-items: center; }       /* vertically centred */
+        .ai-start   { align-items: flex-start; }   /* at the top */
+        .ai-end     { align-items: flex-end; }     /* at the bottom */
+
+        /* =========================================================
+           5. GAP: space between the items
+           ========================================================= */
+        .gap {
+            gap: 20px;
+        }
+
+        /* =========================================================
+           6. FLEX-WRAP
+           ========================================================= */
+        .w150 {
+            width: 150px;
+            flex-shrink: 0;    /* (only for the demo: so they do not get squashed) */
+        }
+
+        .wrap {
+            flex-wrap: wrap;   /* if there is no room, go to the next line */
+        }
+
+        /* =========================================================
+           7. A NAV BAR (the code of the lesson)
+           ========================================================= */
+        .site-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background-color: #2b2b40;
+        }
+
+        .logo {
+            color: white;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        .menu {
+            display: flex;
+            gap: 25px;
+            list-style: none;   /* removes the bullet points */
+            margin: 0;
+            padding: 0;
+        }
+
+        .menu a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .menu a:hover {
+            color: #ffcc00;
+        }
+
+        /* =========================================================
+           8. A ROW OF CARDS (the code of the lesson)
+           ========================================================= */
+        .cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .card {
+            flex: 1 1 280px;    /* grow, shrink, base width 280px */
+            max-width: 350px;
+            padding: 15px;
+            background-color: #f4f1fb;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Flexbox</h1>
+    <p>Open this file in the browser and in the editor at the same time. Change a value in the CSS, save and reload (F5).</p>
+
+    <!-- ===================================================== -->
+    <section>
+        <h2>1. The container and the items</h2>
+        <p class="label">without flex</p>
+        <div class="row">
+            <div class="item">One</div>
+            <div class="item">Two</div>
+            <div class="item">Three</div>
+        </div>
+        <p class="label">display: flex</p>
+        <div class="row flex">
+            <div class="item">One</div>
+            <div class="item">Two</div>
+            <div class="item">Three</div>
+        </div>
+        <p class="try">Try it: move the class <code>flex</code> from the parent to one of the items. Does it work?</p>
+    </section>
+
+    <!-- ===================================================== -->
+    <section>
+        <h2>2. Direction</h2>
+        <p class="label">flex-direction: row</p>
+        <div class="row flex dir-row gap">
+            <div class="item">One</div>
+            <div class="item">Two</div>
+            <div class="item">Three</div>
+        </div>
+        <p class="label">flex-direction: column</p>
+        <div class="row flex dir-column gap">
+            <div class="item">One</div>
+            <div class="item">Two</div>
+            <div class="item">Three</div>
+        </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <section>
+        <h2>3. justify-content</h2>
+        <p class="label">flex-start</p>
+        <div class="row flex jc-start"><div class="item">One</div><div class="item">Two</div><div class="item">Three</div></div>
+        <p class="label">center</p>
+        <div class="row flex jc-center"><div class="item">One</div><div class="item">Two</div><div class="item">Three</div></div>
+        <p class="label">flex-end</p>
+        <div class="row flex jc-end"><div class="item">One</div><div class="item">Two</div><div class="item">Three</div></div>
+        <p class="label">space-between</p>
+        <div class="row flex jc-between"><div class="item">One</div><div class="item">Two</div><div class="item">Three</div></div>
+        <p class="label">space-around</p>
+        <div class="row flex jc-around"><div class="item">One</div><div class="item">Two</div><div class="item">Three</div></div>
+        <p class="try">Try it: add <code>dir-column</code> to the row of <code>center</code>. Now justify-content works from top to bottom.</p>
+    </section>
+
+    <!-- ===================================================== -->
+    <section>
+        <h2>4. align-items</h2>
+        <p class="label">stretch</p>
+        <div class="row flex tall gap ai-stretch"><div class="item">One</div><div class="item">Two<br>lines</div><div class="item">Three</div></div>
+        <p class="label">center</p>
+        <div class="row flex tall gap ai-center"><div class="item">One</div><div class="item">Two<br>lines</div><div class="item">Three</div></div>
+        <p class="label">flex-start</p>
+        <div class="row flex tall gap ai-start"><div class="item">One</div><div class="item">Two<br>lines</div><div class="item">Three</div></div>
+        <p class="label">flex-end</p>
+        <div class="row flex tall gap ai-end"><div class="item">One</div><div class="item">Two<br>lines</div><div class="item">Three</div></div>
+        <p class="try">Try it: put <code>jc-center</code> and <code>ai-center</code> on the same row: the items are exactly in the middle.</p>
+    </section>
+
+    <!-- ===================================================== -->
+    <section>
+        <h2>5. gap</h2>
+        <p class="label">no gap</p>
+        <div class="row flex"><div class="item">One</div><div class="item">Two</div><div class="item">Three</div></div>
+        <p class="label">gap: 20px</p>
+        <div class="row flex gap"><div class="item">One</div><div class="item">Two</div><div class="item">Three</div></div>
+    </section>
+
+    <!-- ===================================================== -->
+    <section>
+        <h2>6. flex-wrap</h2>
+        <p class="label">no wrap: the items stick out</p>
+        <div class="row flex gap">
+            <div class="item w150">1</div><div class="item w150">2</div><div class="item w150">3</div><div class="item w150">4</div>
+            <div class="item w150">5</div><div class="item w150">6</div><div class="item w150">7</div>
+        </div>
+        <p class="label">flex-wrap: wrap</p>
+        <div class="row flex gap wrap">
+            <div class="item w150">1</div><div class="item w150">2</div><div class="item w150">3</div><div class="item w150">4</div>
+            <div class="item w150">5</div><div class="item w150">6</div><div class="item w150">7</div>
+        </div>
+        <p class="try">Try it: make the window narrower and wider. Watch how the items jump to the next line.</p>
+    </section>
+
+    <!-- ===================================================== -->
+    <section>
+        <h2>7. A nav bar</h2>
+        <header class="site-header">
+            <div class="logo">Marc Ferrer</div>
+            <nav>
+                <ul class="menu">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+        </header>
+        <p class="try">Try it: delete <code>display: flex</code> from <code>.menu</code>, and then from <code>.site-header</code>.</p>
+    </section>
+
+    <!-- ===================================================== -->
+    <section>
+        <h2>8. A row of cards</h2>
+        <div class="cards">
+            <div class="card"><h3>Card 1</h3><p>flex: 1 1 280px</p></div>
+            <div class="card"><h3>Card 2</h3><p>flex: 1 1 280px</p></div>
+            <div class="card"><h3>Card 3</h3><p>flex: 1 1 280px</p></div>
+            <div class="card"><h3>Card 4</h3><p>flex: 1 1 280px</p></div>
+            <div class="card"><h3>Card 5</h3><p>flex: 1 1 280px</p></div>
+        </div>
+        <p class="try">Try it: make the window narrower: 3, 2 and 1 card per line. Then delete <code>max-width</code> and look at the last line.</p>
+    </section>
+
+</body>
+
+</html>
