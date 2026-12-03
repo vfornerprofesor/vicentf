@@ -265,12 +265,12 @@
             </vf-list>
             <vf-text>*CSS.* Write these rules:</vf-text>
             <vf-list>
-                <li><vf-text>a <code>:root</code> block with four variables: <code>--main-color: #6d5fb3</code>, <code>--main-color-dark: #4b3f8f</code>, <code>--light-grey: #f4f1fb</code> and <code>--text-color: #333333</code>;</vf-text></li>
-                <li><vf-text><code>body</code>: colour <code>var(--text-color)</code> and background colour <code>var(--light-grey)</code>;</vf-text></li>
-                <li><vf-text><code>header</code>: background colour <code>var(--main-color)</code>, colour <code>white</code> and <code>padding: 20px</code>;</vf-text></li>
-                <li><vf-text><code>h2</code>: colour <code>var(--main-color)</code>;</vf-text></li>
-                <li><vf-text><code>.btn</code>: background colour <code>var(--main-color)</code>, colour <code>white</code>, no underline and <code>padding: 8px 16px</code>;</vf-text></li>
-                <li><vf-text><code>.btn:hover</code>: background colour <code>var(--main-color-dark)</code>.</vf-text></li>
+                <li><vf-text>four global variables, for the whole page: <code>--main-color</code> with the value <code>#6d5fb3</code>, <code>--main-color-dark</code> with <code>#4b3f8f</code>, <code>--light-grey</code> with <code>#f4f1fb</code> and <code>--text-color</code> with <code>#333333</code>;</vf-text></li>
+                <li><vf-text>the whole page must use the variable <code>--text-color</code> for the text and <code>--light-grey</code> for the background;</vf-text></li>
+                <li><vf-text>the header must use <code>--main-color</code> for the background, have <code>white</code> text and <code>20px</code> of space inside;</vf-text></li>
+                <li><vf-text>the titles of the cards must use <code>--main-color</code> for the text;</vf-text></li>
+                <li><vf-text>the buttons must use <code>--main-color</code> for the background, have <code>white</code> text, no underline, and <code>8px</code> of space inside at the top and bottom and <code>16px</code> on the sides;</vf-text></li>
+                <li><vf-text>when the mouse is over a button, its background must use <code>--main-color-dark</code>.</vf-text></li>
             </vf-list>
             <vf-text>Change only <code>--main-color</code> to <code>#e07a5f</code>: the header, the titles and the buttons change at the same time.</vf-text>
             <vf-callout type="exercici">
@@ -282,10 +282,10 @@
             </vf-list>
             <vf-text>*CSS.* Write these rules:</vf-text>
             <vf-list>
-                <li><vf-text>add to <code>:root</code>: <code>--radius: 12px</code> and <code>--shadow: 0 2px 8px rgba(0, 0, 0, 0.12)</code>;</vf-text></li>
-                <li><vf-text><code>.card</code>: background colour <code>white</code>, <code>padding: 20px</code>, <code>border-radius: var(--radius)</code> and <code>box-shadow: var(--shadow)</code>;</vf-text></li>
-                <li><vf-text><code>.card img</code>: width <code>100%</code> and <code>border-radius: var(--radius)</code>;</vf-text></li>
-                <li><vf-text><code>.btn</code>: <code>border-radius: var(--radius)</code>.</vf-text></li>
+                <li><vf-text>two more global variables: <code>--radius</code> with the value <code>12px</code> and <code>--shadow</code> with <code>0 2px 8px rgba(0, 0, 0, 0.12)</code>;</vf-text></li>
+                <li><vf-text>the cards must have a <code>white</code> background, <code>20px</code> of space inside, rounded corners with the variable <code>--radius</code> and the shadow of the variable <code>--shadow</code>;</vf-text></li>
+                <li><vf-text>the images of the cards must take all the width of the card and have rounded corners with <code>--radius</code>;</vf-text></li>
+                <li><vf-text>the buttons must also have rounded corners with <code>--radius</code>.</vf-text></li>
             </vf-list>
             <vf-callout type="exercici">
                 *Exercise 15.3. Smooth transitions.* Continue with <code>variables.html</code>.
@@ -296,9 +296,9 @@
             </vf-list>
             <vf-text>*CSS.* Write these rules:</vf-text>
             <vf-list>
-                <li><vf-text><code>.card</code>: <code>transition: transform 0.3s ease</code>;</vf-text></li>
-                <li><vf-text><code>.card:hover</code>: <code>transform: translateY(-5px)</code>;</vf-text></li>
-                <li><vf-text><code>.btn</code>: <code>transition: background-color 0.3s ease</code> and <code>cursor: pointer</code>.</vf-text></li>
+                <li><vf-text>when the mouse is over a card, the card must go up <code>5px</code>;</vf-text></li>
+                <li><vf-text>that movement must be smooth: it lasts <code>0.3s</code> and it is gentle at the start and at the end (<code>ease</code>);</vf-text></li>
+                <li><vf-text>the change of background colour of the buttons must also be smooth (<code>0.3s</code>, <code>ease</code>), and the mouse pointer must turn into a hand over them.</vf-text></li>
             </vf-list>
             <vf-callout type="exercici">
                 *Exercise 15.4. Put your CSS in order.* Take the CSS of <code>variables.html</code> and organise it.
@@ -311,7 +311,7 @@
             <vf-list>
                 <li><vf-text>five section comments, in this order: <code>/* ============ 1. Variables ============ */</code>, <code>2. Reset and base</code>, <code>3. Layout</code>, <code>4. Components</code> and <code>5. Media queries</code>;</vf-text></li>
                 <li><vf-text>move every rule to its section;</vf-text></li>
-                <li><vf-text>add a <code>@media (min-width: 900px)</code> in the last section that puts the three cards in a row with <code>display: grid</code> and <code>grid-template-columns: repeat(3, 1fr)</code> on <code>main</code>;</vf-text></li>
+                <li><vf-text>in the last section, a media query that, when the screen is at least <code>900px</code> wide, puts the three cards in a row: a grid of 3 columns of the same width;</vf-text></li>
                 <li><vf-text>if a class has a name that says how it looks (<code>.red</code>, <code>.big</code>, <code>.box1</code>), rename it to what it is (<code>.warning</code>, <code>.title</code>, <code>.card</code>), in the HTML and in the CSS.</vf-text></li>
             </vf-list>
             <vf-text>Go through the checklist of this page and fix everything that fails.</vf-text>

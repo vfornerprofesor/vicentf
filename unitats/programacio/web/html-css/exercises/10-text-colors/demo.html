@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo: text, fonts and colours</title>
+
+    <!-- 2. GOOGLE FONTS: the <link> goes in the <head>, BEFORE your own CSS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Roboto:ital,wght@0,300;0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           Page frame (only to make the demo look tidy)
+           ========================================================= */
+        body {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;   /* 7. a background colour for the whole page */
+            color: #333333;
+        }
+
+        section {
+            background-color: white;
+            padding: 10px 25px 20px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+        }
+
+        .try {
+            background-color: #fff3b0;
+            padding: 8px 12px;
+            border-left: 5px solid #ffd166;
+        }
+
+        /* =========================================================
+           1. FONT FAMILY
+           A list: the browser uses the first font it has.
+           The last one is always a generic family (safety net).
+           ========================================================= */
+        .sans {
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .serif {
+            font-family: "Times New Roman", Times, serif;
+        }
+
+        .mono {
+            font-family: "Courier New", Courier, monospace;
+        }
+
+        .fallback {
+            font-family: "A font that does not exist", Georgia, serif;   /* it uses Georgia */
+        }
+
+        /* =========================================================
+           2. WEB FONTS (Google Fonts)
+           Same as a normal font, but loaded with the <link> of the <head>.
+           ========================================================= */
+        body {
+            font-family: "Roboto", Arial, sans-serif;   /* font for the text */
+        }
+
+        h1,
+        h2 {
+            font-family: "Pacifico", cursive;           /* font for the headings */
+            color: #6d5fb3;
+        }
+
+        /* =========================================================
+           3. SIZE: px, rem and %
+           1rem = the base size of the browser (normally 16px).
+           ========================================================= */
+        .size-px {
+            font-size: 32px;      /* exact size */
+        }
+
+        .size-rem {
+            font-size: 2rem;      /* 2 x 16px = 32px, but it follows the browser settings */
+        }
+
+        .size-small {
+            font-size: 0.875rem;  /* 14px */
+        }
+
+        .size-percent {
+            font-size: 150%;      /* 150% of the size of its parent */
+        }
+
+        /* =========================================================
+           4. WEIGHT, STYLE AND SPACING
+           ========================================================= */
+        .w300 { font-weight: 300; }   /* light */
+        .w400 { font-weight: 400; }   /* normal */
+        .w700 { font-weight: 700; }   /* bold (the same as "bold") */
+        .w900 { font-weight: 900; }   /* black, very bold */
+
+        .italic {
+            font-style: italic;
+        }
+
+        .lh-1   { line-height: 1; }     /* squashed */
+        .lh-16  { line-height: 1.6; }   /* comfortable */
+        .lh-25  { line-height: 2.5; }   /* too much */
+
+        .ls-0 { letter-spacing: 0; }
+        .ls-2 { letter-spacing: 2px; }
+        .ls-6 { letter-spacing: 6px; }
+
+        /* =========================================================
+           5. ALIGNMENT AND DECORATION
+           ========================================================= */
+        .left    { text-align: left; }
+        .center  { text-align: center; }
+        .right   { text-align: right; }
+        .justify { text-align: justify; }
+
+        .upper { text-transform: uppercase; }
+        .lower { text-transform: lowercase; }
+        .capit { text-transform: capitalize; }
+
+        .underline   { text-decoration: underline; }
+        .overline    { text-decoration: overline; }
+        .linethrough { text-decoration: line-through; }
+
+        /* Links: no underline... */
+        .menu a {
+            text-decoration: none;
+            color: #6d5fb3;
+            font-weight: bold;
+            margin-right: 20px;
+        }
+
+        /* ...and the underline comes back with the mouse on top (:hover) */
+        .menu a:hover {
+            text-decoration: underline;
+            color: #e07a5f;
+        }
+
+        /* :focus = the field where you are writing now */
+        input {
+            border: 2px solid gray;
+            padding: 6px;
+        }
+
+        input:focus {
+            border-color: orange;
+            outline: 2px solid orange;
+        }
+
+        /* =========================================================
+           6. COLOURS: four ways to write the same red
+           ========================================================= */
+        .c-name { color: red; }
+        .c-hex  { color: #ff0000; }
+        .c-rgb  { color: rgb(255, 0, 0); }
+        .c-rgba { color: rgba(255, 0, 0, 0.4); }   /* the last number: 0 transparent, 1 opaque */
+
+        /* =========================================================
+           7. BACKGROUNDS
+           Here the image is on the internet. In your project it is a file:
+           url("../images/hero.jpg")  -> the path is relative to the CSS file!
+           ========================================================= */
+        .hero {
+            background-image: url("https://picsum.photos/id/1018/1200/500");
+            background-size: cover;          /* fill the box, cut what is left over */
+            background-position: center;
+            background-repeat: no-repeat;
+            background-color: #2b2b40;       /* it is seen if the image does not load */
+            padding: 70px 20px;
+            text-align: center;
+            color: white;
+            border-radius: 10px;
+        }
+
+        .hero h2,
+        .hero p {
+            color: white;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);   /* so you can read it on any photo */
+        }
+
+        .bg-box {
+            height: 150px;
+            margin-bottom: 10px;
+            border: 2px solid #cccccc;
+            background-image: url("https://picsum.photos/id/237/300/200");
+            background-color: #eeeeee;
+            color: white;
+            font-weight: bold;
+            text-shadow: 0 1px 3px black;
+            padding: 5px 10px;
+        }
+
+        .bg-cover   { background-size: cover; background-position: center; background-repeat: no-repeat; }
+        .bg-contain { background-size: contain; background-position: center; background-repeat: no-repeat; }
+        .bg-repeat  { background-size: 100px; background-repeat: repeat; }
+
+        .highlight {
+            background-color: rgba(109, 95, 179, 0.15);   /* a transparent purple */
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Text, fonts and colours</h1>
+    <p>Open this file in the browser and in the editor at the same time. Change a value in the CSS, save and reload (F5).</p>
+
+    <!-- ===================================================== -->
+    <section>
+        <h2>1. Font family</h2>
+        <p class="sans">sans-serif (Arial): no little feet. Best for screens.</p>
+        <p class="serif">serif (Times): with little feet. More classic.</p>
+        <p class="mono">monospace (Courier): all the letters have the same width. For code.</p>
+        <p class="fallback">The first font of this list does not exist, so the browser uses the next one (Georgia).</p>
+        <p class="try">Try it: in <code>.sans</code>, write only <code>serif</code> as the font. Then try <code>cursive</code> and <code>fantasy</code>.</p>
+    </section>
+
+    <!-- ===================================================== -->
+    <section>
+        <h2>2. Google Fonts</h2>
+        <p>The titles use <strong>Pacifico</strong> and the text uses <strong>Roboto</strong>. Both come from Google Fonts (look at the <code>&lt;link&gt;</code> in the <code>&lt;head&gt;</code>).</p>
+        <p class="try">Try it: delete the Google Fonts <code>&lt;link&gt;</code> and reload. The titles change to <code>cursive</code> and the text to Arial: they are the backup fonts.</p>
+    </section>
+
+    <!-- ===================================================== -->
+    <section>
+        <h2>3. Size: px, rem and %</h2>
+        <p class="size-px">32px</p>
+        <p class="size-rem">2rem (also 32px)</p>
+        <p>A normal paragraph (1rem = 16px) <span class="size-small">and some small text (0.875rem)</span>.</p>
+        <p>A normal paragraph with a <span class="size-percent">word at 150%</span> of its size.</p>
+        <p class="try">Try it: in the browser settings (or with Ctrl + and Ctrl −) make the text bigger. Watch which line follows and which one stays at 32px.</p>
+    </section>
+
+    <!-- ===================================================== -->
+    <section>
+        <h2>4. Weight, style and spacing</h2>
+        <p class="w300">Weight 300: light</p>
+        <p class="w400">Weight 400: normal</p>
+        <p class="w700">Weight 700: bold</p>
+        <p class="w900">Weight 900: very bold</p>
+        <p class="italic">This text is in italics.</p>
+
+        <p class="lh-1"><strong>line-height: 1</strong>. This paragraph has no space between the lines. It looks squashed and it is hard to read when the text is long, because the eyes jump to the wrong line.</p>
+        <p class="lh-16"><strong>line-height: 1.6</strong>. This paragraph has a comfortable space between the lines. Between 1.5 and 1.7 is a good value for most texts on a screen.</p>
+        <p class="lh-25"><strong>line-height: 2.5</strong>. This paragraph has too much space. The lines are so far away that they do not look like one paragraph.</p>
+
+        <p class="ls-0">letter-spacing 0</p>
+        <p class="ls-2">letter-spacing 2px</p>
+        <p class="ls-6">letter-spacing 6px</p>
+        <p class="try">Try it: change the line-height of the first paragraph to <code>1.6</code>. Which one is easier to read?</p>
+    </section>
+
+    <!-- ===================================================== -->
+    <section>
+        <h2>5. Alignment and decoration</h2>
+        <p class="left">Aligned to the left (the normal one).</p>
+        <p class="center">Centred.</p>
+        <p class="right">Aligned to the right.</p>
+        <p class="justify">Justified: the lines of this paragraph all end at the same place, because the browser adds a little space between the words. You only see it when there is more than one line, so this text is a bit longer than the others.</p>
+
+        <p class="upper">uppercase: everything in capitals</p>
+        <p class="lower">LOWERCASE: EVERYTHING IN SMALL LETTERS</p>
+        <p class="capit">capitalize: the first letter of every word</p>
+
+        <p class="underline">underline</p>
+        <p class="overline">overline</p>
+        <p class="linethrough">line-through</p>
+
+        <nav class="menu">
+            <a href="#">Home</a>
+            <a href="#">Gallery</a>
+            <a href="#">Contact</a>
+        </nav>
+        <p>The links of the menu have no underline. Put the mouse on top of them (<code>:hover</code>).</p>
+
+        <p><label for="name">Name</label> <input type="text" id="name"></p>
+        <p><label for="email">Email</label> <input type="email" id="email"></p>
+        <p>Click on a field, or move with the Tab key (<code>:focus</code>).</p>
+        <p class="try">Try it: write <code>outline: none;</code> in <code>input:focus</code> and use the Tab key. Can you see where you are?</p>
+    </section>
+
+    <!-- ===================================================== -->
+    <section>
+        <h2>6. Colours</h2>
+        <p class="c-name">Red as a name: <code>red</code></p>
+        <p class="c-hex">Red in hexadecimal: <code>#ff0000</code></p>
+        <p class="c-rgb">Red in rgb: <code>rgb(255, 0, 0)</code></p>
+        <p class="c-rgba">Red half transparent: <code>rgba(255, 0, 0, 0.4)</code></p>
+        <p class="try">Try it: change the last number of the rgba to <code>0.1</code> and to <code>1</code>.</p>
+    </section>
+
+    <!-- ===================================================== -->
+    <section>
+        <h2>7. Backgrounds</h2>
+        <p>The whole page has a light grey <code>background-color</code>.</p>
+
+        <div class="hero">
+            <h2>A header with a photo</h2>
+            <p>background-size: cover · background-position: center</p>
+        </div>
+
+        <p>The same photo with three different <code>background-size</code>:</p>
+        <div class="bg-box bg-cover">cover: it fills all the box (it cuts the photo)</div>
+        <div class="bg-box bg-contain">contain: you see all the photo (it leaves empty space)</div>
+        <div class="bg-box bg-repeat">repeat: a small photo, repeated like tiles</div>
+
+        <p class="highlight">A paragraph with a transparent background: <code>rgba(109, 95, 179, 0.15)</code>.</p>
+        <p class="try">Try it: in <code>.hero</code>, delete the <code>text-shadow</code> of the text. Is it easy to read now?</p>
+    </section>
+
+</body>
+
+</html>

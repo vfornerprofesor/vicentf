@@ -257,11 +257,11 @@
             </vf-list>
             <vf-text>*CSS.* Write these rules:</vf-text>
             <vf-list>
-                <li><vf-text><code>.article &gt; p</code>: <code>line-height: 1.6</code> (only the three paragraphs that are direct children);</vf-text></li>
-                <li><vf-text><code>h2 + p</code>: size <code>1.2rem</code> and bold (only the first paragraph after the title);</vf-text></li>
-                <li><vf-text><code>h2 ~ p</code>: colour <code>#333333</code>;</vf-text></li>
-                <li><vf-text><code>.box</code>: background colour <code>#f4f1fb</code> and <code>padding: 15px</code>;</vf-text></li>
-                <li><vf-text><code>.box p</code>: colour <code>#888888</code> and italic.</vf-text></li>
+                <li><vf-text>only the three paragraphs that are direct children of the article (not the ones inside the box) must have a line spacing of <code>1.6</code>;</vf-text></li>
+                <li><vf-text>only the paragraph that comes right after the title must have a size of <code>1.2rem</code> and be bold;</vf-text></li>
+                <li><vf-text>all the paragraphs that come after the title, at the same level, must have the colour <code>#333333</code>;</vf-text></li>
+                <li><vf-text>the box must have the background colour <code>#f4f1fb</code> and <code>15px</code> of space inside;</vf-text></li>
+                <li><vf-text>the paragraphs of the box must have the colour <code>#888888</code> and be in italics.</vf-text></li>
             </vf-list>
             <vf-text>Check in DevTools which rules apply to the paragraphs of the box and which do not.</vf-text>
             <vf-callout type="exercici">
@@ -274,13 +274,13 @@
             </vf-list>
             <vf-text>*CSS.* Write these rules:</vf-text>
             <vf-list>
-                <li><vf-text><code>.league</code>: width <code>100%</code> and <code>border-collapse: collapse</code>;</vf-text></li>
-                <li><vf-text><code>.league th</code>: background colour <code>#6d5fb3</code>, colour <code>white</code> and <code>padding: 10px</code>;</vf-text></li>
-                <li><vf-text><code>.league td</code>: <code>padding: 10px</code>;</vf-text></li>
-                <li><vf-text><code>tbody tr:nth-child(even)</code>: background colour <code>#f4f1fb</code>;</vf-text></li>
-                <li><vf-text><code>tbody tr:first-child</code>: colour <code>#b8860b</code> and bold;</vf-text></li>
-                <li><vf-text><code>tbody tr:last-child</code>: colour <code>#c0392b</code>;</vf-text></li>
-                <li><vf-text><code>.podium li:first-child</code>: size <code>1.5rem</code>.</vf-text></li>
+                <li><vf-text>the table must take all the width available, and the borders of its cells must be joined (no double lines);</vf-text></li>
+                <li><vf-text>the header cells of the table must have the background colour <code>#6d5fb3</code>, <code>white</code> text and <code>10px</code> of space inside;</vf-text></li>
+                <li><vf-text>the normal cells of the table must have <code>10px</code> of space inside;</vf-text></li>
+                <li><vf-text>the even rows of the body of the table (2nd, 4th, 6th) must have the background colour <code>#f4f1fb</code>;</vf-text></li>
+                <li><vf-text>the first row of the body (the leader) must have the colour <code>#b8860b</code> and be bold;</vf-text></li>
+                <li><vf-text>the last row of the body must have the colour <code>#c0392b</code>;</vf-text></li>
+                <li><vf-text>the first item of the podium must have a size of <code>1.5rem</code>.</vf-text></li>
             </vf-list>
             <vf-callout type="exercici">
                 *Exercise 14b.3. A form with attribute selectors.* Create <code>contact.html</code>.
@@ -292,11 +292,11 @@
             </vf-list>
             <vf-text>*CSS.* Write these rules:</vf-text>
             <vf-list>
-                <li><vf-text><code>input[type="text"], input[type="email"], input[type="password"], textarea</code>: <code>display: block</code>, width <code>100%</code>, <code>padding: 8px</code>, <code>margin-bottom: 14px</code>, <code>border: 1px solid #cccccc</code> and <code>border-radius: 6px</code>;</vf-text></li>
-                <li><vf-text><code>input:focus, textarea:focus</code>: <code>border-color: #6d5fb3</code> and background colour <code>#fbfaff</code>;</vf-text></li>
-                <li><vf-text><code>input[type="checkbox"]</code>: width <code>20px</code> and height <code>20px</code>;</vf-text></li>
-                <li><vf-text><code>button[type="submit"]</code>: background colour <code>#6d5fb3</code>, colour <code>white</code>, <code>border: none</code>, <code>padding: 10px 20px</code> and <code>border-radius: 6px</code>;</vf-text></li>
-                <li><vf-text><code>a[href^="https"]</code>: colour <code>#e07a5f</code> (only the external link changes).</vf-text></li>
+                <li><vf-text>the text, email and password fields and the text area (not the checkbox) must take a whole line and all the width, with <code>8px</code> of space inside, <code>14px</code> of space below, a solid border of <code>1px</code> in <code>#cccccc</code> and rounded corners of <code>6px</code>;</vf-text></li>
+                <li><vf-text>when you click on a field or on the text area to write in it, the colour of its border must change to <code>#6d5fb3</code> and its background to <code>#fbfaff</code>;</vf-text></li>
+                <li><vf-text>the checkbox must be <code>20px</code> wide and <code>20px</code> high;</vf-text></li>
+                <li><vf-text>the submit button must have the background colour <code>#6d5fb3</code>, <code>white</code> text, no border, <code>10px</code> of space inside at the top and bottom and <code>20px</code> on the sides, and rounded corners of <code>6px</code>;</vf-text></li>
+                <li><vf-text>only the links whose address starts with <code>https</code> (the external link) must have the colour <code>#e07a5f</code>.</vf-text></li>
             </vf-list>
             <vf-callout type="exercici">
                 *Exercise 14b.4. :not(), ::first-letter and the cascade.* Create <code>magazine.html</code>.
@@ -309,10 +309,10 @@
             </vf-list>
             <vf-text>*CSS.* Write these rules:</vf-text>
             <vf-list>
-                <li><vf-text><code>nav a:not(.active)</code>: colour <code>#888888</code>;</vf-text></li>
-                <li><vf-text><code>nav a.active</code>: colour <code>#6d5fb3</code> and bold;</vf-text></li>
-                <li><vf-text><code>.intro::first-letter</code>: size <code>3rem</code> and colour <code>#6d5fb3</code>;</vf-text></li>
-                <li><vf-text>in this order: <code>#main-title</code> in <code>red</code>, <code>.title</code> in <code>green</code> and <code>h2</code> in <code>blue</code>.</vf-text></li>
+                <li><vf-text>all the links of the navigation that are *not* the active one must have the colour <code>#888888</code> (in one rule, without adding classes);</vf-text></li>
+                <li><vf-text>the active link of the navigation must have the colour <code>#6d5fb3</code> and be bold;</vf-text></li>
+                <li><vf-text>only the first letter of the intro paragraph must have a size of <code>3rem</code> and the colour <code>#6d5fb3</code>;</vf-text></li>
+                <li><vf-text>in this order, three rules for the same title: one with its id in <code>red</code>, one with its class in <code>green</code> and one with its tag in <code>blue</code>.</vf-text></li>
             </vf-list>
             <vf-text>Before you reload, write in an HTML comment which colour the <code>&lt;h2&gt;</code> will have. Then move the rules around: does the order change anything? Why?</vf-text>
         </vf-content>

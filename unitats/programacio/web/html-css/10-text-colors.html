@@ -361,10 +361,10 @@
             </vf-list>
             <vf-text>*CSS.* Write these rules:</vf-text>
             <vf-list>
-                <li><vf-text><code>body</code>: font <code>"Lora", serif</code>;</vf-text></li>
-                <li><vf-text><code>h1</code>: font <code>"Pacifico", cursive</code>, size <code>3rem</code>, centred (<code>text-align: center</code>) and colour <code>#6d5fb3</code>;</vf-text></li>
-                <li><vf-text><code>.author</code>: italic (<code>font-style: italic</code>), aligned to the right and colour <code>#888888</code>;</vf-text></li>
-                <li><vf-text><code>.verse</code>: size <code>1.1rem</code> and <code>line-height: 1.8</code>.</vf-text></li>
+                <li><vf-text>all the text of the page must have the font Lora (with <code>serif</code> as the backup font);</vf-text></li>
+                <li><vf-text>the title of the poem must have the font Pacifico (with <code>cursive</code> as the backup font), a size of <code>3rem</code>, be centred and have the colour <code>#6d5fb3</code>;</vf-text></li>
+                <li><vf-text>the name of the poet must be in italics, aligned to the right and have the colour <code>#888888</code>;</vf-text></li>
+                <li><vf-text>the stanzas must have a size of <code>1.1rem</code> and a line spacing of <code>1.8</code>.</vf-text></li>
             </vf-list>
             <vf-callout type="exercici">
                 *Exercise 10.2. A newspaper article.* Create <code>news.html</code>.
@@ -378,13 +378,13 @@
             </vf-list>
             <vf-text>*CSS.* Write these rules:</vf-text>
             <vf-list>
-                <li><vf-text><code>body</code>: size <code>1rem</code> and <code>line-height: 1.6</code>;</vf-text></li>
-                <li><vf-text><code>h1</code>: size <code>2.5rem</code> and <code>font-weight: 800</code>;</vf-text></li>
-                <li><vf-text><code>.subtitle</code>: size <code>1.25rem</code> and <code>font-weight: 300</code>;</vf-text></li>
-                <li><vf-text><code>.date</code>: in capitals (<code>text-transform: uppercase</code>), <code>letter-spacing: 2px</code>, size <code>0.8rem</code> and colour <code>#888888</code>;</vf-text></li>
-                <li><vf-text><code>article p</code>: justified (<code>text-align: justify</code>).</vf-text></li>
+                <li><vf-text>the text of the whole page must have a size of <code>1rem</code> and a line spacing of <code>1.6</code>;</vf-text></li>
+                <li><vf-text>the headline must have a size of <code>2.5rem</code> and be very bold (weight <code>800</code>);</vf-text></li>
+                <li><vf-text>the subtitle must have a size of <code>1.25rem</code> and be thin (weight <code>300</code>);</vf-text></li>
+                <li><vf-text>the date must be in capitals, with <code>2px</code> of space between the letters, a size of <code>0.8rem</code> and the colour <code>#888888</code>;</vf-text></li>
+                <li><vf-text>the paragraphs of the article must be justified.</vf-text></li>
             </vf-list>
-            <vf-text>Change the <code>font-size</code> of <code>body</code> to <code>1.25rem</code>: everything with <code>rem</code> grows at the same time.</vf-text>
+            <vf-text>Change the text size of the whole page to <code>1.25rem</code>: everything with <code>rem</code> grows at the same time.</vf-text>
             <vf-callout type="exercici">
                 *Exercise 10.3. Navigation links.* Create <code>links.html</code>.
             </vf-callout>
@@ -395,10 +395,10 @@
             </vf-list>
             <vf-text>*CSS.* Write these rules:</vf-text>
             <vf-list>
-                <li><vf-text><code>header</code>: background colour <code>#222222</code> and <code>padding: 20px</code>;</vf-text></li>
-                <li><vf-text><code>nav a</code>: colour <code>white</code>, *no underline*, in capitals and <code>margin-right: 20px</code>;</vf-text></li>
-                <li><vf-text><code>nav a:hover</code>: *underlined* (<code>text-decoration: underline</code>) and colour <code>#ffd166</code>;</vf-text></li>
-                <li><vf-text><code>main a</code>: colour <code>#6d5fb3</code>, bold.</vf-text></li>
+                <li><vf-text>the header must have the background colour <code>#222222</code> and <code>20px</code> of space inside;</vf-text></li>
+                <li><vf-text>the links of the navigation must be <code>white</code>, with *no underline*, in capitals and with <code>20px</code> of space on their right;</vf-text></li>
+                <li><vf-text>when the mouse is over a link of the navigation, it must be *underlined* and have the colour <code>#ffd166</code>;</vf-text></li>
+                <li><vf-text>the link of the main content must have the colour <code>#6d5fb3</code> and be bold.</vf-text></li>
             </vf-list>
             <vf-text>Check that the link of the <code>&lt;main&gt;</code> is still underlined: only the links of the <code>&lt;nav&gt;</code> lose the underline.</vf-text>
             <vf-callout type="exercici">
@@ -411,12 +411,12 @@
             </vf-list>
             <vf-text>*CSS.* Write these rules:</vf-text>
             <vf-list>
-                <li><vf-text><code>.hero</code>: background image <code>url("../images/hero.jpg")</code>, <code>background-size: cover</code>, <code>background-position: center</code>, <code>padding: 80px 20px</code>, centred text and colour <code>white</code>;</vf-text></li>
-                <li><vf-text><code>.hero h1, .hero p</code>: <code>text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7)</code>, so you can read the text on any photo;</vf-text></li>
-                <li><vf-text><code>body</code>: background colour <code>#fafafa</code>;</vf-text></li>
-                <li><vf-text><code>.highlight</code>: background colour <code>rgba(109, 95, 179, 0.15)</code>.</vf-text></li>
+                <li><vf-text>the hero header must have the photo <code>hero.jpg</code> as background image, covering the whole header and centred; it must have <code>80px</code> of space inside at the top and bottom and <code>20px</code> on the sides, and the text centred and <code>white</code>;</vf-text></li>
+                <li><vf-text>the title and the paragraph of the hero header must have a dark shadow behind the letters (<code>0 2px 4px rgba(0, 0, 0, 0.7)</code>), so you can read the text on any photo;</vf-text></li>
+                <li><vf-text>the whole page must have the background colour <code>#fafafa</code>;</vf-text></li>
+                <li><vf-text>the highlighted section must have a purple background that is almost transparent: <code>rgba(109, 95, 179, 0.15)</code>.</vf-text></li>
             </vf-list>
-            <vf-text>The path has <code>../</code> because the CSS file is inside the <code>css</code> folder: first it goes up one folder and then it goes into <code>images</code>.</vf-text>
+            <vf-text>Careful with the path of the image: it is relative to the CSS file, which is inside the <code>css</code> folder.</vf-text>
         </vf-content>
 
         <vf-title level="2">More exercises</vf-title>
@@ -433,14 +433,14 @@
             </vf-list>
             <vf-text>*CSS.* Write these rules:</vf-text>
             <vf-list>
-                <li><vf-text><code>body</code>: font <code>Arial, sans-serif</code> and background colour <code>#f0f0f0</code>;</vf-text></li>
-                <li><vf-text><code>.profile</code>: background colour <code>#ef6b5c</code>, <code>padding: 20px</code>, <code>margin: 50px auto</code>, width <code>860px</code> and <code>border-radius: 6px</code>;</vf-text></li>
-                <li><vf-text><code>.photo</code>: width <code>400px</code>;</vf-text></li>
-                <li><vf-text><code>.info</code>: centred text;</vf-text></li>
-                <li><vf-text><code>h1</code>: size <code>2rem</code>; <code>h2</code>: size <code>1.5rem</code>;</vf-text></li>
-                <li><vf-text><code>table</code>: width <code>100%</code>;</vf-text></li>
-                <li><vf-text><code>.button</code>: background colour <code>#f6f1bd</code>, colour <code>black</code>, *no underline*, in capitals and <code>padding: 18px 20px</code>;</vf-text></li>
-                <li><vf-text><code>.button:hover</code>: background colour <code>white</code>.</vf-text></li>
+                <li><vf-text>the whole page must have the font <code>Arial, sans-serif</code> and the background colour <code>#f0f0f0</code>;</vf-text></li>
+                <li><vf-text>the profile box must have the background colour <code>#ef6b5c</code>, <code>20px</code> of space inside, <code>50px</code> of space above and below, be centred on the page, be <code>860px</code> wide and have rounded corners of <code>6px</code>;</vf-text></li>
+                <li><vf-text>the photo must be <code>400px</code> wide;</vf-text></li>
+                <li><vf-text>the text of the information block must be centred;</vf-text></li>
+                <li><vf-text>your name must have a size of <code>2rem</code> and the title “Interests” a size of <code>1.5rem</code>;</vf-text></li>
+                <li><vf-text>the table must take all the width available;</vf-text></li>
+                <li><vf-text>the buttons must have the background colour <code>#f6f1bd</code>, black text, *no underline*, be in capitals and have <code>18px</code> of space inside at the top and bottom and <code>20px</code> on the sides;</vf-text></li>
+                <li><vf-text>when the mouse is over a button, its background must change to <code>white</code>.</vf-text></li>
             </vf-list>
             <vf-text>The photo and the information are not side by side yet: you will put them in a row with flexbox in lesson 12. For now, one under the other is fine.</vf-text>
             <vf-callout type="exercici">
@@ -455,15 +455,15 @@
             </vf-list>
             <vf-text>*CSS.* Write these rules:</vf-text>
             <vf-list>
-                <li><vf-text><code>body</code>: background colour <code>#ff7f50</code> and font <code>"Noto Sans", sans-serif</code> (Google Fonts);</vf-text></li>
-                <li><vf-text><code>.box</code>: background colour <code>white</code>, width <code>500px</code>, <code>margin: 40px auto</code>, <code>padding: 20px</code>, <code>border-radius: 6px</code> and centred text;</vf-text></li>
-                <li><vf-text><code>h1, h2, label</code>: colour <code>#ff7f50</code>; <code>h1, h2</code>: in capitals;</vf-text></li>
-                <li><vf-text><code>label</code>: <code>display: block</code>;</vf-text></li>
-                <li><vf-text><code>input[type="text"], input[type="date"], input[type="email"], input[type="password"], input[type="number"]</code>: width <code>300px</code>, <code>border: 1px solid #ff7f50</code> and <code>border-radius: 3px</code>;</vf-text></li>
-                <li><vf-text><code>input:focus</code>: <code>outline: 2px solid #ff7f50</code>;</vf-text></li>
-                <li><vf-text><code>button</code>: width <code>300px</code>, background colour <code>#ff7f50</code>, colour <code>white</code>, <code>border: none</code>, size <code>1.2rem</code> and in capitals.</vf-text></li>
+                <li><vf-text>the whole page must have the background colour <code>#ff7f50</code> and the font Noto Sans from Google Fonts (with <code>sans-serif</code> as the backup font);</vf-text></li>
+                <li><vf-text>the box must have a <code>white</code> background, be <code>500px</code> wide, have <code>40px</code> of space above and below, be centred on the page, have <code>20px</code> of space inside, rounded corners of <code>6px</code> and the text centred;</vf-text></li>
+                <li><vf-text>the two titles and all the labels must have the colour <code>#ff7f50</code>, and the two titles must be in capitals;</vf-text></li>
+                <li><vf-text>every label must take a whole line (the field goes under it);</vf-text></li>
+                <li><vf-text>the fields where you write (text, date, email, password and number) must be <code>300px</code> wide, with a solid border of <code>1px</code> in <code>#ff7f50</code> and rounded corners of <code>3px</code>;</vf-text></li>
+                <li><vf-text>when you click on a field to write in it, it must show a solid outline of <code>2px</code> in <code>#ff7f50</code>;</vf-text></li>
+                <li><vf-text>the button must be <code>300px</code> wide, with the background colour <code>#ff7f50</code>, <code>white</code> text, no border, a size of <code>1.2rem</code> and in capitals.</vf-text></li>
             </vf-list>
-            <vf-text>The attribute selectors (<code>input[type="text"]</code>) are explained in Advanced selectors; for now, copy them as they are.</vf-text>
+            <vf-text>To choose only some types of <code>&lt;input&gt;</code> you need attribute selectors: look for them in Advanced selectors.</vf-text>
         </vf-content>
 
         <vf-hr></vf-hr>

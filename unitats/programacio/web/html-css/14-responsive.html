@@ -440,11 +440,11 @@
             </vf-list>
             <vf-text>*CSS.* Write these rules:</vf-text>
             <vf-list>
-                <li><vf-text><code>img</code>: <code>max-width: 100%</code> and <code>height: auto</code>;</vf-text></li>
-                <li><vf-text><code>body</code>: <code>padding: 10px</code> and <code>margin: 0</code>;</vf-text></li>
-                <li><vf-text><code>.hero-img</code>: <code>border-radius: 10px</code>.</vf-text></li>
+                <li><vf-text>all the images must never be wider than their container, and they must keep their proportions (the height adapts by itself);</vf-text></li>
+                <li><vf-text>the whole page must have <code>10px</code> of space inside and no space outside;</vf-text></li>
+                <li><vf-text>the big photo must have rounded corners of <code>10px</code>.</vf-text></li>
             </vf-list>
-            <vf-text>Open DevTools, choose a phone in device mode and check that you never have to scroll to the side. Then remove the <code>img</code> rule and see what happens.</vf-text>
+            <vf-text>Open DevTools, choose a phone in device mode and check that you never have to scroll to the side. Then remove the rule of the images and see what happens.</vf-text>
             <vf-callout type="exercici">
                 *Exercise 14.2. Cards: one, two, three columns.* Create <code>responsive-cards.html</code>. Work *mobile first*: first the rules for the phone, then the media queries with <code>min-width</code>.
             </vf-callout>
@@ -455,10 +455,10 @@
             </vf-list>
             <vf-text>*CSS.* Write these rules:</vf-text>
             <vf-list>
-                <li><vf-text><code>.cards</code>: <code>display: grid</code>, <code>grid-template-columns: 1fr</code> and <code>gap: 20px</code>;</vf-text></li>
-                <li><vf-text><code>.card</code>: <code>padding: 20px</code>, background colour <code>white</code> and <code>border-radius: 10px</code>;</vf-text></li>
-                <li><vf-text><code>@media (min-width: 600px)</code>: <code>.cards</code> with <code>grid-template-columns: repeat(2, 1fr)</code>;</vf-text></li>
-                <li><vf-text><code>@media (min-width: 900px)</code>: <code>.cards</code> with <code>grid-template-columns: repeat(3, 1fr)</code>.</vf-text></li>
+                <li><vf-text>the section of cards must be a grid of one single column, with <code>20px</code> between the cards (this is the phone);</vf-text></li>
+                <li><vf-text>the cards must have <code>20px</code> of space inside, a <code>white</code> background and rounded corners of <code>10px</code>;</vf-text></li>
+                <li><vf-text>when the screen is at least <code>600px</code> wide, the grid must have 2 columns of the same width;</vf-text></li>
+                <li><vf-text>when the screen is at least <code>900px</code> wide, the grid must have 3 columns of the same width.</vf-text></li>
             </vf-list>
             <vf-callout type="exercici">
                 *Exercise 14.3. A nav bar that turns into a column.* Copy the nav bar of exercise 12.3 into <code>responsive-nav.html</code>, with the same HTML and CSS.
@@ -469,9 +469,9 @@
             </vf-list>
             <vf-text>*CSS.* Write these rules:</vf-text>
             <vf-list>
-                <li><vf-text>at the end of the file, <code>@media (max-width: 600px)</code>:</vf-text></li>
-                <li><vf-text>inside it, <code>.site-header</code>: <code>flex-direction: column</code>, <code>gap: 12px</code> and centred text;</vf-text></li>
-                <li><vf-text>inside it, <code>.menu</code>: <code>flex-direction: column</code> and <code>gap: 8px</code>.</vf-text></li>
+                <li><vf-text>at the end of the file, a media query for screens that are <code>600px</code> wide or less; inside it:</vf-text></li>
+                <li><vf-text>the logo and the menu of the header must go one under the other, with <code>12px</code> between them and the text centred;</vf-text></li>
+                <li><vf-text>the links of the menu must also go one under the other, with <code>8px</code> between them.</vf-text></li>
             </vf-list>
             <vf-callout type="exercici">
                 *Exercise 14.4. A sidebar only for big screens.* Create <code>sidebar.html</code>, mobile first.
@@ -483,80 +483,11 @@
             </vf-list>
             <vf-text>*CSS.* Write these rules:</vf-text>
             <vf-list>
-                <li><vf-text><code>h1</code>: size <code>1.8rem</code>;</vf-text></li>
-                <li><vf-text><code>aside</code>: <code>display: none</code> (on a phone it is hidden);</vf-text></li>
-                <li><vf-text><code>@media (min-width: 768px)</code>: <code>h1</code> with size <code>3rem</code>; <code>.layout</code> with <code>display: grid</code>, <code>grid-template-columns: 2fr 1fr</code> and <code>gap: 20px</code>; <code>aside</code> with <code>display: block</code>.</vf-text></li>
+                <li><vf-text>the title must have a size of <code>1.8rem</code>;</vf-text></li>
+                <li><vf-text>the sidebar must be hidden (on a phone you do not see it);</vf-text></li>
+                <li><vf-text>when the screen is at least <code>768px</code> wide: the title must have a size of <code>3rem</code>; the layout must be a grid of two columns with <code>20px</code> between them, where the main content is twice as wide as the sidebar; and the sidebar must be visible again.</vf-text></li>
             </vf-list>
             <vf-text>Add a <code>&lt;p&gt;</code> at the end of the page with your opinion, in two lines: is it a good idea to hide content on mobile?</vf-text>
-            <vf-details summary="Show the solution (Exercise 14.3)">
-                <vf-code language="css">
-                    @media (max-width: 600px) {
-                        .site-header {
-                            flex-direction: column;
-                            gap: 12px;
-                            text-align: center;
-                        }
-
-                        .menu {
-                            flex-direction: column;
-                            gap: 8px;
-                        }
-                    }
-                </vf-code>
-                <vf-row>
-                    <vf-col classes="col-md-5">
-                        <vf-preview label="Narrow preview (under 600px): the media query is active">
-                            &lt;style&gt;
-                                .site-header {
-                                    display: flex;
-                                    justify-content: space-between;
-                                    align-items: center;
-                                    padding: 15px;
-                                    background-color: #2b2b40;
-                                }
-
-                                .menu {
-                                    display: flex;
-                                    gap: 15px;
-                                    list-style: none;
-                                    margin: 0;
-                                    padding: 0;
-                                }
-
-                                .menu a {
-                                    color: white;
-                                    text-decoration: none;
-                                }
-
-                                @media (max-width: 600px) {
-                                    .site-header {
-                                        flex-direction: column;
-                                        gap: 12px;
-                                        text-align: center;
-                                    }
-
-                                    .menu {
-                                        flex-direction: column;
-                                        gap: 8px;
-                                    }
-                                }
-                            &lt;/style&gt;
-                            &lt;header class="site-header"&gt;
-                                &lt;div style="color:white;font-weight:bold"&gt;Marc Ferrer&lt;/div&gt;
-                                &lt;ul class="menu"&gt;
-                                    &lt;li&gt;&lt;a href="#"&gt;Home&lt;/a&gt;&lt;/li&gt;
-                                    &lt;li&gt;&lt;a href="#"&gt;About&lt;/a&gt;&lt;/li&gt;
-                                    &lt;li&gt;&lt;a href="#"&gt;Contact&lt;/a&gt;&lt;/li&gt;
-                                &lt;/ul&gt;
-                            &lt;/header&gt;
-                        </vf-preview>
-                    </vf-col>
-                </vf-row>
-                <vf-text>
-                    (The preview also gives <code>.site-header</code> and <code>.menu</code> their base flex styles from
-                    lesson 12, since the exercise solution only shows the <code>@media</code> block.)
-                </vf-text>
-            </vf-details>
         </vf-content>
 
         <vf-title level="2">More exercises</vf-title>
@@ -570,12 +501,12 @@
             </vf-list>
             <vf-text>*CSS.* Write these rules:</vf-text>
             <vf-list>
-                <li><vf-text><code>img, iframe</code>: <code>max-width: 100%</code>;</vf-text></li>
-                <li><vf-text><code>.gallery</code>: change it to <code>display: grid</code>, <code>grid-template-columns: 1fr</code> and <code>gap: 20px</code> (one column on a phone);</vf-text></li>
-                <li><vf-text><code>@media (min-width: 600px)</code>: <code>.gallery</code> with <code>grid-template-columns: repeat(2, 1fr)</code>;</vf-text></li>
-                <li><vf-text><code>@media (min-width: 900px)</code>: <code>.gallery</code> with <code>grid-template-columns: repeat(3, 1fr)</code>;</vf-text></li>
-                <li><vf-text><code>.songs</code>: <code>flex-direction: column</code> on a phone, and <code>flex-direction: row</code> from <code>900px</code>;</vf-text></li>
-                <li><vf-text><code>.main-photo</code>: width <code>100%</code> on a phone and <code>50%</code> from <code>900px</code>.</vf-text></li>
+                <li><vf-text>the images and the videos must never be wider than their container;</vf-text></li>
+                <li><vf-text>the gallery must change from flexbox to a grid of one single column, with <code>20px</code> between the images (on a phone);</vf-text></li>
+                <li><vf-text>when the screen is at least <code>600px</code> wide, the gallery must have 2 columns of the same width;</vf-text></li>
+                <li><vf-text>when the screen is at least <code>900px</code> wide, the gallery must have 3 columns of the same width;</vf-text></li>
+                <li><vf-text>the songs must be one under the other on a phone, and side by side when the screen is at least <code>900px</code> wide;</vf-text></li>
+                <li><vf-text>the main photo must take all the width on a phone, and half the width when the screen is at least <code>900px</code> wide.</vf-text></li>
             </vf-list>
         </vf-content>
 

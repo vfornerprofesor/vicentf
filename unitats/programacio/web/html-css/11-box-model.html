@@ -321,11 +321,11 @@
             </vf-list>
             <vf-text>*CSS.* Write these rules:</vf-text>
             <vf-list>
-                <li><vf-text><code>* { box-sizing: border-box; }</code> at the top of the file;</vf-text></li>
-                <li><vf-text><code>body</code>: background colour <code>#eeeeee</code>;</vf-text></li>
-                <li><vf-text><code>.card</code>: width <code>300px</code>, <code>padding: 20px</code>, <code>border: 1px solid #dddddd</code>, background colour <code>white</code> and <code>margin: 40px auto</code> (it is centred);</vf-text></li>
-                <li><vf-text><code>.card img</code>: width <code>100%</code>;</vf-text></li>
-                <li><vf-text><code>.button</code>: <code>display: inline-block</code>, <code>padding: 10px 20px</code>, background colour <code>#6d5fb3</code>, colour <code>white</code>, no underline and <code>border-radius: 6px</code>.</vf-text></li>
+                <li><vf-text>at the top of the file, a rule so that the width of *all* the elements includes their padding and their border;</vf-text></li>
+                <li><vf-text>the whole page must have the background colour <code>#eeeeee</code>;</vf-text></li>
+                <li><vf-text>the card must be <code>300px</code> wide, with <code>20px</code> of space inside, a solid border of <code>1px</code> in <code>#dddddd</code>, a <code>white</code> background, <code>40px</code> of space above and below, and be centred on the page;</vf-text></li>
+                <li><vf-text>the image of the card must take all the width of the card;</vf-text></li>
+                <li><vf-text>the button must be a box that stays in the line of the text but accepts padding, with <code>10px</code> of space inside at the top and bottom and <code>20px</code> on the sides, the background colour <code>#6d5fb3</code>, <code>white</code> text, no underline and rounded corners of <code>6px</code>.</vf-text></li>
             </vf-list>
             <vf-callout type="exercici">
                 *Exercise 11.2. Measure two boxes.* Create <code>boxes.html</code>. *Do not* put the universal <code>box-sizing</code> rule in this file.
@@ -336,8 +336,8 @@
             </vf-list>
             <vf-text>*CSS.* Write these rules:</vf-text>
             <vf-list>
-                <li><vf-text><code>.box-a, .box-b</code>: width <code>200px</code>, <code>padding: 20px</code>, <code>border: 5px solid #6d5fb3</code> and <code>margin-bottom: 20px</code>;</vf-text></li>
-                <li><vf-text><code>.box-b</code>: <code>box-sizing: border-box</code>.</vf-text></li>
+                <li><vf-text>both boxes, in one single rule: <code>200px</code> wide, <code>20px</code> of space inside, a solid border of <code>5px</code> in <code>#6d5fb3</code> and <code>20px</code> of space below;</vf-text></li>
+                <li><vf-text>only the second box: its width must include the padding and the border.</vf-text></li>
             </vf-list>
             <vf-text>Measure both boxes in DevTools and write the real width inside each <code>&lt;p&gt;</code> (for example “I am 250px wide”). Explain in one more <code>&lt;p&gt;</code> why they are different.</vf-text>
             <vf-callout type="exercici">
@@ -350,9 +350,9 @@
             </vf-list>
             <vf-text>*CSS.* Write these rules:</vf-text>
             <vf-list>
-                <li><vf-text><code>.product</code>: <code>padding: 16px</code>, <code>margin-bottom: 20px</code>, background colour <code>white</code>, <code>border-radius: 12px</code> and <code>box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12)</code>;</vf-text></li>
-                <li><vf-text><code>.product:hover</code>: <code>box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25)</code>;</vf-text></li>
-                <li><vf-text><code>.price</code>: <code>display: inline-block</code>, <code>padding: 4px 10px</code>, background colour <code>#ffd166</code>, <code>border-radius: 20px</code> and bold.</vf-text></li>
+                <li><vf-text>the products must have <code>16px</code> of space inside, <code>20px</code> of space below, a <code>white</code> background, rounded corners of <code>12px</code> and a soft shadow (<code>0 2px 8px rgba(0, 0, 0, 0.12)</code>);</vf-text></li>
+                <li><vf-text>when the mouse is over a product, the shadow must get bigger and darker (<code>0 6px 18px rgba(0, 0, 0, 0.25)</code>);</vf-text></li>
+                <li><vf-text>the price must be a box that stays in the line of the text but accepts padding, with <code>4px</code> of space inside at the top and bottom and <code>10px</code> on the sides, the background colour <code>#ffd166</code>, rounded corners of <code>20px</code> and bold text.</vf-text></li>
             </vf-list>
             <vf-callout type="exercici">
                 *Exercise 11.4. A centred page with button links.* Create <code>centred.html</code>.
@@ -364,11 +364,11 @@
             </vf-list>
             <vf-text>*CSS.* Write these rules:</vf-text>
             <vf-list>
-                <li><vf-text><code>.container</code>: <code>max-width: 1000px</code>, <code>margin: 0 auto</code> and <code>padding: 0 20px</code>;</vf-text></li>
-                <li><vf-text><code>nav a</code>: <code>display: inline-block</code>, <code>padding: 10px 18px</code>, <code>margin: 4px</code>, background colour <code>#3d405b</code>, colour <code>white</code>, no underline and <code>border-radius: 8px</code>;</vf-text></li>
-                <li><vf-text><code>nav a:hover</code>: background colour <code>#e07a5f</code>;</vf-text></li>
-                <li><vf-text><code>section</code>: <code>padding: 20px</code>, <code>margin-bottom: 30px</code> and <code>border-left: 5px solid #e07a5f</code>;</vf-text></li>
-                <li><vf-text><code>footer</code>: <code>border-top: 1px solid #cccccc</code>, <code>padding-top: 20px</code> and <code>margin-top: 40px</code>.</vf-text></li>
+                <li><vf-text>the container must be <code>1000px</code> wide at most, centred on the page, and have <code>20px</code> of space inside on the left and right;</vf-text></li>
+                <li><vf-text>the links of the navigation must look like buttons: boxes that stay in the line but accept padding, with <code>10px</code> of space inside at the top and bottom and <code>18px</code> on the sides, <code>4px</code> of space around them, the background colour <code>#3d405b</code>, <code>white</code> text, no underline and rounded corners of <code>8px</code>;</vf-text></li>
+                <li><vf-text>when the mouse is over a link of the navigation, its background must change to <code>#e07a5f</code>;</vf-text></li>
+                <li><vf-text>the sections must have <code>20px</code> of space inside, <code>30px</code> of space below and a solid line of <code>5px</code> in <code>#e07a5f</code> on their left side;</vf-text></li>
+                <li><vf-text>the footer must have a solid line of <code>1px</code> in <code>#cccccc</code> at the top, <code>20px</code> of space inside at the top and <code>40px</code> of space above it.</vf-text></li>
             </vf-list>
             <vf-text>Make the window wider and narrower: the content never gets wider than 1000px and it is always in the middle.</vf-text>
         </vf-content>
@@ -402,11 +402,11 @@
             </vf-list>
             <vf-text>*CSS.* Write these rules:</vf-text>
             <vf-list>
-                <li><vf-text><code>.film</code>: centred text, background colour <code>bisque</code>, width <code>50%</code>, <code>margin: 0 auto</code>, <code>border: 2px solid coral</code>, <code>border-radius: 15px</code>, <code>box-shadow: 0 0 20px coral</code> and <code>padding-bottom: 30px</code>;</vf-text></li>
-                <li><vf-text><code>.poster</code>: width <code>200px</code>;</vf-text></li>
-                <li><vf-text><code>h1, p</code>: colour <code>coral</code>;</vf-text></li>
-                <li><vf-text><code>.actors-title</code>: bold;</vf-text></li>
-                <li><vf-text><code>.actors</code>: <code>list-style: none</code>, <code>width: fit-content</code>, <code>margin: 0 auto</code> and <code>padding: 0</code>.</vf-text></li>
+                <li><vf-text>the film card must have the text centred, the background colour <code>bisque</code>, half the width of the page, be centred on the page, have a solid border of <code>2px</code> in <code>coral</code>, rounded corners of <code>15px</code>, a <code>coral</code> glow around it (a shadow of <code>20px</code> that does not move: <code>0 0 20px coral</code>) and <code>30px</code> of space inside at the bottom;</vf-text></li>
+                <li><vf-text>the poster must be <code>200px</code> wide;</vf-text></li>
+                <li><vf-text>the title and all the paragraphs must have the colour <code>coral</code>;</vf-text></li>
+                <li><vf-text>the title of the list of actors must be bold;</vf-text></li>
+                <li><vf-text>the list of actors must have no bullets, be only as wide as its content, be centred and have no space inside.</vf-text></li>
             </vf-list>
             <vf-callout type="exercici">
                 *Exercise 11.6. Birthday card.* Create <code>birthday.html</code>. The picture is the model.
@@ -419,11 +419,11 @@
             </vf-list>
             <vf-text>*CSS.* Write these rules:</vf-text>
             <vf-list>
-                <li><vf-text><code>body</code>: font <code>Arial, sans-serif</code> and background colour <code>#f0f0f0</code>;</vf-text></li>
-                <li><vf-text><code>.birthday-card</code>: width <code>550px</code>, <code>margin: 90px auto</code>, <code>padding: 20px</code>, background colour <code>white</code>, <code>border-radius: 10px</code>, <code>box-shadow: 0 0 10px grey</code> and centred text;</vf-text></li>
-                <li><vf-text><code>.message h1</code>: colour <code>#ff5733</code> and size <code>24px</code>;</vf-text></li>
-                <li><vf-text><code>.message p</code>: size <code>18px</code>;</vf-text></li>
-                <li><vf-text><code>.picture img</code>: <code>max-width: 50%</code> and <code>margin-top: 20px</code>.</vf-text></li>
+                <li><vf-text>the whole page must have the font <code>Arial, sans-serif</code> and the background colour <code>#f0f0f0</code>;</vf-text></li>
+                <li><vf-text>the card must be <code>550px</code> wide, have <code>90px</code> of space above and below, be centred on the page, have <code>20px</code> of space inside, a <code>white</code> background, rounded corners of <code>10px</code>, a <code>grey</code> glow around it (<code>0 0 10px grey</code>) and the text centred;</vf-text></li>
+                <li><vf-text>the title of the message must have the colour <code>#ff5733</code> and a size of <code>24px</code>;</vf-text></li>
+                <li><vf-text>the paragraph of the message must have a size of <code>18px</code>;</vf-text></li>
+                <li><vf-text>the image of the cake must be at most half the width of its box and have <code>20px</code> of space above it.</vf-text></li>
             </vf-list>
         </vf-content>
 

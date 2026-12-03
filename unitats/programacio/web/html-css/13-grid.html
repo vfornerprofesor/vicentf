@@ -314,9 +314,9 @@
             </vf-list>
             <vf-text>*CSS.* Write these rules:</vf-text>
             <vf-list>
-                <li><vf-text><code>.grid</code>: <code>display: grid</code>, <code>grid-template-columns: repeat(3, 1fr)</code>, <code>gap: 10px</code> and <code>max-width: 400px</code>;</vf-text></li>
-                <li><vf-text><code>.square</code>: height <code>100px</code>, background colour <code>#6d5fb3</code>, colour <code>white</code>, <code>border-radius: 8px</code>, and the number in the middle with <code>display: flex</code>, <code>justify-content: center</code> and <code>align-items: center</code>;</vf-text></li>
-                <li><vf-text><code>.square.special</code>: background colour <code>#ffd166</code> and colour <code>#333333</code>.</vf-text></li>
+                <li><vf-text>the container must be a grid of 3 columns of the same width, with <code>10px</code> between the squares, and be <code>400px</code> wide at most;</vf-text></li>
+                <li><vf-text>the squares must be <code>100px</code> high, with the background colour <code>#6d5fb3</code>, <code>white</code> text, rounded corners of <code>8px</code> and the number exactly in the middle (horizontally and vertically, with flexbox);</vf-text></li>
+                <li><vf-text>the special square (only that one) must have the background colour <code>#ffd166</code> and the text colour <code>#333333</code>.</vf-text></li>
             </vf-list>
             <vf-callout type="exercici">
                 *Exercise 13.2. A photo gallery.* Create <code>gallery.html</code> and put eight photos in the folder <code>images</code>.
@@ -329,11 +329,11 @@
             </vf-list>
             <vf-text>*CSS.* Write these rules:</vf-text>
             <vf-list>
-                <li><vf-text><code>.gallery</code>: <code>display: grid</code>, <code>grid-template-columns: repeat(auto-fit, minmax(150px, 1fr))</code> and <code>gap: 10px</code>;</vf-text></li>
-                <li><vf-text><code>.gallery img</code>: width <code>100%</code>, height <code>150px</code>, <code>object-fit: cover</code> and <code>border-radius: 6px</code>;</vf-text></li>
-                <li><vf-text><code>.notes</code>: colour <code>#888888</code> and italic.</vf-text></li>
+                <li><vf-text>the gallery must be a grid with as many columns as fit in the window, each column at least <code>150px</code> wide and all of them sharing the free space in equal parts; <code>10px</code> between the photos;</vf-text></li>
+                <li><vf-text>the photos must take all the width of their cell, be <code>150px</code> high, fill that space without being deformed (they are cut if necessary) and have rounded corners of <code>6px</code>;</vf-text></li>
+                <li><vf-text>the notes must have the colour <code>#888888</code> and be in italics.</vf-text></li>
             </vf-list>
-            <vf-text>Resize the window and write in <code>.notes</code> how many columns you see with a wide, a medium and a narrow window.</vf-text>
+            <vf-text>Resize the window and write in the notes how many columns you see with a wide, a medium and a narrow window.</vf-text>
             <vf-callout type="exercici">
                 *Exercise 13.3. A page with a sidebar.* Create <code>blog.html</code>.
             </vf-callout>
@@ -345,10 +345,10 @@
             </vf-list>
             <vf-text>*CSS.* Write these rules:</vf-text>
             <vf-list>
-                <li><vf-text><code>.layout</code>: <code>display: grid</code>, <code>grid-template-columns: 1fr 280px</code> and <code>gap: 20px</code>;</vf-text></li>
-                <li><vf-text><code>main</code>: <code>padding: 20px</code> and background colour <code>white</code>;</vf-text></li>
-                <li><vf-text><code>aside</code>: <code>padding: 20px</code>, background colour <code>#f4f1fb</code> and <code>border-radius: 8px</code>;</vf-text></li>
-                <li><vf-text><code>header, footer</code>: background colour <code>#2b2b40</code>, colour <code>white</code>, <code>padding: 20px</code> and centred text.</vf-text></li>
+                <li><vf-text>the layout must be a grid of two columns with <code>20px</code> between them: the sidebar always <code>280px</code> wide, and the main content takes all the rest of the space;</vf-text></li>
+                <li><vf-text>the main content must have <code>20px</code> of space inside and a <code>white</code> background;</vf-text></li>
+                <li><vf-text>the sidebar must have <code>20px</code> of space inside, the background colour <code>#f4f1fb</code> and rounded corners of <code>8px</code>;</vf-text></li>
+                <li><vf-text>the header and the footer, in one single rule: background colour <code>#2b2b40</code>, <code>white</code> text, <code>20px</code> of space inside and the text centred.</vf-text></li>
             </vf-list>
         </vf-content>
 
@@ -377,12 +377,12 @@
             </vf-list>
             <vf-text>*CSS.* Write these rules:</vf-text>
             <vf-list>
-                <li><vf-text><code>.board</code>: <code>display: grid</code>, <code>grid-template-columns: repeat(10, 50px)</code>, <code>grid-template-rows: repeat(10, 50px)</code>, width <code>500px</code> and <code>margin: 40px auto</code>;</vf-text></li>
-                <li><vf-text><code>.edge</code>: background colour <code>#c35e2e</code>;</vf-text></li>
-                <li><vf-text><code>.light</code>: background colour <code>#d1beb1</code>;</vf-text></li>
-                <li><vf-text><code>.dark</code>: background colour <code>#473d36</code>;</vf-text></li>
-                <li><vf-text><code>.edge, .light, .dark</code>: <code>display: flex</code>, <code>justify-content: center</code> and <code>align-items: center</code> (the content in the middle);</vf-text></li>
-                <li><vf-text><code>.flip</code>: <code>transform: rotate(180deg)</code>.</vf-text></li>
+                <li><vf-text>the board must be a grid of 10 columns and 10 rows, all of them of <code>50px</code>; it must be <code>500px</code> wide, have <code>40px</code> of space above and below and be centred on the page;</vf-text></li>
+                <li><vf-text>the edge cells must have the background colour <code>#c35e2e</code>;</vf-text></li>
+                <li><vf-text>the light squares must have the background colour <code>#d1beb1</code>;</vf-text></li>
+                <li><vf-text>the dark squares must have the background colour <code>#473d36</code>;</vf-text></li>
+                <li><vf-text>in all the cells (edge, light and dark), the content must be exactly in the middle, with flexbox;</vf-text></li>
+                <li><vf-text>the labels of the right column and the bottom row must be upside down (turned 180 degrees).</vf-text></li>
             </vf-list>
         </vf-content>
 
