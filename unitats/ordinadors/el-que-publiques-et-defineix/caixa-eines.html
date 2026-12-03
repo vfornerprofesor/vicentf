@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <style>
+        /* Pantalla de carrega: evita el flaix de contingut sense estils
+           mentre header.html (que porta tot el CSS/JS propi) encara no ha
+           arribat. Colors en literal, no variables de general.css: eixe
+           fitxer encara no ha carregat en este punt. */
+        #loading {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #6d5fb3;
+            transition: opacity .3s ease;
+        }
+        #loading.vf-loading-hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+        #loading .vf-spinner {
+            width: 48px;
+            height: 48px;
+            border: 5px solid rgba(255, 255, 255, .35);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: vf-spin .8s linear infinite;
+        }
+
+        @keyframes vf-spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+    <base href="../../../">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caixa d'eines del cineasta · El que publiques et defineix</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <link rel="stylesheet" href="unitats/ordinadors/agencia-ciberagents/agencia.css">
+
+    <div id="header"></div>
+    <script>$('#header').load('header.html');</script>
+
+</head>
+
+<body>
+    <div id="loading">
+        <div class="vf-spinner"></div>
+    </div>
+    <script>
+        // Xarxa de seguretat independent de header.html: si per qualsevol
+        // motiu no arriba a carregar (CDN caiguda, error de xarxa...), no
+        // ens quedem amb l'espera infinita.
+        setTimeout(function () {
+            var l = document.getElementById('loading');
+            if (l) { l.style.display = 'none'; }
+        }, 5000);
+    </script>
+
+    <div id="menu"></div>
+    <script>$('#menu').load('menu.html');</script>
+    <div id="content">
+        <vf-title level="1" subtitle="Canva vídeo (versió gratuïta) · privacitat · recursos lliures">Caixa d'eines del cineasta</vf-title>
+
+        <div class="center">
+            <vf-badge>1r ESO</vf-badge>
+            <vf-badge>Rodatge i muntatge (S7-S10)</vf-badge>
+        </div>
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/el-que-publiques-et-defineix/index.html"><i class="fas fa-map" aria-hidden="true"></i> Mapa de la unitat</vf-btn>
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/el-que-publiques-et-defineix/fase-4-muntatge.html"><i class="fas fa-film" aria-hidden="true"></i> Muntatge</vf-btn>
+
+        <div id="vf-index" levels="2"></div>
+
+        <vf-title level="2">1. Guia de Canva vídeo en 8 passos</vf-title>
+        <vf-content>
+            <vf-text>Canva funciona en el navegador dels ordinadors de l'aula (LliureX). Entreu amb el compte gratuït de «Digitalització saludable». Els noms dels botons poden canviar una mica segons l'idioma i la versió.</vf-text>
+            <vf-callout type="atencio">*Canva gratuït*: no uses elements, fotos, músiques ni plantilles amb la *corona* 👑. Són de pagament i, en exportar, Canva et demanaria pagar o eixirien amb marca d'aigua.</vf-callout>
+            <vf-steps>
+                <vf-step title="Crea el vídeo"><strong>Crea un disseny → Vídeo</strong>. Posa-li el títol del vídeo.
+                    <div class="vf-img-missing ag-pendent ag-img-pendent"><i class="far fa-image" aria-hidden="true"></i><span>PENDENT (professorat): captura de «Crea un disseny → Vídeo» en Canva.</span></div>
+                </vf-step>
+                <vf-step title="Puja el material"><strong>Càrregues → Puja fitxers</strong>: els clips, les imatges i la veu des de la carpeta del grup.
+                    <div class="vf-img-missing ag-pendent ag-img-pendent"><i class="far fa-image" aria-hidden="true"></i><span>PENDENT (professorat): captura del panell «Càrregues» amb el botó «Puja fitxers».</span></div>
+                </vf-step>
+                <vf-step title="Una escena per pàgina">Arrossega cada clip a una pàgina, en l'ordre del storyboard.
+                    <div class="vf-img-missing ag-pendent ag-img-pendent"><i class="far fa-image" aria-hidden="true"></i><span>PENDENT (professorat): captura de la línia de temps amb una escena per pàgina.</span></div>
+                </vf-step>
+                <vf-step title="Retalla">Selecciona el clip → tisores, o arrossega les vores en la línia de temps per a deixar només el tros bo.
+                    <div class="vf-img-missing ag-pendent ag-img-pendent"><i class="far fa-image" aria-hidden="true"></i><span>PENDENT (professorat): captura de l'eina de retallar un clip.</span></div>
+                </vf-step>
+                <vf-step title="La veu (gravada amb el mòbil)">Grava-la amb el mòbil (sessió 7), passa-la a l'ordinador amb <strong>OneDrive</strong> i puja-la a Canva des de <strong>Càrregues</strong>. Arrossega-la a la pàgina de la seua escena i comprova amb auriculars que se sent bé. Si Canva no accepta el fitxer, avisa el professorat.
+                    <div class="vf-img-missing ag-pendent ag-img-pendent"><i class="far fa-image" aria-hidden="true"></i><span>PENDENT (professorat): captura d'un àudio de veu col·locat davall d'una escena en la línia de temps.</span></div>
+                </vf-step>
+                <vf-step title="Text en pantalla"><strong>Text</strong> → escriu a mà la idea clau de cada escena: lletra gran, contrast alt, màxim 8-10 paraules. No useu els subtítols automàtics.
+                    <div class="vf-img-missing ag-pendent ag-img-pendent"><i class="far fa-image" aria-hidden="true"></i><span>PENDENT (professorat): captura d'una escena amb un text en pantalla gran i llegible.</span></div>
+                </vf-step>
+                <vf-step title="Música"><strong>Àudio</strong> → tria una peça de la biblioteca <strong>sense corona</strong> 👑 i baixa-li el volum perquè la veu se senta per damunt.
+                    <div class="vf-img-missing ag-pendent ag-img-pendent"><i class="far fa-image" aria-hidden="true"></i><span>PENDENT (professorat): captura del panell «Àudio» amb una peça sense corona i el control de volum.</span></div>
+                </vf-step>
+                <vf-step title="Crèdits i exportació">Última pàgina amb els recursos externs i el grup amb nom de pila o àlies → <strong>Comparteix → Baixa → MP4</strong> → desa'l en la carpeta del grup.
+                    <div class="vf-img-missing ag-pendent ag-img-pendent"><i class="far fa-image" aria-hidden="true"></i><span>PENDENT (professorat): captura de «Comparteix → Baixa» amb el format MP4 triat.</span></div>
+                </vf-step>
+            </vf-steps>
+            <vf-callout type="atencio">*Privacitat del projecte*: compartiu el disseny només amb els membres del grup i el professorat (*Comparteix → afegir persones*). No creeu cap enllaç públic. El vídeo final es projecta des de l'MP4.</vf-callout>
+            <vf-details summary="Errors típics">
+                <vf-list>
+                    <li>Deixar el clip sencer sense retallar (el vídeo passa de 3 minuts).</li>
+                    <li>Música més alta que la veu.</li>
+                    <li>Textos massa llargs o petits.</li>
+                    <li>Usar un element de pagament i que l'exportació demane pagar.</li>
+                    <li>Exportar en un format que no és MP4.</li>
+                </vf-list>
+            </vf-details>
+        </vf-content>
+
+        <vf-title level="2">2. Checklist de privacitat abans d'exportar</vf-title>
+        <vf-content>
+            <vf-text>Reproduïu el vídeo *pàgina a pàgina*, com en els plans prohibits, i marqueu:</vf-text>
+            <div class="eq-check">
+                <label><input type="checkbox"> El fons de cada pla: cap cartell del centre, portal, número ni carrer.</label>
+                <label><input type="checkbox"> Cap pantalla amb noms, correus o notificacions.</label>
+                <label><input type="checkbox"> Cap uniforme, dessuadora del centre ni roba amb el nom.</label>
+                <label><input type="checkbox"> Cap persona de pas que no haja acceptat aparéixer.</label>
+                <label><input type="checkbox"> Els crèdits només porten noms de pila o àlies.</label>
+                <label><input type="checkbox"> El disseny està compartit només amb el grup i el professorat.</label>
+            </div>
+        </vf-content>
+
+        <vf-title level="2">3. Bancs de recursos lliures</vf-title>
+        <vf-content>
+            <vf-concepts>
+                <vf-concept icon="fas fa-images" title="Openverse">Imatges i sons amb llicències CC. Busca i, en els filtres, marca *Ús: modificar o adaptar* si els vols retallar. En cada resultat hi ha un quadre *«Reconeix l'autoria»* amb el text per a copiar.
+                    <vf-btn classes="btn-short" link="https://openverse.org/">Openverse</vf-btn>
+                </vf-concept>
+                <vf-concept icon="fas fa-camera" title="Pixabay">Fotos, il·lustracions, vídeos i música amb la llicència pròpia de Pixabay (ús lliure; citar és bona pràctica). *Compte*: la primera fila de resultats sol ser d'un banc de pagament (anuncis); no la uses.
+                    <vf-btn classes="btn-short" link="https://pixabay.com/">Pixabay</vf-btn>
+                </vf-concept>
+                <vf-concept icon="fas fa-volume-up" title="Freesound">Sons i efectes. Filtra per llicència (*CC0* o *Attribution*). Per a baixar cal un compte: si no en teniu, useu els sons de la biblioteca de Canva o demaneu-ho al professorat.
+                    <vf-btn classes="btn-short" link="https://freesound.org/">Freesound</vf-btn>
+                </vf-concept>
+            </vf-concepts>
+            <vf-text>Què heu de copiar de cada recurs: *títol*, *autor/a*, *llicència* i *enllaç*. Format del crèdit: *«Títol» de Autor, llicència, via Banc*.</vf-text>
+            <div data-eq-credits></div>
+        </vf-content>
+
+        <vf-title level="2">4. Minijocs</vf-title>
+        <vf-content>
+        <a class="ag-play" href="unitats/ordinadors/el-que-publiques-et-defineix/targetes-cc.html">
+            <img src="assets/unitats/ordinadors/agencia-ciberagents/galaxy-clash.svg" alt="">
+            <span>
+                <span class="ag-play-title">Targetes CC</span>
+                <span class="ag-play-desc">Puc usar este recurs? Què he de posar en els crèdits?</span>
+                <span class="ag-play-go"><i class="fas fa-copyright" aria-hidden="true"></i> Juga</span>
+            </span>
+        </a>
+        <a class="ag-play" href="unitats/ordinadors/el-que-publiques-et-defineix/plans-prohibits.html">
+            <img src="assets/unitats/ordinadors/el-que-publiques-et-defineix/plans/pla-4.svg" alt="">
+            <span>
+                <span class="ag-play-title">Plans prohibits</span>
+                <span class="ag-play-desc">Fes clic sobre la dada amagada de cada fotograma.</span>
+                <span class="ag-play-go"><i class="fas fa-video-slash" aria-hidden="true"></i> Busca la dada</span>
+            </span>
+        </a>
+        </vf-content>
+    </div>
+    <div id="footer"></div>
+    <script>$('#footer').load('footer.html');</script>
+    <script src="unitats/ordinadors/el-que-publiques-et-defineix/jocs/comu.js"></script>
+</body>
+
+</html>

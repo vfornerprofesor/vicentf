@@ -40,8 +40,9 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🧭 Què és la petjada digital i per què importa</title>
+    <title>Petjada digital · El que publiques et defineix</title>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <link rel="stylesheet" href="unitats/ordinadors/agencia-ciberagents/agencia.css">
 
     <div id="header"></div>
     <script>$('#header').load('header.html');</script>
@@ -65,36 +66,97 @@
     <div id="menu"></div>
     <script>$('#menu').load('menu.html');</script>
     <div id="content">
-        <vf-title level="1">
-            🧭 Què és la petjada digital i per què importa
-        </vf-title>
+        <vf-title level="1" subtitle="Tema del vídeo · Petjada digital">Què és la petjada digital i per què importa</vf-title>
 
+        <div class="center">
+            <vf-badge>1r ESO</vf-badge>
+            <vf-badge>Investigació (S3) · Guió (S4)</vf-badge>
+        </div>
 
-        <vf-title level="2">✅ Informació que ha d’aparèixer al vídeo</vf-title>
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/el-que-publiques-et-defineix/index.html"><i class="fas fa-map" aria-hidden="true"></i> Mapa de la unitat</vf-btn>
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/agencia-ciberagents/carnet.html?unitat=eqped"><i class="fas fa-id-card" aria-hidden="true"></i> El meu carnet d'agent</vf-btn>
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/agencia-ciberagents/personatges.html"><i class="fas fa-users" aria-hidden="true"></i> Qui és qui</vf-btn>
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/el-que-publiques-et-defineix/caixa-eines.html"><i class="fas fa-toolbox" aria-hidden="true"></i> Caixa d'eines del cineasta</vf-btn>
+
+        <div id="vf-index" levels="2,3"></div>
+
         <vf-content>
-            <vf-text>Definició de petjada digital (tot el que deixes rastre en línia: likes, comentaris, cerques,
-          etc.).</vf-text>
-            <vf-text>Diferència entre petjada activa (el que publiques) i passiva (el que es recull tu).</vf-text>
-            <vf-text>Com ens pot afectar en el futur (accés a estudis, freputació...).</vf-text>
-            <vf-text>Consells per tenir una petjada digital positconscient.</vf-text>
-            <vf-text>Mostrar exemples d'accions quotidianes i erastre.</vf-text>
-        </vf-content>
-        <vf-title level="2">🔍 Tips per buscar informació</vf-title>
-        <vf-content>
-            <vf-text>Buscar “huella digital adolescentes”, “qué es la huella digital” o “cómo cuidar mi huella digital”.</vf-text>
-
-            <vf-text>Fonts recomanades:
-                [INCIBE - Privacidad, identidad digital y reputación](https://www.incibe.es/menores/materiales/privacidad-identidad-digital-y-reputacion),
-                [Video: "Tu identidad digital depende de ti"](https://www.youtube.com/watch?v=2PnYNAO_9CI),
-                [Pantallas Amigas](https://www.pantallasamigas.net/)
-            </vf-text>
+            <vf-mission session="S3" title="Deu segons">Tres anys després, algú busca el nom de la Mar. Descobriu què troba en deu segons i com es podria haver evitat.</vf-mission>
         </vf-content>
 
+        <vf-title level="2">El cas de l'Institut Píxel</vf-title>
+        <vf-content>
+            <vf-text>Tres anys després, la Mar vol ser monitora del casal d'estiu. El coordinador busca el seu nom i, en deu segons, troba açò:</vf-text>
+            <vf-post author="Cercador" handle="Resultats per a «Mar» + «Institut Píxel»" initials="🔍" label="Cas" comments="1. Comentari ofensiu de @mar.vibes_ en un vídeo d'una companya, escrit «de broma» fa tres anys|2. Fotos de @mar.vibes_ amb la ubicació activada: casa, pavelló, parada del bus|3. Perfil públic de @mar.vibes_ (2.300 seguidors)"></vf-post>
+        </vf-content>
+
+        <vf-title level="2">Minijoc de comprovació</vf-title>
+        <vf-content>
+            <vf-text>4 preguntes sobre el cas. Després de cada resposta veureu per què cada opció és (o no és) correcta. No compta en la nota: és per a comprovar que ho teniu clar abans d'investigar.</vf-text>
+            <vf-quiz title="Petjada digital: comprova-ho" scale="0" final="Ja teniu el cas al cap. Ara, a investigar: obriu la fitxa de fonts i busqueu dades per al vostre vídeo.">
+                <vf-q explain="Activa: tu ho has publicat o escrit. Passiva: es guarda mentre uses el mòbil o la web." groups="Activa|Passiva">Classifica cada acció: és petjada activa o passiva?
+                    <vf-opt group="Activa" explain="L'ha publicat ella a propòsit.">La Mar puja un vídeo.</vf-opt>
+                    <vf-opt group="Passiva" explain="Es guarda sense que ella ho note.">L'app guarda per on passa.</vf-opt>
+                    <vf-opt group="Activa" explain="L'ha escrit ella a propòsit.">La Mar comenta una foto.</vf-opt>
+                    <vf-opt group="Passiva" explain="Es registra mentre navega, sense que ho decidisca.">La web guarda què ha mirat.</vf-opt>
+                </vf-q>
+                <vf-q explain="Pot haver-hi captures, còpies i registres en servidors.">Vertader o fals: «Si esborres una publicació, desapareix del tot».
+                    <vf-opt>Vertader</vf-opt>
+                    <vf-opt correct>Fals</vf-opt>
+                </vf-q>
+                <vf-q>Què li pot passar a la Mar per eixe comentari?
+                    <vf-opt correct explain="El que publiquem forma part de la imatge que donem.">Que no la trien, perquè la gent ens valora també pel que troba en línia.</vf-opt>
+                    <vf-opt explain="No caduquen.">Res, els comentaris caduquen als dos anys.</vf-opt>
+                    <vf-opt explain="Qui el llig no sap que era de broma.">Res, perquè era de broma.</vf-opt>
+                </vf-q>
+                <vf-q>Quin és el millor consell abans de publicar?
+                    <vf-opt correct explain="Pensar en el lector del futur és el millor filtre.">«M'importaria que ho veiera d'ací a cinc anys qui ha de triar-me?»</vf-opt>
+                    <vf-opt explain="Esborrar no garanteix que desaparega.">«Ho publique i, si de cas, ja ho esborraré.»</vf-opt>
+                    <vf-opt explain="Els contactes poden fer captures.">«Si el meu perfil és privat, no passa res.»</vf-opt>
+                </vf-q>
+
+            </vf-quiz>
+        </vf-content>
+
+        <vf-title level="2">Exemple de guió en 3 línies</vf-title>
+        <vf-content>
+            <vf-text>Este és el punt de partida de la *sessió 4*. El vostre vídeo durarà 2-3 minuts (1 minut ≈ 130 paraules): l'ampliareu amb les vostres dades, amb el vostre estil i amb l'escena obligatòria *«Què diu de tu publicar o compartir això»*.</vf-text>
+            <vf-steps>
+            <vf-step title="Inici"><vf-quote>«Fa tres anys la Mar va escriure un comentari "de broma".»</vf-quote></vf-step>
+            <vf-step title="Desenvolupament"><vf-quote>«Hui vol ser monitora del casal, i el coordinador l'ha trobat en deu segons.»</vf-quote></vf-step>
+            <vf-step title="Tancament"><vf-quote>«El que publiques hui és el teu currículum de demà.»</vf-quote></vf-step>
+            </vf-steps>
+        </vf-content>
+
+        <vf-title level="2">Informació que ha d'aparéixer al vídeo</vf-title>
+        <vf-content>
+            <vf-list>
+            <li>Definició de petjada digital (el rastre de tot el que fem en línia: m'agrada, comentaris, cerques, etc.).</li>
+            <li>Diferència entre petjada activa (el que publiques tu) i passiva (el que es recull de tu sense que ho notes).</li>
+            <li>Com ens pot afectar en el futur (accés a estudis, treball, reputació…).</li>
+            <li>Consells per a tindre una petjada digital positiva i conscient.</li>
+            <li>Exemples d'accions quotidianes i del rastre que deixen.</li>
+                <li>Una escena que explique *què diu de tu* publicar o compartir allò del tema (la petjada que deixa).</li>
+            </vf-list>
+        </vf-content>
+
+        <vf-title level="2">Consells de cerca i fonts recomanades</vf-title>
+        <vf-content>
+            <vf-text>Busqueu, per exemple: <code>huella digital adolescentes</code>, <code>qué es la huella digital</code> o <code>cómo cuidar mi huella digital</code>.</vf-text>
+            <vf-text>Recordeu els trucs de l'Agència: *"cometes"* per a una frase exacta, *site:* per a buscar dins d'una web (per exemple <code>petjada digital site:is4k.es</code>) i el filtre d'eines per *data*.</vf-text>
+            <vf-text>Fonts recomanades:</vf-text>
+            <vf-list>
+            <li>[INCIBE: privacitat, identitat digital i reputació](https://www.incibe.es/menores/materiales/privacidad-identidad-digital-y-reputacion)</li>
+            <li>[Vídeo d'IS4K: «Tu identidad digital depende de ti»](https://www.youtube.com/watch?v=2PnYNAO_9CI)</li>
+            <li>[Pantallas Amigas](https://www.pantallasamigas.net/)</li>
+            </vf-list>
+            <vf-callout type="recorda">Per a cada font apunteu en la *fitxa de fonts*: nom, enllaç, qui l'escriu, data, una dada amb paraules vostres i una segona font que la confirme.</vf-callout>
+            <vf-btn classes="btn-short" link="unitats/ordinadors/el-que-publiques-et-defineix/fase-1-investigacio.html#fitxa-de-fonts"><i class="fas fa-clipboard-list" aria-hidden="true"></i> Fitxa de fonts (sessió 3)</vf-btn>
+            <vf-btn classes="btn-short" inverse link="unitats/ordinadors/el-que-publiques-et-defineix/fase-2-preproduccio.html"><i class="fas fa-pen-nib" aria-hidden="true"></i> Següent: del cas al guió</vf-btn>
+        </vf-content>
     </div>
     <div id="footer"></div>
     <script>$('#footer').load('footer.html');</script>
-    </div>
-
 
 </body>
 

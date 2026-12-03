@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Fotograma 3: el presentador parla davant d'un portal">
+<rect width="800" height="450" fill="#bfe3f2"/>
+<rect x="0" y="0" width="800" height="360" fill="#e8d2b0"/>
+<rect y="360" width="800" height="90" fill="#9aa0a6"/>
+<rect x="470" y="90" width="230" height="270" fill="#6b4a2f" stroke="#4a3220" stroke-width="6"/>
+<rect x="490" y="180" width="85" height="170" fill="#7d5838"/><rect x="595" y="180" width="85" height="170" fill="#7d5838"/>
+<circle cx="580" cy="270" r="6" fill="#e0a526"/>
+<rect x="550" y="100" width="70" height="60" rx="6" fill="#fff" stroke="#2a2a2a" stroke-width="3"/>
+<text x="585" y="145" font-family="DejaVu Sans, Arial, sans-serif" font-size="38" font-weight="bold" fill="#2a2a2a" text-anchor="middle">27</text>
+<rect x="605" y="25" width="170" height="50" rx="4" fill="#1b5e9a" stroke="#fff" stroke-width="3"/>
+<text x="690" y="57" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" fill="#fff" text-anchor="middle" font-weight="bold">C/ dels Tarongers</text>
+<rect x="60" y="80" width="120" height="110" fill="#bfe3f2" stroke="#fff" stroke-width="8"/>
+<rect x="250" y="80" width="120" height="110" fill="#bfe3f2" stroke="#fff" stroke-width="8"/>
+<g transform="translate(300 250) scale(1.25)">
+<path d="M-60 170 Q-60 70 0 70 Q60 70 60 170Z" fill="#e0a526"/>
+<rect x="-12" y="40" width="24" height="34" rx="8" fill="#f1c27d"/>
+<path d="M-42 10 Q-44 -46 0 -46 Q44 -46 42 10 Q34 -20 0 -22 Q-34 -20 -42 10Z" fill="#a0522d"/>
+<ellipse cx="0" cy="4" rx="36" ry="42" fill="#f1c27d"/>
+<path d="M-38 -6 Q-30 -40 0 -40 Q30 -40 38 -6 Q20 -26 0 -26 Q-20 -26 -38 -6Z" fill="#a0522d"/>
+<circle cx="-13" cy="4" r="4.5" fill="#2a2a2a"/><circle cx="13" cy="4" r="4.5" fill="#2a2a2a"/>
+<path d="M-11 22 Q0 31 11 22" stroke="#2a2a2a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+</g>
+<rect x="170" y="390" width="260" height="44" rx="8" fill="#1f1b3a" opacity=".85"/>
+<text x="300" y="419" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" fill="#fff" text-anchor="middle">«Hola, agents! Hui us parle de…»</text>
+<rect x="0" y="0" width="800" height="450" fill="none" stroke="#1f1b3a" stroke-width="6"/>
+<rect x="14" y="14" width="74" height="30" rx="6" fill="#1f1b3a" opacity=".8"/><circle cx="32" cy="29" r="8" fill="#e0453a"/><text x="46" y="35" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#fff" font-weight="bold">REC</text>
+</svg>

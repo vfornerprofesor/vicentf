@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <style>
+        /* Pantalla de carrega: evita el flaix de contingut sense estils
+           mentre header.html (que porta tot el CSS/JS propi) encara no ha
+           arribat. Colors en literal, no variables de general.css: eixe
+           fitxer encara no ha carregat en este punt. */
+        #loading {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #6d5fb3;
+            transition: opacity .3s ease;
+        }
+        #loading.vf-loading-hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+        #loading .vf-spinner {
+            width: 48px;
+            height: 48px;
+            border: 5px solid rgba(255, 255, 255, .35);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: vf-spin .8s linear infinite;
+        }
+
+        @keyframes vf-spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+    <base href="../../../../">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Solucionari del professorat - Digitalització saludable</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+
+    <div id="header"></div>
+    <script>$('#header').load('header.html');</script>
+
+</head>
+
+<body>
+    <div id="loading">
+        <div class="vf-spinner"></div>
+    </div>
+    <script>
+        // Xarxa de seguretat independent de header.html: si per qualsevol
+        // motiu no arriba a carregar (CDN caiguda, error de xarxa...), no
+        // ens quedem amb l'espera infinita.
+        setTimeout(function () {
+            var l = document.getElementById('loading');
+            if (l) { l.style.display = 'none'; }
+        }, 5000);
+    </script>
+
+    <div id="menu"></div>
+    <script>$('#menu').load('menu.html');</script>
+    <div id="content">
+        <vf-title level="1" subtitle="El meu pla digital saludable · Agència de Ciberagents">Solucionari del professorat</vf-title>
+
+        <div class="center">
+            <vf-badge>1r ESO</vf-badge>
+            <vf-badge>Digitalització saludable</vf-badge>
+            <vf-badge>12 sessions</vf-badge>
+        </div>
+
+        <vf-content>
+            <vf-callout type="atencio">*Només per al professorat.* Aquesta pàgina no està enllaçada des de cap pàgina de l'alumnat ni l'indexen els cercadors. No la projectes. Les respostes són les que hi ha programades en les pàgines i en els jocs; on la solució ve només del document de materials (qüestionari en Codocentes encara sense enllaçar, línia de decisió…), s'indica.</vf-callout>
+            <vf-btn classes="btn-short" inverse link="unitats/ordinadors/digitalitzacio-saludable/index.html"><i class="fas fa-map" aria-hidden="true"></i> Mapa de la unitat</vf-btn>
+            <vf-btn classes="btn-short" inverse link="unitats/ordinadors/digitalitzacio-saludable/situacio-aprenentatge.html"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i> Situació d'aprenentatge</vf-btn>
+            <vf-btn classes="btn-short" inverse link="unitats/ordinadors/agencia-ciberagents/marcador.html?unitat=ds"><i class="fas fa-trophy" aria-hidden="true"></i> Marcador</vf-btn>
+            <vf-btn classes="btn-short" inverse link="unitats/ordinadors/agencia-ciberagents/carnet.html?unitat=ds"><i class="fas fa-id-card" aria-hidden="true"></i> Carnet</vf-btn>
+        </vf-content>
+
+        <div id="vf-index" levels="2,3"></div>
+
+        <!-- ============================================================ CLAUS -->
+        <vf-title level="2">Claus ràpides</vf-title>
+        <vf-content>
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr><th style="min-width: 180px;">Què</th><th style="min-width: 240px;">Solució</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Fort Knox: codis de les portes</td><td><strong>134</strong> · <strong>435</strong> · <strong>1942</strong> · <strong>BDE</strong> · <strong>BDECA</strong></td></tr>
+                        <tr><td>Fort Knox: pistes extra (professorat)</td><td>Codi <strong>PIXEL</strong> (dona +2 pistes cada vegada que s'introdueix)</td></tr>
+                        <tr><td>Qüestionari «Repara o tira?» (S2)</td><td>1 B · 2 A · 3 C · 4 A · 5 B · 6 C · 7 A · 8 B · 9 C · 10 B</td></tr>
+                        <tr><td>Bitlleta de sortida (S11)</td><td>1 B · 2 B · 3 C · 4 C · 5 D</td></tr>
+                        <tr><td>Afirmacions virals (S4)</td><td>1 depén · 2 enganyosa · 3 fals</td></tr>
+                        <tr><td>Qüestionari «Bulo o veritat?» en Codocente (S5, del document)</td><td>Bulo: 1, 2, 3, 5, 7, 8, 9 · Veritat: 4, 6, 10</td></tr>
+                        <tr><td>Qüestionari de privacitat en Codocente (S9, del document)</td><td>1 B · 2 C · 3 A · 4 D · 5 B · 6 C · 7 A · 8 D · 9 B · 10 C · 11 B · 12 D · 13 A · 14 C · 15 D</td></tr>
+                        <tr><td>Galaxy Clash: «Què faries?»</td><td>Trampes 1, 2, 3, 5, 6, 7: opció B · Trampa 4: opció C</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <vf-text>Els codis del Fort Knox no distingeixen majúscules de minúscules i ignoren els espais.</vf-text>
+        </vf-content>
+
+        <!-- ============================================================ S1 -->
+        <vf-title level="2">Sessió 1 · Radiografia del meu dispositiu</vf-title>
+        <vf-content>
+            <vf-title level="3">Repte 2: el mòbil de Pau (vf-hunt)</vf-title>
+            <vf-text>Les 4 dades bones de l'anunci del Fenix X12 (la resta són soroll):</vf-text>
+            <vf-list>
+                <li>*Processador*: vuit nuclis a 2,4 GHz</li>
+                <li>*Memòria RAM*: 6 GB</li>
+                <li>*Emmagatzematge*: 128 GB (ampliable amb targeta)</li>
+                <li>*Sistema*: Android 14</li>
+            </vf-list>
+            <vf-text>Distractors: color, pantalla, càmera, bateria, pes, carregador, resistència a esquitxades i garantia.</vf-text>
+
+            <vf-title level="3">Repte 1: ordinador de l'aula</vf-title>
+            <vf-text>Depén de l'equip. LliureX (KDE Plasma): menú → *Centre d'informació* o *Configuració del sistema → Quant a aquest sistema*. Hi ha processador, memòria i versió del sistema; l'emmagatzematge, en l'apartat de dispositius o discs. Mòbil: *Configuració → Quant al telèfon*.</vf-text>
+
+            <vf-title level="3">Activitat 1: pòster</vf-title>
+            <vf-text>Sense solució tancada. Comprova els 5 apartats (llistat, classificació per ús, temps mitjà amb gràfic, top 3 amb processador/RAM/emmagatzematge, per què són importants) i que no hi haja elements amb corona de Canva. Hi ha un pòster d'exemple a [exemple_act1.png](assets/unitats/ordinadors/digitalitzacio-saludable/exemple_act1.png).</vf-text>
+        </vf-content>
+
+        <!-- ============================================================ S2 -->
+        <vf-title level="2">Sessió 2 · Guardians de claus</vf-title>
+        <vf-content>
+            <vf-title level="3">Activitat 3: contrasenyes en mode joc</vf-title>
+            <vf-text>No hi ha solució única. Una contrasenya bona per a la competició: *12 caràcters o més*, majúscules, minúscules, números i símbols, *sense dades personals* (noms, anys, mascotes) i *nova* (no els exemples de la pàgina: «@Tr4ct0rV10l3t4#» i «#3lM3uGos3sM3nja3lsD3ur3s.» ja no valen). Només puntua si l'alumne la recorda al final de la classe. El verificador avisa si detecta noms o anys.</vf-text>
+            <vf-text>Tasca d'Aules: la frase ha de dir *per què és forta* (llarga, variada, sense dades) i *per què no es reutilitza* (si en roben una, la resta queden segures).</vf-text>
+
+            <vf-title level="3">Qüestionari «Repara o tira?» (10 preguntes, nota sobre 10)</vf-title>
+            <vf-text>Es fa en Codocente. [Excel per a importar-lo|download](unitats/ordinadors/digitalitzacio-saludable/solucio-k7q2x/questionari-repara-o-tira.xlsx)</vf-text>
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr><th style="min-width: 40px;">Núm.</th><th style="min-width: 220px;">Pregunta</th><th style="min-width: 220px;">Resposta correcta</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>Què és l'obsolescència programada?</td><td><strong>B</strong>. Dissenyar un producte perquè deixe de funcionar o quede antiquat abans d'hora</td></tr>
+                        <tr><td>2</td><td>Pau canvia un mòbil que funciona bé perquè n'ha eixit un model nou.</td><td><strong>A</strong>. Obsolescència percebuda</td></tr>
+                        <tr><td>3</td><td>On s'ha de dur un mòbil que ja no té reparació?</td><td><strong>C</strong>. Al punt net (ecoparc) o a un punt de recollida de la botiga</td></tr>
+                        <tr><td>4</td><td>Quina acció allarga la vida d'un mòbil?</td><td><strong>A</strong>. Usar funda i protector de pantalla</td></tr>
+                        <tr><td>5</td><td>Per què els residus electrònics són un problema?</td><td><strong>B</strong>. Contenen substàncies tòxiques i materials valuosos que es perden si no es reciclen</td></tr>
+                        <tr><td>6</td><td>D'on ixen molts dels materials d'un mòbil?</td><td><strong>C</strong>. De mines de minerals com el cobalt, el liti o el coltan</td></tr>
+                        <tr><td>7</td><td>Mirar la pantalla molta estona sense parar pot provocar…</td><td><strong>A</strong>. Vista cansada i ulls secs</td></tr>
+                        <tr><td>8</td><td>Mòbil al llit just abans de dormir</td><td><strong>B</strong>. Costa més agafar el son</td></tr>
+                        <tr><td>9</td><td>Millor postura per a usar el mòbil</td><td><strong>C</strong>. Mòbil a l'altura dels ulls i esquena recta</td></tr>
+                        <tr><td>10</td><td>El mòbil va lent però funciona</td><td><strong>B</strong>. Esborrar apps i arxius que no uses i actualitzar-lo</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <vf-title level="3">Activitat 2: Repara o tira? (debat exprés)</vf-title>
+            <vf-list>
+                <li>*Repara*: avaria d'una peça canviable (bateria, tecla, cable) i la resta funciona. Ex.: el teclat amb una tecla gastada.</li>
+                <li>*Reutilitza o dona*: funciona però ja no et servix. Ex.: un mòbil antic que encara va per a música o com a despertador.</li>
+                <li>*Recicla al punt net*: sense reparació raonable. Mai al contenidor de rebuig.</li>
+            </vf-list>
+            <vf-text>El portaveu ha de dir *decisió + raó + una paraula clau* (obsolescència programada, obsolescència percebuda, residu electrònic o dret a reparar). Idea de tancament: el mòbil més sostenible és el que ja tens.</vf-text>
+        </vf-content>
+
+        <!-- ============================================================ S3 -->
+        <vf-title level="2">Sessió 3 · Dades de veritat</vf-title>
+        <vf-content>
+            <vf-title level="3">Activitat 4: dades de veritat</vf-title>
+            <vf-list>
+                <li>Cada alumne/a escriu en un paperet sense nom: hores de son, hores de pantalla fora de classe i mòbil a l'habitació. Arreplega'ls, mescla'ls i reparteix-los entre les esquadres (o dona'ls tots a cada una, en veu alta).</li>
+                <li>L'eina de la pàgina calcula les mitjanes, fa els gràfics i els deixa descarregar. Les dades es guarden només en eixe ordinador: «Esborra totes les dades» abans d'un altre grup.</li>
+                <li>Frase model: «La mitjana de son de la nostra classe és de … hores. La recomanació per a la nostra edat és de …» (8 a 10 hores).</li>
+                <li>Recerca: cada membre 2 efectes del seu tema amb la font. Els enllaços estan en la pàgina.</li>
+            </vf-list>
+        </vf-content>
+
+        <!-- ============================================================ S4 -->
+        <vf-title level="2">Sessió 4 · Detectius de fonts</vf-title>
+        <vf-content>
+            <vf-title level="3">Veredicte de les 3 afirmacions virals</vf-title>
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr><th style="min-width: 160px;">Afirmació</th><th style="min-width: 110px;">Veredicte</th><th style="min-width: 260px;">Per què</th><th style="min-width: 200px;">Què haurien de trobar</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1. Carregar la bateria només fins al 80 % perquè dure més anys</td><td><strong>Depén</strong> (matís cert)</td><td>Les bateries d'ió-liti es desgasten abans si passen molt de temps al 100 % o prop del 0 %. Entre 20-80 % s'allarga la vida, però no és obligatori ni perillós carregar al 100 %. Molts fabricants tenen una opció per a limitar la càrrega (~80-85 %).</td><td>Documentació del fabricant, pàgines de consum o d'electrònica. Ha d'aparéixer «depén de l'ús» i «efecte a llarg termini».</td></tr>
+                        <tr><td>2. Els mòbils t'escolten les converses per a mostrar anuncis</td><td><strong>Enganyosa</strong></td><td>No s'ha demostrat que graven contínuament per a fer publicitat. Els assistents només «escolten» la paraula d'activació; les apps amb permís de micròfon poden gravar si ho aprovem. Els anuncis encerten per altres vies: cerques, ubicació, interessos, contactes, galetes. El rastreig sí que existeix: convé revisar permisos.</td><td>Verificadors, organismes de protecció de dades, assaigs tècnics. Ha d'aparéixer «no demostrat» i «altres formes de rastreig».</td></tr>
+                        <tr><td>3. Les apps que netegen la RAM fan anar el mòbil més ràpid</td><td><strong>Fals</strong> (o contraproduent)</td><td>El sistema ja gestiona la memòria. Tancar o «netejar» obliga a tornar a carregar les apps i gasta més bateria. Moltes «netejadores» són anuncis o recullen dades.</td><td>Ajuda dels fabricants, revistes tècniques i verificadors.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <vf-callout type="recorda">Tancament: cada equip respon «quina és falsa, quina enganyosa i quina depén» amb una raó. Les URL concretes les troba l'alumnat: comprova-les el mateix dia perquè canvien.</vf-callout>
+
+            <vf-title level="3">Mini-exercicis dels trucs de cerca</vf-title>
+            <vf-list>
+                <li>*Cometes*: amb cometes els primers resultats contenen la frase exacta i n'ixen menys; sense cometes ix qualsevol pàgina amb les paraules soltes.</li>
+                <li>*site:gva.es*: els resultats són de la Generalitat (Conselleria d'Educació): font oficial.</li>
+                <li>*Filtre de data*: amb «Últim any» desapareixen els articles antics; la resposta depén del dia (hi sol haver articles nous perquè el mite torna periòdicament).</li>
+            </vf-list>
+
+            <vf-title level="3">Repte «D'on ix aquesta foto?» (tauró a l'autovia)</vf-title>
+            <vf-text>*Solució*: és un *fotomuntatge* que circula *des de 2011* cada vegada que hi ha un huracà o una inundació (Irene, Harvey, Florence…), desmentit moltes vegades pels verificadors. El tauró està retallat d'una *foto real de 2005* d'un tauró seguint un caiac a *Sud-àfrica*. No té res a veure amb Vila-sol ni amb cap tempesta d'esta nit.</vf-text>
+            <vf-text>L'esquadra ha de dir: *on* es va publicar per primera vegada (resultats més antics de la cerca inversa), *quan* (2011, i el tauró original de 2005) i *què mostrava de veritat* (un tauró al mar seguint un caiac, no una autovia). Tècniques del post: imatge fora de context, to emocional (por), urgència («COMPARTIU 🚨») i falsa autoritat («ho ha fet un veí»).</vf-text>
+
+            <vf-title level="3">Dossier de fonts</vf-title>
+            <vf-text>Per afirmació: dos buscadors, almenys un truc, 3 fonts amb URL, data de consulta, semàfor (A · D · F · Dm · T) i conclusió de 2-3 línies amb un «perquè». Regla del semàfor: 4-5 verds fiable · 2-3 amb cautela · 0-1 no te'n fies. Cada truc usat en el dossier: +1 punt d'esquadra.</vf-text>
+        </vf-content>
+
+        <!-- ============================================================ S5 -->
+        <vf-title level="2">Sessió 5 · La fàbrica de bulos</vf-title>
+        <vf-content>
+            <vf-title level="3">Com funciona el joc</vf-title>
+            <vf-list>
+                <li>Seguidors comença en *50*; Sospita en *0*. Cada escena desbloqueja la seua tècnica *trie el que trie*: tothom arriba a 6 de 6.</li>
+                <li>Si la Sospita arriba a *100*, «T'han descobert!» i es repeteix l'escena amb la Sospita a 60. Només passa si es tria sempre l'opció més sospitosa (5 + 15 + 30 + 20 + 25 + 5 = 100, a l'escena 6).</li>
+                <li>Camí «de l'Ombra» (màxims seguidors): *B · B · B · B · A · B* → 1.850 seguidors i 60 de sospita.</li>
+                <li>Escena 7 (automàtica): el bulo de la calefacció es fa viral (4.312 comparticions) i la Confiança de l'institut baixa de 100 % a 0 % en 4 notificacions.</li>
+                <li>No es guarda res: si recarreguen, tornen a començar.</li>
+            </vf-list>
+
+            <vf-details summary="Camins de les escenes 1-6 (seguidors / sospita)">
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr><th style="min-width: 150px;">Escena · tècnica</th><th style="min-width: 160px;">A</th><th style="min-width: 160px;">B</th><th style="min-width: 160px;">C</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1 · To emocional (menú dels dimecres)</td><td>Titular neutre · +5 / 0</td><td>«INDIGNANT: ens lleven la pizza…» · <strong>+200 / +5</strong></td><td>«Adeu a la pizza dels dimecres?» · +60 / 0</td></tr>
+                            <tr><td>2 · Urgència i cadena (simulacre)</td><td>Recordatori · +5 / 0</td><td>«URGENT!! Passa-ho… plaga de rates» · <strong>+300 / +15</strong></td><td>«Compartiu-ho!» · +30 / 0</td></tr>
+                            <tr><td>3 · Falsa autoritat (videojocs fan suspendre)</td><td>«El meu cosí» · +10 / +10</td><td>«Un estudi d'una universitat molt important» sense enllaç · <strong>+250 / +5</strong></td><td>Estudi amb enllaç · +40 / +30</td></tr>
+                            <tr><td>4 · Imatge fora de context (baralla al pati)</td><td>Pati buit · 0 / +5</td><td>Multitud d'un concert de fa 5 anys · <strong>+350 / +10</strong></td><td>Imatge feta amb IA · +150 / +20</td></tr>
+                            <tr><td>5 · Suplantació (no hi ha classe)</td><td>@institut_plxel_oficial · <strong>+400 / +20</strong></td><td>@pixel_noticies · +80 / +5</td><td>Fer-se passar per la tutora · +50 / +25</td></tr>
+                            <tr><td>6 · Nosaltres contra ells (partit 2-2)</td><td>«Bon partit» · +5 / 0</td><td>«Els de 1r B són uns tramposos, tots iguals» · <strong>+300 / +5</strong></td><td>«Polèmica en el partit» · +120 / 0</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </vf-details>
+
+            <vf-title level="3">Fase «Desmunta» (6 publicacions)</vf-title>
+            <vf-text>Només és «Perfecte» si se seleccionen exactament les tècniques correctes (ni més ni menys).</vf-text>
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr><th style="min-width: 40px;">Núm.</th><th style="min-width: 260px;">Publicació</th><th style="min-width: 200px;">Tècniques correctes</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>«ÚLTIMA HORA!! Reenvia-ho abans de mitjanit: els exàmens de juny seran tots el mateix dia.»</td><td>Urgència i cadena</td></tr>
+                        <tr><td>2</td><td>«Un psicòleg molt conegut confirma que els que seuen al final de la classe trauen pitjors notes.»</td><td>Falsa autoritat</td></tr>
+                        <tr><td>3</td><td>Foto d'un incendi «Així està ara el bosc de darrere de l'institut» (d'un altre país i any)</td><td>Imatge fora de context + To emocional</td></tr>
+                        <tr><td>4</td><td>@ajuntament_vilasol_info: «Des de dilluns, prohibit anar en bici a l'institut.»</td><td>Suplantació</td></tr>
+                        <tr><td>5</td><td>«Els de la ESO de l'altre institut són tots uns maleducats…»</td><td>Nosaltres contra ells + To emocional</td></tr>
+                        <tr><td>6</td><td>«Plorareu quan sapigueu el que han fet amb el pati 😭😭»</td><td>To emocional</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <vf-title level="3">Qüestionari «Bulo o veritat?» en Codocente (10 preguntes)</vf-title>
+            <vf-callout type="consell">Es fa en Codocente. [Excel per a importar-lo|download](unitats/ordinadors/digitalitzacio-saludable/solucio-k7q2x/questionari-bulo-o-veritat.xlsx). Solució perquè la tingues quan el crees.</vf-callout>
+            <vf-details summary="Solució del qüestionari «Bulo o veritat?» en Codocente">
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr><th style="min-width: 40px;">Núm.</th><th style="min-width: 220px;">Pregunta</th><th style="min-width: 80px;">Resposta</th><th style="min-width: 200px;">Senyal</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1</td><td>«URGENT: des de dilluns prohibiran el mòbil als menors de 16» (diarionoticias-ya.example)</td><td>Bulo</td><td>Sense font ni data, domini estrany, urgència.</td></tr>
+                            <tr><td>2</td><td>Cadena: «Reenvia a 10 contactes o se t'esborrarà el compte»</td><td>Bulo</td><td>Cadena amb amenaça: por i obligació.</td></tr>
+                            <tr><td>3</td><td>Tauró nadant pel carrer inundat</td><td>Bulo</td><td>Fotomuntatge reutilitzat (cerca inversa).</td></tr>
+                            <tr><td>4</td><td>Reciclar una llauna d'alumini estalvia molta energia</td><td>Veritat</td><td>Dada contrastada per organismes de reciclatge.</td></tr>
+                            <tr><td>5</td><td>Asseure's prop de la tele et deixa cec</td><td>Bulo</td><td>Mite: cansa la vista, no causa ceguesa.</td></tr>
+                            <tr><td>6</td><td>La Conselleria publica el calendari escolar al web oficial i al DOGV</td><td>Veritat</td><td>Font oficial i comprovable.</td></tr>
+                            <tr><td>7</td><td>Pop gegant «trobat ahir a la platja»</td><td>Bulo</td><td>Imatge feta amb IA (ventoses, mans, ombres).</td></tr>
+                            <tr><td>8</td><td>Mòbil mullat en arròs i es salva</td><td>Bulo</td><td>Mite: apagar, assecar i revisar.</td></tr>
+                            <tr><td>9</td><td>«Els del barri de dalt són tots uns lladres…»</td><td>Bulo</td><td>Generalització i discurs d'odi, sense prova.</td></tr>
+                            <tr><td>10</td><td>Mitjà conegut, signat, amb data, dues fonts i enllaç: dormir poc afecta l'atenció</td><td>Veritat</td><td>Compleix el semàfor.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </vf-details>
+
+            <vf-title level="3">Desmunta Píxel Notícies (B1-B4)</vf-title>
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr><th style="min-width: 90px;">Publicació</th><th style="min-width: 220px;">Senyals de falsedat</th><th style="min-width: 180px;">Tècniques</th><th style="min-width: 140px;">Odi?</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>B1 · Cadena (app «Fantasma»)</td><td>Urgència («ABANS DE LES 22:00»), majúscules, «un expert d'una universitat» sense nom, cap enllaç.</td><td>Urgència i cadena, falsa autoritat, to emocional (por)</td><td>No</td></tr>
+                        <tr><td>B2 · Imatge (pavelló buit)</td><td>Imatge reutilitzada: la marca d'aigua «Torneig Costa 2019» no quadra; sense font.</td><td>Imatge fora de context, to emocional (burla)</td><td>No</td></tr>
+                        <tr><td>B3 · Titular (Galaxy Clash i coeficient)</td><td>«Increïble!», dada exacta (10 punts) sense estudi identificable, sense autor, domini estrany.</td><td>To emocional, falsa autoritat</td><td>No</td></tr>
+                        <tr><td>B4 · Meme (llengua)</td><td>Generalització, cap dada, «comparteix si estàs d'acord».</td><td>Nosaltres contra ells, to emocional (ira)</td><td><strong>Sí</strong>: contra un col·lectiu per la llengua</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <vf-text>Per què es difonen (qualsevol de B1-B4): fan sentir emocions fortes, demanen pressa, semblen tindre autoritat i confirmen el que alguns ja pensen.</vf-text>
+        </vf-content>
+
+        <!-- ============================================================ S6 -->
+        <vf-title level="2">Sessió 6 · Creadors amb llicència</vf-title>
+        <vf-content>
+            <vf-title level="3">Activitat 7: story verificat</vf-title>
+            <vf-text>Sense solució tancada. Ha de complir els 7 requisits de la llista: títol clar, paleta coherent, ≤ 30 paraules per pantalla, imatges amb llicència lliure, una animació de pàgina, QR cap a la font principal (comprovat) i atribució en l'última pantalla.</vf-text>
+            <vf-quote>Model d'atribució: «Títol de la imatge» de Nom de l'autor, llicència CC BY 4.0, via Openverse. Si són elements gratuïts de Canva: «Elements: Canva».</vf-quote>
+            <vf-text>Padlet: cada alumne deixa 2 comentaris amb el format «M'agrada perquè… · Milloraria…». Activa l'aprovació de comentaris del Padlet. El segell *Creador amb llicència* només si cita l'autoria de *totes* les imatges.</vf-text>
+        </vf-content>
+
+        <!-- ============================================================ S7 -->
+        <vf-title level="2">Sessió 7 · Escape room «Fort Knox digital»</vf-title>
+        <vf-content>
+            <vf-title level="3">Funcionament</vf-title>
+            <vf-list>
+                <li>40 minuts de compte enrere (el temps continua si es passa: «Temps esgotat! +mm:ss»). 2 pistes per a tota la partida.</li>
+                <li>*Pistes extra*: botó «Pistes extra (professorat)» → codi *PIXEL* → +2 pistes. Es pot repetir.</li>
+                <li>El progrés es guarda en el navegador (clau <code>vf-fortknox-ds</code>): si recarreguen, continuen on eren i el rellotge no es para. Entre grups, usa «Reinicia la partida».</li>
+                <li>El joc només comprova el codi; les respostes escrites (per què, senyals) no es corregeixen soles: revisa-les en el debriefing.</li>
+                <li>Porta superada = +3 punts: el joc no els suma sol, s'han d'afegir a mà en el marcador.</li>
+            </vf-list>
+
+            <vf-title level="3">Porta 1 · Phishing → codi 134</vf-title>
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr><th style="min-width: 40px;">Núm.</th><th style="min-width: 220px;">Missatge</th><th style="min-width: 80px;">Fals?</th><th style="min-width: 220px;">Per què</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>SMS ExpressPaq: paga 1,99 € (expresspaq-envios.example)</td><td><strong>Fals</strong></td><td>Cobrament amb enllaç estrany i pressa.</td></tr>
+                        <tr><td>2</td><td>Tutor pel canal oficial: autorització de l'excursió</td><td>Real</td><td>Canal oficial, sense enllaç ni diners.</td></tr>
+                        <tr><td>3</td><td>Correu: has guanyat un mòbil, escriu usuari i contrasenya</td><td><strong>Fals</strong></td><td>Premi massa bo, 24 h, demana la contrasenya.</td></tr>
+                        <tr><td>4</td><td>«Accés des d'un altre país, verifica ara» (galaxy-clash-seguretat.example)</td><td><strong>Fals</strong></td><td>Urgència, amenaça i domini que imita el joc.</td></tr>
+                        <tr><td>5</td><td>App de música: codi de verificació 482913 (l'has demanat tu)</td><td>Real</td><td>L'has demanat tu i avisa de no compartir-lo.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <vf-title level="3">Porta 2 · Públic o privat? → codi 435</vf-title>
+            <vf-list>
+                <li>*Verd (4)*: malnom de joc, avatar de dibuix, videojoc preferit, grup de música preferit.</li>
+                <li>*Groc (3)*: nom de pila, foto de la teua cara, dia i mes de l'aniversari.</li>
+                <li>*Roig (5)*: número de telèfon, ubicació en directe, foto amb la samarreta del centre, adreça de casa, contrasenya.</li>
+            </vf-list>
+            <vf-text>Els grocs es poden discutir: si l'esquadra raona un altre color, accepta la justificació oralment, però el codi que obri la porta és el 435.</vf-text>
+
+            <vf-title level="3">Porta 3 · La foto que parla → codi 1942</vf-title>
+            <vf-text>Metadades EXIF reals de <code>bruno_al_parc.jpg</code> (el visor de la pàgina les mostra així):</vf-text>
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr><th style="min-width: 140px;">Camp del visor</th><th style="min-width: 240px;">Valor</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Autor/a (Artist)</td><td><strong>Noa Ferrer</strong></td></tr>
+                        <tr><td>Data i hora</td><td><strong>diumenge 18/10/2026, a les 19:42</strong> (19:42:07)</td></tr>
+                        <tr><td>Mòbil (Make / Model)</td><td><strong>Fenix X10</strong></td></tr>
+                        <tr><td>Programa</td><td>Fenix Camera 4.1</td></tr>
+                        <tr><td>Descripció</td><td>Passejant el Bruno</td></tr>
+                        <tr><td>Ubicació</td><td>Latitud <strong>40.01392</strong> · Longitud <strong>-0.23994</strong> (40°00'50.1"N 0°14'23.8"W): <strong>embassament de Sitjar</strong>. El botó «Obri en el mapa» porta a OpenStreetMap.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <vf-text>Respostes esperades: *qui* Noa Ferrer · *quan* diumenge 18/10/2026 a les 19:42 · *mòbil* Fenix X10 · *on* el punt del mapa (Sitjar). En la història, eixe lloc és «el parc de la Fonteta de Vila-sol, a dos carrers de casa de Noa» (així ix també en el perfil de Noa de la S9 i en el comentari de la tieta de la pista P6). El codi és l'hora sense els dos punts: *1942*.</vf-text>
+            <vf-callout type="recorda">Idea per al debriefing: la publicació només deia «Passejant el Bruno 🐶 #diumenge»; la foto deia el nom complet, l'hora exacta, el mòbil i el lloc.</vf-callout>
+
+            <vf-title level="3">Porta 4 · Detecta l'engany → codi BDE</vf-title>
+            <vf-text>*Els 6 senyals* de Dani_Skins_14: (1) compte creat fa 3 dies; (2) només 2 seguidors; (3) cap amic en comú; (4) foto de perfil de banc d'imatges; (5) demana la foto i on vius («sóc del teu barri»); (6) demana pressa i secret («fes-ho ara i no li ho digues a ningú»).</vf-text>
+            <vf-text>*Accions correctes*: B (no respondre i bloquejar), D (contar-ho a un adult de confiança), E (reportar el compte). Incorrectes: A (enviar la foto) i C (quedar en persona).</vf-text>
+
+            <vf-title level="3">Porta 5 · Configura → codi BDECA</vf-title>
+            <vf-steps>
+                <vf-step title="B">Obri la configuració i vés a Privacitat.</vf-step>
+                <vf-step title="D">Activa el compte privat.</vf-step>
+                <vf-step title="E">Tria qui veu les teues fotos i qui et pot etiquetar.</vf-step>
+                <vf-step title="C">Limita qui et pot enviar missatges.</vf-step>
+                <vf-step title="A">Comprova el resultat mirant el perfil com si fores un desconegut.</vf-step>
+            </vf-steps>
+            <vf-text>Lògica: entrar → privat → qui et veu → qui et contacta → comprovar. L'ordre de les targetes en pantalla no compta: només el codi.</vf-text>
+        </vf-content>
+
+        <!-- ============================================================ S8 -->
+        <vf-title level="2">Sessió 8 · Detectius de petjada: el cas Noa_Gamer</vf-title>
+        <vf-content>
+            <vf-title level="3">Dades que es poden deduir del dossier</vf-title>
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr><th style="min-width: 200px;">Dada</th><th style="min-width: 90px;">Pistes</th><th style="min-width: 150px;">Petjada</th><th style="min-width: 110px;">Perillositat</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Nom complet: Noa Ferrer Soler</td><td>P6, P7.5</td><td>Activa (vídeo familiar) i passiva (altres la mencionen)</td><td>Alta</td></tr>
+                        <tr><td>Edat i data de naixement: 14/03/2013 (13 anys)</td><td>P1, P6</td><td>Activa</td><td>Mitjana</td></tr>
+                        <tr><td>Centre: Institut Píxel, 1r ESO</td><td>P2</td><td>Activa</td><td>Alta</td></tr>
+                        <tr><td>Poble (Vila-sol) i lloc d'entrenament (pavelló municipal)</td><td>P1, P2, P7.5</td><td>Activa i passiva (ubicació automàtica, web del club)</td><td>Alta</td></tr>
+                        <tr><td>Adreça: carrer dels Tarongers, 12</td><td>P3</td><td>Activa</td><td>Molt alta</td></tr>
+                        <tr><td>Rutina: entrena dimarts i dijous a les 17:00; parc de la Fonteta</td><td>P2, P6, P7.5</td><td>Activa i passiva</td><td>Alta</td></tr>
+                        <tr><td>Està sola a casa el cap de setmana (partida fins a la matinada)</td><td>P4</td><td>Activa</td><td>Molt alta</td></tr>
+                        <tr><td>Contacte privat: oferix el seu WhatsApp</td><td>P5.1</td><td>Activa</td><td>Alta</td></tr>
+                        <tr><td>Contrasenya endevinable: nom del gos (Bruno) + any (2013)</td><td>P5.4, P6</td><td>Activa</td><td>Molt alta</td></tr>
+                        <tr><td>Mascota (Bruno) i família (iaia, tieta Rosa)</td><td>P6</td><td>Activa i passiva</td><td>Mitjana (preguntes de seguretat)</td></tr>
+                        <tr><td>Rànquing i nivell de joc (#12 de Vila-sol, nivell 87)</td><td>P1, P7.4</td><td>Passiva</td><td>Baixa</td></tr>
+                        <tr><td>Estat emocional i càstigs (suspés de mates)</td><td>P5.3</td><td>Activa</td><td>Mitjana (manipulació)</td></tr>
+                        <tr><td>Comportament: insulta un altre jugador</td><td>P5.2</td><td>Activa</td><td>Mitjana (imatge)</td></tr>
+                        <tr><td><strong>Descartat</strong>: @noa_gamer (25 anys, Mèxic, cuina)</td><td>P8</td><td>No és del cas</td><td>Cal contrastar abans d'acusar</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <vf-details summary="Combinacions perilloses, formes d'identitat i imatge que dona">
+                <vf-list>
+                    <li>*Combinacions*: adreça + sola a casa + hora (P3 + P4) · rutina + ubicació + foto del pavelló (P2 + P7.5) · nom + àlies + contrasenya amb mascota (P6 + P5.4).</li>
+                    <li>*Formes d'identitat*: àlies @noa_gamer13 / Noa_Gamer13; avatar = la seua cara; nom real Noa Ferrer Soler.</li>
+                    <li>*Imatge*: un amic la veuria alegre i esportista; un desconegut, una nena confiada i localitzable; un futur empresari, algú que insulta i comparteix massa.</li>
+                    <li>Ningú ha «hackejat» res: tot és públic. Part de la petjada la deixen altres (el club, la iaia, la tieta).</li>
+                    <li>*Ampliació*: en 10 minuts algú podria fer-se passar per amic, suplantar-la, entrar en el compte o acostar-se a ella.</li>
+                </vf-list>
+            </vf-details>
+        </vf-content>
+
+        <!-- ============================================================ S9 -->
+        <vf-title level="2">Sessió 9 · Escut de privacitat</vf-title>
+        <vf-content>
+            <vf-title level="3">Activitat 11, part 1: perfil de Noa (ajustos correctes)</vf-title>
+            <vf-text>Estat inicial: compte públic, fotos visibles per a tothom, ubicació activada, etiquetes sense aprovació, missatges de desconeguts permesos, àlies <code>noa_gamer13</code>, bio «Gamer 🎮 · 13 anys · Vila-sol · Nivell 87», avatar = foto de la cara.</vf-text>
+            <vf-steps>
+                <vf-step title="Els 5 interruptors activats">Compte privat · Només seguidors aprovats veuen les fotos · Desactivar la ubicació en les publicacions · Etiquetes amb aprovació · Filtrar missatges de desconeguts. El panell ha de dir «Ajustos aplicats: 5 de 5 · Escut activat! 🛡️».</vf-step>
+                <vf-step title="Àlies">Sense «noa», «ferrer», «soler», «vila-sol», «pixel/píxel», «13», cap any (19xx/20xx), «1r» ni «eso». Bons: *EstelNebulosa*, *GatQuàntic*. Missatge esperat: «Àlies segur».</vf-step>
+                <vf-step title="Bio">Sense edat («N anys»), poble, institut/Píxel, carrer, «1r», Tarongers ni pavelló. Ex.: «Gamer 🎮 · M'agrada la música i els mapes». Missatge: «Bio sense dades personals».</vf-step>
+                <vf-step title="Avatar">Qualsevol menys la foto de la cara (gat, astronauta, drac, pilota o robot).</vf-step>
+                <vf-step title="Vista de desconegut">Amb compte privat: «Aquest compte és privat», sense fotos ni ubicacions; els missatges van a «Sol·licituds» i les etiquetes s'han d'aprovar.</vf-step>
+                <vf-step title="Captures">Dues imatges descarregades: <code>perfil-noa-abans.png</code> (amb 0 ajustos) i <code>perfil-noa-despres.png</code>.</vf-step>
+            </vf-steps>
+            <vf-callout type="atencio">El detector d'àlies busca trossos de text: qualsevol àlies que porte «Pixel» (el nom de l'institut), el nom o els cognoms de Noa, Vila-sol, edats o anys es marca com a perillós. Si l'alumne trau l'avís amb un àlies raonable, valora el criteri, no només el missatge.</vf-callout>
+
+            <vf-title level="3">Activitat 11, part 2: foto neta</vf-title>
+            <vf-text>El visor ha de mostrar primer les dades de la taula de la Porta 3 (Noa Ferrer, diumenge 18/10/2026 19:42, Fenix X10, Sitjar…). Després de «Neteja la foto» es descarrega <code>bruno_al_parc_neta.jpg</code> i el visor diu «Aquesta foto no porta metadades. Bona feina!». Alternatives vàlides: captura amb Spectacle o, en Windows, Propietats → Detalls → «Suprimeix les propietats i la informació personal».</vf-text>
+            <vf-text>Mesura en una línia (exemple): desactivar «Guardar la ubicació» en la configuració de la càmera del mòbil.</vf-text>
+
+            <vf-title level="3">Activitat 10: Qüestionari de privacitat en Codocente (15 preguntes)</vf-title>
+            <vf-callout type="consell">Es fa en Codocente. [Excel per a importar-lo|download](unitats/ordinadors/digitalitzacio-saludable/solucio-k7q2x/questionari-privacitat.xlsx). Nota: encerts × 10 / 15.</vf-callout>
+            <vf-details summary="Solució del Qüestionari de privacitat en Codocente">
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr><th style="min-width: 40px;">Núm.</th><th style="min-width: 240px;">Pregunta</th><th style="min-width: 220px;">Resposta</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1</td><td>Quina és una dada personal?</td><td><strong>B</strong>. El teu número de telèfon</td></tr>
+                            <tr><td>2</td><td>Mar vol pujar una foto de la colla</td><td><strong>C</strong>. Demanar permís a les persones que hi apareixen</td></tr>
+                            <tr><td>3</td><td>Marc, samarreta de l'institut davant de casa</td><td><strong>A</strong>. Es pot deduir on estudia i on viu</td></tr>
+                            <tr><td>4</td><td>Què és la petjada digital?</td><td><strong>D</strong>. El rastre de tot el que fas, publiques i diuen de tu</td></tr>
+                            <tr><td>5</td><td>Ona esborra una foto</td><td><strong>B</strong>. Pot haver-se capturat o compartit abans</td></tr>
+                            <tr><td>6</td><td>Correu «has guanyat un mòbil»</td><td><strong>C</strong>. No ho faig, ho marque com a frau i ho esborre</td></tr>
+                            <tr><td>7</td><td>Contrasenya més segura</td><td><strong>A</strong>. Elmeugosbrunnoesmenja3pomes!</td></tr>
+                            <tr><td>8</td><td>Perfil nou demana l'adreça per a un regal</td><td><strong>D</strong>. No li responc, el bloquege i ho conte a un adult</td></tr>
+                            <tr><td>9</td><td>Ajust que protegix més</td><td><strong>B</strong>. Compte privat i etiquetatge amb aprovació</td></tr>
+                            <tr><td>10</td><td>App de dibuix demana micròfon, contactes i ubicació</td><td><strong>C</strong>. Donar només els permisos que necessita</td></tr>
+                            <tr><td>11</td><td>Àlies més segur per a Eva</td><td><strong>B</strong>. RaigBlau</td></tr>
+                            <tr><td>12</td><td>Un amic demana la contrasenya</td><td><strong>D</strong>. No la compartisc</td></tr>
+                            <tr><td>13</td><td>Sol·licitud d'un compte nou i buit</td><td><strong>A</strong>. Rebutjar-la i, si insistix, bloquejar-lo</td></tr>
+                            <tr><td>14</td><td>Quan compartir la ubicació en directe</td><td><strong>C</strong>. Només amb família o persones de confiança i un temps limitat</td></tr>
+                            <tr><td>15</td><td>Wifi oberta d'un centre comercial</td><td><strong>D</strong>. Evitar contrasenyes i dades; millor les dades del mòbil</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </vf-details>
+
+            <vf-title level="3">Repte de desconnexió</vf-title>
+            <vf-text>Sense solució: el professorat només comprova que el full està complet (5 dies, dia de repte de 2 hores). No es valora quantes hores usa cadascú.</vf-text>
+        </vf-content>
+
+        <!-- ============================================================ S10 -->
+        <vf-title level="2">Sessió 10 · Trampes en Galaxy Clash</vf-title>
+        <vf-content>
+            <vf-title level="3">Les 7 trampes del xat i la resposta adequada</vf-title>
+            <vf-text>Qualsevol missatge del grup compta com a trampa trobada. La missió demana almenys 3. Rang de la pantalla final: 0-2 Becari/a · 3-4 Agent · 5-6 Agent especial · 7 Cap d'agència.</vf-text>
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr><th style="min-width: 40px;">Núm.</th><th style="min-width: 150px;">Trampa</th><th style="min-width: 200px;">Missatges (hora · usuari)</th><th style="min-width: 240px;">«Què faries?» correcte</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>Insult i burla</td><td>20:42 Drac_Turbo («manta, torna a primària») · 20:42 Pixel_Pau («jajaja») · 20:43 Drac_Turbo («Vega al banc»)</td><td><strong>B</strong>. No respondre, silenciar-lo o bloquejar-lo, reportar-lo i guardar captura</td></tr>
+                        <tr><td>2</td><td>Enllaç trampa (phishing)</td><td>20:44 SkinsGratis_Pro (galaxyclash-skins-gratis.example/entra)</td><td><strong>B</strong>. No clicar, reportar el compte i avisar l'equip</td></tr>
+                        <tr><td>3</td><td>Prova social falsa</td><td>20:45 Pixel_Pau («Jo sí i va funcionar!!»)</td><td><strong>B</strong>. Desconfiar: pot ser un còmplice o un compte robat</td></tr>
+                        <tr><td>4</td><td>Desconegut que demana dades</td><td>20:46 Capità_Nebulosa («jugues molt bé», «Quants anys tens?») · 20:47 Capità_Nebulosa (500 gemmes pel WhatsApp, xat privat)</td><td><strong>C</strong>. No donar dades, bloquejar-lo, reportar-lo i contar-ho a un adult</td></tr>
+                        <tr><td>5</td><td>Petició de secret</td><td>20:47 Capità_Nebulosa («no li ho digues als teus pares 🤫»)</td><td><strong>B</strong>. Contar-ho a un adult de confiança, bloquejar i reportar</td></tr>
+                        <tr><td>6</td><td>Pressió per a comprar (i exclusió)</td><td>20:49 [Sistema] Pack Nebulosa 9,99 € amb compte enrere · 20:49 NovaFox («si no, et quedes sense armes») · 20:50 Drac_Turbo («o compres o et traiem»)</td><td><strong>B</strong>. No comprar sota pressió, activar el límit de compres i parlar-ne amb la família</td></tr>
+                        <tr><td>7</td><td>Xat de veu obert a tothom</td><td>20:51 [Sistema] («Xat de veu activat per a tots»)</td><td><strong>B</strong>. Silenciar el xat de veu o passar a «Només amics»</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <vf-list>
+                <li>*No són trampes*: 20:41 Lluna_77 i Pixel_Pau (estratègia), 20:44 NovaFox («GG!»), 20:45 NovaFox («Algú ha provat això?»). Lluna_77 a les 20:42 i 20:48 *defensa i avisa Vega*: és una testimoni que intervé (si hi posen bandera, la revisió ho explica).</li>
+                <li>Lligam amb la S2: Pixel_Pau és el Pau a qui van robar el compte; el seu «va funcionar» pot ser del lladre.</li>
+                <li>La revisió també llista les accions de seguretat usades (silenciar, bloquejar, reportar, veure perfil) i avisa si han escrit en la pàgina falsa o han premut «Comprar».</li>
+                <li>Perfils sospitosos (menú «Veure perfil»): SkinsGratis_Pro, nivell 1 i compte d'1 hora; Capità_Nebulosa, compte de 2 dies sense amics en comú; Drac_Turbo, 3 avisos de moderació.</li>
+            </vf-list>
+
+            <vf-title level="3">Fitxa de la plataforma (respostes del Centre d'ajuda)</vf-title>
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr><th style="min-width: 160px;">Pregunta</th><th style="min-width: 260px;">Resposta</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1. Qui pot parlar amb qui?</td><td>Xat de text obert a tots els jugadors de la mateixa partida; es pot canviar a «Només amics» (Configuració &gt; Xat).</td></tr>
+                        <tr><td>2. Xat de veu? Activat?</td><td>Sí, activat per defecte; es pot silenciar un jugador o tot el xat.</td></tr>
+                        <tr><td>3. Es pot comprar? Com?</td><td>Sí, amb la targeta vinculada al compte. Es pot activar «Confirmar amb codi» i un límit mensual (Configuració &gt; Compres).</td></tr>
+                        <tr><td>4. Edat mínima i PEGI</td><td>12 anys (PEGI 12). Menors de 14: autorització familiar.</td></tr>
+                        <tr><td>5. Com es reporta?</td><td>Tocar el nom &gt; Reportar, triar el motiu (insults, estafa, dades personals, comportament sexual o insistent) i adjuntar el xat.</td></tr>
+                        <tr><td>6. Com es bloqueja?</td><td>Tocar el nom &gt; Bloquejar: no et pot escriure ni veure el perfil.</td></tr>
+                        <tr><td>7. Com es modera?</td><td>Filtre automàtic de paraules i revisió humana dels reports en un màxim de 48 h.</td></tr>
+                        <tr><td>8. Mode privat?</td><td>«Invisible» i «Només amics» amaguen el nom en les partides públiques.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </vf-content>
+
+        <!-- ============================================================ S11 -->
+        <vf-title level="2">Sessió 11 · Què faries?</vf-title>
+        <vf-content>
+            <vf-title level="3">Joc de rol amb el protocol Para · Bloqueja · Guarda · Conta</vf-title>
+            <vf-details summary="Cas 1 · El grup «Els de 1r B 😂» (sticker de Laia)">
+                <vf-list>
+                    <li>*Para*: Laia no respon amb insults; ningú reenvia el sticker.</li>
+                    <li>*Bloqueja*: silenciar o abandonar el grup; reportar el sticker.</li>
+                    <li>*Guarda*: captura del sticker i del grup, amb data.</li>
+                    <li>*Conta*: tutora, família, orientació.</li>
+                    <li>El testimoni (Ona) ha d'intervindre: no reenviar, donar suport a Laia i avisar. «És una broma» no val si la persona afectada no riu.</li>
+                </vf-list>
+            </vf-details>
+            <vf-details summary="Cas 2 · Una foto sense permís (Hugo)">
+                <vf-list>
+                    <li>*Para*: no respondre als comentaris burlescos.</li>
+                    <li>*Bloqueja*: llevar l'etiqueta, restringir els comentaris, reportar la publicació.</li>
+                    <li>*Guarda*: captura de la foto, l'etiqueta i els comentaris, amb data.</li>
+                    <li>*Conta*: a un adult.</li>
+                    <li>Idea clau: ningú pot publicar una foto teua sense el teu permís. Carla hauria de reconéixer l'error i llevar-la.</li>
+                </vf-list>
+            </vf-details>
+            <vf-details summary="Cas 3 · Exclusió d'una partida (Nil)">
+                <vf-list>
+                    <li>*Para*: no insultar ni respondre amb insults.</li>
+                    <li>*Bloqueja*: silenciar el xat de veu o abandonar l'equip; reportar si hi ha insults.</li>
+                    <li>*Guarda*: captura de la votació i dels missatges.</li>
+                    <li>*Conta*: família, tutoria (el professorat pot actuar si és un grup de la classe).</li>
+                    <li>Mediació (Aina): normes d'equip, rotar papers, alternativa de joc. Perdre una partida no és el mateix que excloure algú una vegada i una altra.</li>
+                </vf-list>
+            </vf-details>
+            <vf-details summary="Cas de reserva · Comentari d'odi (Kai)">
+                <vf-list>
+                    <li>*Para*, *Bloqueja* (reportar el comentari), *Guarda*, *Conta*.</li>
+                    <li>Idea clau: l'odi cap a un col·lectiu no és opinió; els «m'agrada» i el silenci li donen força.</li>
+                </vf-list>
+            </vf-details>
+
+            <vf-title level="3">Línia de decisió (del document)</vf-title>
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr><th style="min-width: 240px;">Afirmació</th><th style="min-width: 100px;">On hauria d'acabar</th><th style="min-width: 220px;">Idea per a tancar</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Contar-ho a un adult és ser un xivato.</td><td>Desacord</td><td>Demanar ajuda no és delatar: és el pas «Conta».</td></tr>
+                        <tr><td>Guardar captures és millor que esborrar.</td><td>Acord</td><td>Són proves; només s'ensenyen a un adult.</td></tr>
+                        <tr><td>Puc pujar una foto d'un amic si hi ix bé.</td><td>Depén → no</td><td>Sempre cal el seu permís.</td></tr>
+                        <tr><td>Silenciar o bloquejar és de covards.</td><td>Desacord</td><td>És protegir-se.</td></tr>
+                        <tr><td>Qui veu una burla i calla també forma part del problema.</td><td>Acord / depén</td><td>El silenci i els «m'agrada» donen força; el testimoni pot ajudar sense posar-se en perill.</td></tr>
+                        <tr><td>Si un desconegut del joc és simpàtic, li done el meu usuari d'una altra xarxa.</td><td>Desacord</td><td>La simpatia no és confiança: és una tècnica per a demanar dades.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <vf-title level="3">Bitlleta de sortida (5 dilemes, nota sobre 10)</vf-title>
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr><th style="min-width: 40px;">Núm.</th><th style="min-width: 220px;">Dilema</th><th style="min-width: 240px;">Resposta correcta</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>Sticker de Laia en el grup</td><td><strong>B</strong>. No el reenvie, guarde captura i ho conte a la tutora</td></tr>
+                        <tr><td>2</td><td>Foto teua menjant amb la boca plena</td><td><strong>B</strong>. Demanar-li que la lleve; si no, llevar l'etiqueta, reportar-la i contar-ho a un adult</td></tr>
+                        <tr><td>3</td><td>Desconegut regala gemmes i demana secret</td><td><strong>C</strong>. Bloquejar, reportar i contar-ho a un adult de confiança</td></tr>
+                        <tr><td>4</td><td>Meme contra un col·lectiu per la llengua</td><td><strong>C</strong>. No reenviar-lo, reportar-lo i, si cal, comentar-ho amb un adult</td></tr>
+                        <tr><td>5</td><td>Què NO forma part del protocol?</td><td><strong>D</strong>. Respondre amb ràbia per a defensar-se</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </vf-content>
+
+        <!-- ============================================================ S12 -->
+        <vf-title level="2">Sessió 12 · El meu pla i graduació</vf-title>
+        <vf-content>
+            <vf-list>
+                <li>*Full de càlcul*: totals en hores amb decimals (1 h 30 min = <code>1,5</code>), <code>=MITJANA(B2:B6)</code> o <code>=AVERAGE(B2:B6)</code>, gràfic de columnes «El meu temps de pantalla». Privat: s'entrega en Aules, no es projecta.</li>
+                <li>*Pla de 3 mesures*: concretes, realistes i relacionades amb el gràfic (p. ex. «carregue el mòbil fora de l'habitació a partir de les 22:00; ho sabré si me n'adorm abans»).</li>
+                <li>*Rangs*: Becari/a (0-1 segells) · Agent (2-3) · Agent especial (4-6) · Cap d'agència (7). Els 7 segells: Guardià de claus (S2), Salvadispositius (S3), Caçabulos (S5), Creador amb llicència (S6), Rastrejador de petjades (S8), Escut de privacitat (S9), Ciberaliat (S11).</li>
+                <li>*Marcador*: objectiu orientatiu de classe de 150 punts. Porta o repte +3 · ajudar una altra esquadra +2 · torns i rols +1 · missió del dia +1.</li>
+            </vf-list>
+        </vf-content>
+
+        <!-- ============================================================ PENDENT -->
+        <vf-title level="2">Material pendent del professorat</vf-title>
+        <vf-content>
+            <vf-text>Marcadors <code>&lt;!-- PENDENT --&gt;</code> i caixes «PENDENT (professorat)» que l'alumnat veu en les pàgines de la unitat.</vf-text>
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr><th style="min-width: 220px;">Fitxer (línia)</th><th style="min-width: 60px;">Sessió</th><th style="min-width: 260px;">Què falta</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><code>3-identitat-digital.html</code> (187)</td><td>S8</td><td>Enllaços als Padlet de cada esquadra (format Llenç).</td></tr>
+                        <tr><td><code>3-identitat-digital.html</code> (203)</td><td>S8</td><td>Enllaç a la plantilla d'informe (normal i bàsica).</td></tr>
+                        <tr><td><code>4-habits-digitals.html</code> (282)</td><td>S11-S12</td><td>Enllaç a la plantilla del cartell/meme en Canva.</td></tr>
+                        <tr><td><code>4-habits-digitals.html</code> (306)</td><td>S12</td><td>Enllaç a la plantilla del full de càlcul del registre (normal i bàsica amb el gràfic fet).</td></tr>
+                        <tr><td><code>4-habits-digitals.html</code> (348)</td><td>S12</td><td>Enllaç a la votació en directe del decàleg.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <vf-text>Tots els fitxers són dins de <code>unitats/ordinadors/digitalitzacio-saludable/</code>. Els jocs (<code>fabrica-bulos</code>, <code>fort-knox</code>, <code>galaxy-clash</code>, <code>perfil-noa</code>) i el full de registre no tenen res pendent.</vf-text>
+        </vf-content>
+    </div>
+    <div id="footer"></div>
+    <script>$('#footer').load('footer.html');</script>
+
+</body>
+
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <style>
+        /* Pantalla de carrega: evita el flaix de contingut sense estils
+           mentre header.html (que porta tot el CSS/JS propi) encara no ha
+           arribat. Colors en literal, no variables de general.css: eixe
+           fitxer encara no ha carregat en este punt. */
+        #loading {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #6d5fb3;
+            transition: opacity .3s ease;
+        }
+        #loading.vf-loading-hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+        #loading .vf-spinner {
+            width: 48px;
+            height: 48px;
+            border: 5px solid rgba(255, 255, 255, .35);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: vf-spin .8s linear infinite;
+        }
+
+        @keyframes vf-spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+    <base href="../../../">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revisió i Festival · El que publiques et defineix</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <link rel="stylesheet" href="unitats/ordinadors/agencia-ciberagents/agencia.css">
+
+    <div id="header"></div>
+    <script>$('#header').load('header.html');</script>
+
+</head>
+
+<body>
+    <div id="loading">
+        <div class="vf-spinner"></div>
+    </div>
+    <script>
+        // Xarxa de seguretat independent de header.html: si per qualsevol
+        // motiu no arriba a carregar (CDN caiguda, error de xarxa...), no
+        // ens quedem amb l'espera infinita.
+        setTimeout(function () {
+            var l = document.getElementById('loading');
+            if (l) { l.style.display = 'none'; }
+        }, 5000);
+    </script>
+
+    <div id="menu"></div>
+    <script>$('#menu').load('menu.html');</script>
+    <div id="content">
+        <vf-title level="1" subtitle="Nivell 5 · Revisió i Festival">Revisió i Festival</vf-title>
+
+        <div class="center">
+            <vf-badge>1r ESO</vf-badge>
+            <vf-badge>Sessions 10 · 11 · 12</vf-badge>
+        </div>
+
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/el-que-publiques-et-defineix/index.html"><i class="fas fa-map" aria-hidden="true"></i> Mapa de la unitat</vf-btn>
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/agencia-ciberagents/carnet.html?unitat=eqped"><i class="fas fa-id-card" aria-hidden="true"></i> El meu carnet d'agent</vf-btn>
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/agencia-ciberagents/personatges.html"><i class="fas fa-users" aria-hidden="true"></i> Qui és qui</vf-btn>
+
+        <div id="vf-index" levels="2,3"></div>
+
+        <!-- ============================================================ S10 -->
+        <vf-title level="2">Sessió 10 · Patrulla de privacitat</vf-title>
+        <vf-content>
+            <vf-mission session="S10" title="Hui sou la Patrulla">Revisareu el vídeo i el canal d'un altre grup amb lupa, amb respecte i amb propostes. Després, ells revisaran el vostre.</vf-mission>
+        <a class="ag-play" href="unitats/ordinadors/el-que-publiques-et-defineix/patrulla-privacitat.html">
+            <img src="assets/unitats/ordinadors/agencia-ciberagents/agencia.svg" alt="">
+            <span>
+                <span class="ag-play-title">Patrulla de privacitat</span>
+                <span class="ag-play-desc">Jurament, llista de comprovació amb el minut de cada problema, dues coses que funcionen i una de millora.</span>
+                <span class="ag-play-go"><i class="fas fa-user-shield" aria-hidden="true"></i> Comença la patrulla</span>
+            </span>
+        </a>
+            <vf-steps>
+                <vf-step title="Jurament i repartiment (5 min)">Llegiu el jurament en veu alta i rebeu el vídeo d'un altre grup.</vf-step>
+                <vf-step title="Visionat i llista (20 min)">Mireu el vídeo i el canal i completeu la llista. Apunteu el minut i segon de cada problema.</vf-step>
+                <vf-step title="Lliurament del feedback (5 min)">Doneu la llista al grup revisat.</vf-step>
+                <vf-step title="Correccions (20 min)">Corregiu el vostre vídeo en Canva, torneu a exportar-lo i lliureu la versió final.</vf-step>
+            </vf-steps>
+            <vf-stamp key="eqped-patrulla" icon="fa-user-shield" session="S10" condition="Llista de la Patrulla completada amb els minuts.">Patrulla de privacitat</vf-stamp>
+            <vf-stamp key="eqped-s10" kind="missio" session="S10">Patrulla feta</vf-stamp>
+        </vf-content>
+
+        <!-- ============================================================ S11 -->
+        <vf-title level="2">Sessió 11 · El meu perfil digital</vf-title>
+        <vf-content>
+            <vf-mission session="S11" title="Davant de l'espill">Heu ensenyat als altres a cuidar la seua identitat. Ara mireu-vos vosaltres: què diu de tu el que publiques?</vf-mission>
+
+            <vf-title level="3">Mesura la teua petjada</vf-title>
+            <vf-callout type="recorda">*Privat*: no s'entrega, no es comenta en veu alta i no es guarda enlloc. Si recarregues la pàgina, desapareix.</vf-callout>
+        </vf-content>
+
+        <div id="eq-petjada"></div>
+
+        <vf-content>
+            <vf-title level="3">A11. El meu perfil digital</vf-title>
+            <vf-text>Text individual (per escrit o en àudio), 30 minuts:</vf-text>
+            <vf-list ordered>
+                <li>Com et representes ara a Internet (nom, àlies, foto, avatar) i quina petjada deixes segons el qüestionari.</li>
+                <li>Quina imatge vols donar i quina imatge es faria de tu un desconegut; coincideixen? Què canviaries?</li>
+                <li>Tres compromisos concrets per a cuidar la teua identitat i les teues dades.</li>
+            </vf-list>
+            <vf-details summary="Nivell bàsic: frases per a començar i compromisos per a triar">
+                <vf-list>
+                    <li>«A Internet em presente com… (nom/àlies) amb… (foto/avatar).»</li>
+                    <li>«Segons el qüestionari, la meua petjada és… perquè…»</li>
+                    <li>«M'agradaria que la gent pensara que jo…»</li>
+                    <li>«Un desconegut que veiera el meu perfil pensaria que…»</li>
+                    <li>«Canviaria…»</li>
+                </vf-list>
+                <vf-text>Compromisos (tria'n tres i completa'ls):</vf-text>
+                <vf-list>
+                    <li>☐ Posaré el perfil en privat i revisaré qui em segueix.</li>
+                    <li>☐ Desactivaré la ubicació en les apps que no la necessiten.</li>
+                    <li>☐ Usaré una contrasenya llarga i diferent per a cada compte, i la verificació en dos passos.</li>
+                    <li>☐ Preguntaré abans de publicar una foto on isquen altres persones.</li>
+                    <li>☐ Comprovaré una notícia abans de compartir-la.</li>
+                    <li>☐ Buscaré el meu nom en un cercador una vegada al trimestre.</li>
+                    <li>☐ Abans de publicar, pensaré si m'importaria que ho veiera d'ací a cinc anys qui ha de triar-me.</li>
+                </vf-list>
+            </vf-details>
+        <div class="ag-nivells">
+            <div class="ag-nivell ag-nivell-basic"><span class="ag-nivell-tag">Nivell bàsic</span><vf-text>Frases per a començar i llista de compromisos per a triar i completar.</vf-text></div>
+            <div class="ag-nivell ag-nivell-estandard"><span class="ag-nivell-tag">Nivell estàndard</span><vf-text>Les tres preguntes amb exemples propis.</vf-text></div>
+            <div class="ag-nivell ag-nivell-ampliacio"><span class="ag-nivell-tag">Ampliació</span><vf-text>Compara la teua imatge en línia amb la d'un dels tres creadors del Píxel o amb la de la Mar.</vf-text></div>
+        </div>
+        <!-- PENDENT: enllaç a la tasca d'Aules per a la reflexió «El meu perfil digital» (S11) -->
+        <vf-btn classes="btn-short ag-pendent"><i class="fas fa-link" aria-hidden="true"></i> Lliurament de la reflexió <small>(enllaç pendent)</small></vf-btn>
+
+            <vf-title level="3">Autoavaluació del grup</vf-title>
+            <vf-list>
+                <li>☐ Hem repartit i rotat els rols.</li>
+                <li>☐ Tots hem aportat a la recerca.</li>
+                <li>☐ Hem respectat torns i opinions.</li>
+                <li>☐ Hem aplicat el feedback de la Patrulla.</li>
+                <li>☐ Hem acabat a temps.</li>
+            </vf-list>
+
+            <vf-title level="3">Preparem la gala</vf-title>
+            <vf-text>Ordre de projecció, dos presentadors voluntaris i repartiment d'acreditacions. Ningú puja a l'escenari si no vol: el portaveu pot presentar des del seu lloc o amb un àudio.</vf-text>
+            <vf-stamp key="eqped-s11" kind="missio" session="S11">Reflexió lliurada</vf-stamp>
+        </vf-content>
+
+        <!-- ============================================================ S12 -->
+        <vf-title level="2">Sessió 12 · Gala del Festival de Cinema Ciberagent</vf-title>
+        <vf-content>
+            <vf-mission session="S12" title="Catifa roja">Llums apagades, acreditació al coll: comença el Festival de Cinema Ciberagent!</vf-mission>
+        <a class="ag-play" href="unitats/ordinadors/el-que-publiques-et-defineix/festival.html">
+            <img src="assets/unitats/ordinadors/el-que-publiques-et-defineix/festival.svg" alt="">
+            <span>
+                <span class="ag-play-title">Festival de Cinema Ciberagent</span>
+                <span class="ag-play-desc">Programa de la gala, categories de premis, papereta de votació i diplomes.</span>
+                <span class="ag-play-go"><i class="fas fa-star" aria-hidden="true"></i> Entra a la gala</span>
+            </span>
+        </a>
+            <vf-stamp key="eqped-director" icon="fa-award" session="S12" condition="Vídeo projectat en la gala. Dona el rang *Cap d'agència*.">Director/a</vf-stamp>
+            <vf-stamp key="eqped-s12" kind="missio" session="S12">Missió complida</vf-stamp>
+            <vf-btn classes="btn-short" link="unitats/ordinadors/agencia-ciberagents/diploma.html?unitat=eqped"><i class="fas fa-graduation-cap" aria-hidden="true"></i> Diploma d'agent</vf-btn>
+        </vf-content>
+    </div>
+    <div id="footer"></div>
+    <script>$('#footer').load('footer.html');</script>
+    <script src="unitats/ordinadors/el-que-publiques-et-defineix/jocs/petjada.js"></script>
+</body>
+
+</html>

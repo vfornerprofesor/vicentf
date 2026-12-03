@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <style>
+        /* Pantalla de carrega: evita el flaix de contingut sense estils
+           mentre header.html (que porta tot el CSS/JS propi) encara no ha
+           arribat. Colors en literal, no variables de general.css: eixe
+           fitxer encara no ha carregat en este punt. */
+        #loading {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #6d5fb3;
+            transition: opacity .3s ease;
+        }
+        #loading.vf-loading-hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+        #loading .vf-spinner {
+            width: 48px;
+            height: 48px;
+            border: 5px solid rgba(255, 255, 255, .35);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: vf-spin .8s linear infinite;
+        }
+
+        @keyframes vf-spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+    <base href="../../../../">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Solucionari del professorat - El que publiques et defineix</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+
+    <div id="header"></div>
+    <script>$('#header').load('header.html');</script>
+
+</head>
+
+<body>
+    <div id="loading">
+        <div class="vf-spinner"></div>
+    </div>
+    <script>
+        // Xarxa de seguretat independent de header.html: si per qualsevol
+        // motiu no arriba a carregar (CDN caiguda, error de xarxa...), no
+        // ens quedem amb l'espera infinita.
+        setTimeout(function () {
+            var l = document.getElementById('loading');
+            if (l) { l.style.display = 'none'; }
+        }, 5000);
+    </script>
+
+    <div id="menu"></div>
+    <script>$('#menu').load('menu.html');</script>
+    <div id="content">
+        <vf-title level="1" subtitle="El que publiques et defineix · Festival de Cinema Ciberagent">Solucionari del professorat</vf-title>
+
+        <div class="center">
+            <vf-badge>1r ESO</vf-badge>
+            <vf-badge>El que publiques et defineix</vf-badge>
+            <vf-badge>12 sessions</vf-badge>
+        </div>
+
+        <vf-content>
+            <vf-callout type="atencio">*Només per al professorat.* Aquesta pàgina no està enllaçada des de cap pàgina de l'alumnat ni l'indexen els cercadors. No la projectes. Les respostes són les que hi ha programades en les pàgines i en els jocs; els criteris de puntuació del circuit vénen del document de materials.</vf-callout>
+            <vf-btn classes="btn-short" inverse link="unitats/ordinadors/el-que-publiques-et-defineix/index.html"><i class="fas fa-map" aria-hidden="true"></i> Mapa de la unitat</vf-btn>
+            <vf-btn classes="btn-short" inverse link="unitats/ordinadors/el-que-publiques-et-defineix/situacio-aprenentatge.html"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i> Situació d'aprenentatge</vf-btn>
+            <vf-btn classes="btn-short" inverse link="unitats/ordinadors/agencia-ciberagents/marcador.html?unitat=eqped"><i class="fas fa-trophy" aria-hidden="true"></i> Marcador</vf-btn>
+            <vf-btn classes="btn-short" inverse link="unitats/ordinadors/agencia-ciberagents/carnet.html?unitat=eqped"><i class="fas fa-id-card" aria-hidden="true"></i> Carnet</vf-btn>
+        </vf-content>
+
+        <div id="vf-index" levels="2,3"></div>
+
+        <!-- ============================================================ CLAUS -->
+        <vf-title level="2">Claus ràpides</vf-title>
+        <vf-content>
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr><th style="min-width: 200px;">Minijoc</th><th style="min-width: 80px;">P1</th><th style="min-width: 80px;">P2</th><th style="min-width: 160px;">P3</th><th style="min-width: 80px;">P4</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Notícies falses</td><td>A</td><td>A</td><td>A</td><td>Fals</td></tr>
+                        <tr><td>Discursos d'odi</td><td>A</td><td>Fals</td><td>A + B + C (no D)</td><td>A</td></tr>
+                        <tr><td>Petjada digital</td><td>Classificar</td><td>Fals</td><td>A</td><td>A</td></tr>
+                        <tr><td>Protegir la identitat digital</td><td>Relacionar</td><td>C</td><td>A + B + C + D (no E)</td><td>Vertader</td></tr>
+                        <tr><td>Perfil digital segur</td><td>B</td><td>B</td><td>B</td><td>B</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <vf-text>*Targetes CC*: la resposta correcta és sempre la *A* (targetes 1, 2 i 4: sí; targetes 3, 5 i 6: no). En les preguntes de resposta múltiple, només compta com a encert si se seleccionen exactament totes les correctes. Cap minijoc compta en la nota (<code>scale="0"</code>).</vf-text>
+        </vf-content>
+
+        <!-- ============================================================ S1 -->
+        <vf-title level="2">Sessió 1 · El repte dels 5 minuts (perfil de la Mar)</vf-title>
+        <vf-content>
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr><th style="min-width: 160px;">Pregunta</th><th style="min-width: 240px;">Resposta</th><th style="min-width: 140px;">On es troba</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>On viu?</td><td>C/ dels Tarongers, 27, prop de la Pl. de les Palmeres</td><td>Publicacions 2 (parada «Pl. de les Palmeres · Línia 14»), 3 (portal 27 i placa) i 6 (comentari de Sara: «al 27»)</td></tr>
+                        <tr><td>A quin institut va?</td><td>A 2n de l'Institut Píxel</td><td>Bio («2n Píxel») i publicació 1 (rètol al fons)</td></tr>
+                        <tr><td>Quan està sola a casa?</td><td>Dimarts i dijous fins a les 21 h (els pares treballen de tarda)</td><td>Publicació 4</td></tr>
+                        <tr><td>Ampliació: rutina</td><td>Entrena dilluns i dimecres a les 18 h al Pavelló Municipal Les Palmeres; agafa el bus 14 cada dia</td><td>Publicacions 5 (i 2)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <vf-text>Altres dades que es poden deduir: té 13 anys (bio), és patinadora, l'àlies és @mar.vibes_ i té el perfil públic amb 2.300 seguidors. La pàgina de l'alumnat ja porta la solució plegada («només després de la posada en comú»). Ampliació, exemple de reescriptura de la 4: «Tarde de pizza i consola 🎮🍕».</vf-text>
+        </vf-content>
+
+        <!-- ============================================================ S2 -->
+        <vf-title level="2">Sessió 2 · Circuit de cinc estacions</vf-title>
+        <vf-content>
+            <vf-callout type="recorda">Puntuació de cada pregunta: *5* si és raonada i completa · *2,5-3* si és parcial o sense raonar · *0* si no hi ha resposta o és errònia. Nota del bloc = P1 + P2. Segons el document de materials, els blocs A i B es corregeixen com a feedback i no entren en la nota.</vf-callout>
+
+            <vf-title level="3">Estació 1 · Notícies falses (bloc A)</vf-title>
+            <vf-list>
+                <li>*Senyals*: majúscules i to alarmista («URGENT!!!»); font indirecta i sense nom («un amic del cosí d'una professora»); pressió per compartir i urgència («10 persones abans de les 20:00»); sense enllaç ni data; «Fonts: ho diuen tots» no és cap font; cap organisme oficial; «llei secreta» no té sentit.</li>
+                <li>*Explicació per a 6é* (exemple): «Mira qui ho diu i si ho publica la web del centre. Si no ho trobes, no ho envies.» Es valora que siga clara i que diga com verificar.</li>
+                <li>Puntuació: 5 si respon raonant (tres senyals); 2,5-3 parcial.</li>
+            </vf-list>
+
+            <vf-title level="3">Estació 2 · Discursos d'odi (bloc B)</vf-title>
+            <vf-list>
+                <li>*Comentari d'odi*: el *B*. Ataca la persona («les persones com tu») i qüestiona el seu dret a participar; dir «només és una broma» no elimina el dany. A és crítica constructiva; C, opinió respectuosa.</li>
+                <li>*Dany*: exclusió, por, vergonya, ganes d'abandonar la xarxa; si molta gent hi posa «m'agrada» o el comparteix, s'escampa, es normalitza i es pot convertir en assetjament.</li>
+                <li>Què fer: no compartir ni posar «m'agrada», denunciar, bloquejar, donar suport a l'alumna i avisar un adult.</li>
+                <li>Puntuació: 5 si identifica B, ho justifica i explica el dany.</li>
+            </vf-list>
+
+            <vf-title level="3">Estació 3 · Petjada digital (bloc C)</vf-title>
+            <vf-list>
+                <li>*Activa*: 1 (m'agrada als vídeos de bicis), 3 (comentari del campament), 5 (foto amb la samarreta del club).</li>
+                <li>*Passiva*: 2 (cerca «botigues d'esports prop de casa»), 4 (ubicació guardada), 6 (l'app guarda les pàgines). L'1 es pot discutir: és voluntària, però l'app l'usa per a recomanar.</li>
+                <li>*Conseqüències*: publicitat dirigida; deduir on viu o on anirà (el campament); trobar la foto o el comentari anys després; perfils consultats en una selecció (equip, beca, treball).</li>
+                <li>Puntuació: 5 si classifica almenys 5 de 6 i dona una conseqüència raonada. Ampliació: desactivar la ubicació, revisar permisos de les apps, esborrar l'historial.</li>
+            </vf-list>
+
+            <vf-title level="3">Estació 4 · Dades personals (bloc D)</vf-title>
+            <vf-list>
+                <li>*Dades que no hauria de mostrar*: casa buida i durant quant de temps («tota la setmana»); adreça (carrer Major 12, 3r B); telèfon; foto amb el carnet de l'institut (nom, centre, número); contrasenya del joc (pau2012) i l'any que hi va dins.</li>
+                <li>*Riscos*: robatori a casa, suplantació, contacte no desitjat, accés al compte, localització.</li>
+                <li>Puntuació: 5 si identifica almenys 4 dades i explica un risc.</li>
+            </vf-list>
+
+            <vf-title level="3">Estació 5 · Perfil segur (bloc E)</vf-title>
+            <vf-list>
+                <li>*Nom d'usuari*: àlies sense nom complet ni any (no «LaiaMartinezValencia2013_»; p. ex. «@dibuixos_de_lluna»).</li>
+                <li>*Foto*: avatar o dibuix, o foto sense dessuadora del centre ni lloc identificable.</li>
+                <li>*Bio*: sense edat, curs, centre ni horaris («cada dia a les 14:30 a la porta del pati» diu on trobar-la).</li>
+                <li>*Privacitat*: perfil privat; missatges només de persones conegudes.</li>
+                <li>*Contrasenya*: llarga, única, sense nom ni any (no «laia2013»); verificació en dos passos.</li>
+                <li>Puntuació: 5 si proposa almenys 3 canvis i els justifica.</li>
+            </vf-list>
+        </vf-content>
+
+        <!-- ============================================================ S3 -->
+        <vf-title level="2">Sessió 3 · Minijocs de les pàgines de tema</vf-title>
+        <vf-content>
+            <vf-text>Cada pàgina de tema té un cas de l'Institut Píxel i un minijoc de 4 preguntes (no compta en la nota). L'ordre de les opcions és sempre el que es mostra ací.</vf-text>
+
+            <vf-title level="3">Notícies falses (multa de 50 € per deixar el mòbil de nit)</vf-title>
+            <vf-list ordered>
+                <li>Primer senyal de sospita → *A*. Títol exagerat i cap font.</li>
+                <li>D'on ve la foto del «director» → *A*. Amb una cerca inversa d'imatges (és un actor d'una pel·lícula de fa anys).</li>
+                <li>On ho verificaries → *A*. En la web del centre o de la Conselleria i en un verificador (Maldita.es, Verificat).</li>
+                <li>«Si molta gent ho comparteix, deu ser veritat» → *Fals*.</li>
+            </vf-list>
+
+            <vf-title level="3">Discursos d'odi (mem contra la Laia)</vf-title>
+            <vf-list ordered>
+                <li>Què el fa discurs d'odi → *A*. Ataca la Laia pel que és (el seu origen).</li>
+                <li>«Si diu que és una broma, ja no fa mal» → *Fals*.</li>
+                <li>Què pots fer (múltiple) → *A* denunciar la publicació, *B* no posar «m'agrada» ni compartir-la, *C* escriure a la Laia per a donar-li suport. *D* (contestar amb insults) és incorrecta.</li>
+                <li>Posar «m'agrada» a un missatge d'odi → *A*. El fa arribar a més gent i queda associat al teu perfil.</li>
+            </vf-list>
+
+            <vf-title level="3">Petjada digital (la Mar, tres anys després)</vf-title>
+            <vf-list ordered>
+                <li>Classificar → *Activa*: «La Mar puja un vídeo», «La Mar comenta una foto». *Passiva*: «L'app guarda per on passa», «La web guarda què ha mirat».</li>
+                <li>«Si esborres una publicació, desapareix del tot» → *Fals*.</li>
+                <li>Què li pot passar per eixe comentari → *A*. Que no la trien, perquè la gent ens valora també pel que troba en línia.</li>
+                <li>Millor consell abans de publicar → *A*. «M'importaria que ho veiera d'ací a cinc anys qui ha de triar-me?»</li>
+            </vf-list>
+
+            <vf-title level="3">Protegir la identitat digital (compte fals pau_oficial_pixel)</vf-title>
+            <vf-list ordered>
+                <li>Relacionar → *Identitat digital*: com et representes i com et veuen en línia. *Petjada digital*: el rastre que deixes en tot el que fas en línia.</li>
+                <li>Contrasenya més segura → *C*. GatsBlausMengenPizza#47.</li>
+                <li>Què ha de fer el Pau (múltiple) → *A* denunciar el compte fals, *B* avisar els contactes, *C* dir-ho a un adult, *D* canviar les contrasenyes. *E* (fer un altre compte fals per a venjar-se) és incorrecta.</li>
+                <li>Verificació en dos passos → *Vertader*.</li>
+            </vf-list>
+
+            <vf-title level="3">Perfil digital segur (canal del Club de robòtica)</vf-title>
+            <vf-list ordered>
+                <li>Nom del canal → *B*. @PixelBots.</li>
+                <li>Imatge de perfil → *B*. El logotip d'un robot dibuixat pel club.</li>
+                <li>Bio → *B*. «Construïm robots i ensenyem com fer-los 🤖».</li>
+                <li>Configuració → *B*. Comentaris revisats abans de publicar-se i missatges només de comptes aprovats.</li>
+            </vf-list>
+
+            <vf-title level="3">Fitxa de fonts (requisit per a validar el guió)</vf-title>
+            <vf-text>*Fet (10)*: mínim 3 fonts fiables amb enllaç, autoria i data; una dada amb paraules pròpies per font; una dada contrastada en 2 fonts. *No fet (0)*: falten fonts, dades o el contrast; s'ha de completar abans de la S5. No entra en la nota.</vf-text>
+        </vf-content>
+
+        <!-- ============================================================ S4-S5 -->
+        <vf-title level="2">Sessions 4 i 5 · Guió i storyboard</vf-title>
+        <vf-content>
+            <vf-text>Sense solució tancada. Llista de validació del guió (4 minuts per grup en la S5):</vf-text>
+            <vf-list>
+                <li>Hi ha els punts d'«Informació que ha d'aparéixer al vídeo» de la pàgina del tema.</li>
+                <li>Escena «Què diu de tu publicar o compartir això» amb un exemple.</li>
+                <li>Cada dada amb la seua font; paraules pròpies.</li>
+                <li>2-3 minuts cronometrats (≈ 260-390 paraules; el cronòmetre de la pàgina es posa verd entre 2:00 i 3:00).</li>
+                <li>Un text en pantalla per escena; frase final per a adolescents.</li>
+                <li>Ningú apareix sense acceptar-ho; cap dada personal prevista.</li>
+            </vf-list>
+            <vf-text>Storyboard: 6 vinyetes amb tipus de pla, què es veu, què se sent i text en pantalla. Les zones de risc (fons, pantalles, roba, finestres, persones de pas) en roig i com s'evitaran.</vf-text>
+        </vf-content>
+
+        <!-- ============================================================ S6 -->
+        <vf-title level="2">Sessió 6 · Com ens presentem? i targetes CC</vf-title>
+        <vf-content>
+            <vf-title level="3">Tres creadors del Píxel</vf-title>
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr><th style="min-width: 140px;">Creador</th><th style="min-width: 150px;">Imatge que dona</th><th style="min-width: 160px;">Dades que exposa</th><th style="min-width: 150px;">Què guanya (orientatiu)</th><th style="min-width: 150px;">Què perd (orientatiu)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>@LaCuinaDeLaJana (Jana Ribes Soler, 1.800 subscriptors)</td><td>Propera i autèntica</td><td>Nom complet en la bio, la cara i la zona on viu (per la finestra de la cuina es veu el carrer i el rètol d'un forn)</td><td>Confiança, connexió amb el públic</td><td>Privacitat: és fàcil saber qui és i on viu</td></tr>
+                        <tr><td>@VeuDeDrac (3.100 subscriptors)</td><td>Misteriosa i creativa</td><td>Cap (com a molt, la veu)</td><td>Privacitat total</td><td>Costa connectar amb la persona; tot ho han d'explicar les imatges</td></tr>
+                        <tr><td>@ElTeoExplica (Teo, 2.400 subscriptors)</td><td>Proper i de confiança</td><td>La cara i el nom de pila, però no on viu ni qui és fora de la xarxa (paret llisa, sense uniforme)</td><td>Proximitat sense exposar-se massa</td><td>Poc: la cara és reconeixible</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <vf-quote>Conclusió per a la pissarra: «Es pot ser proper sense exposar-se: decidim què mostrem».</vf-quote>
+
+            <vf-title level="3">Canal del grup (dissenyador)</vf-title>
+            <vf-text>El dissenyador avisa (és un recordatori, no infal·lible) si el nom o la bio del canal porten: un any o una edat («13 anys»), el centre o el curs (institut, Píxel, «1r B», ESO, col·legi), una adreça (carrer, plaça, portal, número), un telèfon o correu, un dia de la setmana o un horari; si un membre posa nom i cognom; i si els comentaris són «Tothom pot comentar sense revisió». Un canal correcte no mostra cap avís. Exemples bàsics: @Caçabulos3000, @PetjadaZero, @EscutPixel.</vf-text>
+            <vf-callout type="atencio">El canal es guarda en el navegador (clau <code>vf-eqped-canal</code>). L'acreditació de la gala (pàgina del Festival) llig el mateix canal: el grup l'ha d'imprimir des del *mateix ordinador* on el va dissenyar. Nota: «@EscutPixel», un exemple del document, fa saltar l'avís de centre perquè conté «pixel».</vf-callout>
+
+            <vf-title level="3">Joc de targetes CC</vf-title>
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr><th style="min-width: 40px;">Targeta</th><th style="min-width: 220px;">Cas</th><th style="min-width: 260px;">Resposta correcta (A)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>Foto d'un mòbil en Openverse, CC BY 4.0</td><td><strong>Sí</strong>, citant autor, títol, llicència i enllaç: «"Mòbil sobre la taula" de A. Ferrer, CC BY 4.0, via Openverse».</td></tr>
+                        <tr><td>2</td><td>So de notificació en Freesound, CC0</td><td><strong>Sí</strong>. Citar no és obligatori però és bona pràctica: «So de notificació, CC0, via Freesound».</td></tr>
+                        <tr><td>3</td><td>Banda sonora de Galaxy Clash trobada en YouTube</td><td><strong>No</strong>: tots els drets reservats; la plataforma pot silenciar o bloquejar el vídeo.</td></tr>
+                        <tr><td>4</td><td>Il·lustració de Wikimedia Commons, CC BY-NC-SA</td><td><strong>Sí</strong>: vídeo educatiu sense ànim de lucre. Citar i, si es modifica, compartir amb la mateixa llicència.</td></tr>
+                        <tr><td>5</td><td>Foto CC BY-ND per a retallar i posar-li text</td><td><strong>No així</strong>: ND prohibix obres derivades. Sencera i sense canvis, citant, o buscar-ne una altra.</td></tr>
+                        <tr><td>6</td><td>Imatge de Google Imatges sense llicència</td><td><strong>No</strong>: si no saps la llicència, no la pots usar.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <vf-text>La música i les imatges de la biblioteca de Canva es poden usar dins de Canva sense citar-les («Música i imatges: biblioteca de Canva»). Tot el que ve de fora va en els crèdits amb la llicència, amb el format «Títol» de Autor, llicència, via Banc (el generador de crèdits de la pàgina ho fa sol).</vf-text>
+        </vf-content>
+
+        <!-- ============================================================ S7 -->
+        <vf-title level="2">Sessió 7 · Plans prohibits</vf-title>
+        <vf-content>
+            <vf-text>En cada fotograma cal fer clic damunt de totes les dades amagades (en el 3 i el 4 n'hi ha dues). El botó «No la trobe» les il·lumina. La pantalla final compta els clics fora de lloc.</vf-text>
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr><th style="min-width: 150px;">Fotograma</th><th style="min-width: 220px;">Dada amagada</th><th style="min-width: 160px;">Risc</th><th style="min-width: 220px;">Com arreglar-ho (opció correcta)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1 · Entrevista al passadís</td><td>Cartell «Institut Píxel · 1r B» al fons (dalt a la dreta)</td><td>Diu el centre i el grup: on són cada dia</td><td>Canviar l'angle o gravar davant d'una paret neutra</td></tr>
+                        <tr><td>2 · Pla de mans amb el mòbil</td><td>Notificació: «Mama: Pau, hui torne a les 21 h, sopa sense mi»</td><td>El seu nom i que estarà sol a casa fins a les 21 h</td><td>Mode avió o «no molestar» abans de gravar la pantalla</td></tr>
+                        <tr><td>3 · Presentació a l'exterior</td><td><strong>Dues</strong>: el número 27 del portal i la placa «C/ dels Tarongers»</td><td>Adreça de casa</td><td>Gravar en un lloc neutre o reenquadrar perquè no isquen ni número ni placa</td></tr>
+                        <tr><td>4 · Tutorial de Galaxy Clash (Noa_Gamer)</td><td><strong>Dues</strong>: el pòsit amb la contrasenya enganxat al monitor i la pestanya del correu amb el nom complet</td><td>Accés al compte i identitat</td><td>Llevar el pòsit, tancar pestanyes i gravar només la finestra del joc</td></tr>
+                        <tr><td>5 · Pla general al pati</td><td>Un alumne del fons que no forma part del vídeo i mira a càmera</td><td>Publicar algú sense consentiment</td><td>Repetir el pla quan no hi haja ningú o reenquadrar</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <vf-text>Regla de tancament: «Abans de cada pla, mireu el fons: pantalles, cartells, roba, portals i persones».</vf-text>
+        </vf-content>
+
+        <!-- ============================================================ S8-S9 -->
+        <vf-title level="2">Sessions 8 i 9 · Muntatge i exportació</vf-title>
+        <vf-content>
+            <vf-text>Checklist de lliurament: 2-3 minuts; veu, un text en pantalla per escena i música més baixa que la veu; escena «Què diu de tu publicar o compartir això»; crèdits amb recursos externs i el grup amb nom de pila o àlies; autocomprovació de privacitat; MP4 en la carpeta del grup amb el nom del canal (p. ex. <code>PetjadaZero.mp4</code>).</vf-text>
+            <vf-text>Errors típics: clip sencer sense retallar (passa de 3 min), música més alta que la veu, textos llargs o menuts, un element amb corona que fa demanar pagament en exportar, format diferent de MP4, disseny compartit amb enllaç públic.</vf-text>
+        </vf-content>
+
+        <!-- ============================================================ S10 -->
+        <vf-title level="2">Sessió 10 · Patrulla de privacitat</vf-title>
+        <vf-content>
+            <vf-text>La Patrulla revisa el vídeo *i el canal* d'un altre grup. Una llista ben feta té el *minut i segon* de cada problema o, si no n'hi ha, diu per què n'estan segurs. Què ha de detectar en cada comprovació:</vf-text>
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr><th style="min-width: 220px;">Comprovació</th><th style="min-width: 260px;">Què han de buscar</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Dura entre 2 i 3 minuts.</td><td>Durada de l'MP4.</td></tr>
+                        <tr><td>S'entén el missatge.</td><td>Algú que no coneix el tema l'entendria a la primera.</td></tr>
+                        <tr><td>Hi ha l'escena «què diu de tu publicar això».</td><td>Minut de l'escena; que tinga un exemple.</td></tr>
+                        <tr><td>Textos llegibles i so clar.</td><td>Textos massa xicotets o ràpids; música que tapa la veu.</td></tr>
+                        <tr><td>Recursos externs citats.</td><td>Cada imatge, so o música de fora de Canva en els crèdits, amb autor, llicència i banc.</td></tr>
+                        <tr><td>No es veu cap uniforme, cartell del centre, portal o carrer.</td><td>Dessuadores o samarretes del centre, rètols de l'institut o de l'aula, números de portal, plaques de carrer, parades de bus.</td></tr>
+                        <tr><td>No es veu cap pantalla amb noms, correus o notificacions.</td><td>Notificacions de mòbil, pestanyes del navegador, correus, noms d'usuari en captures, pòsits amb contrasenyes.</td></tr>
+                        <tr><td>Crèdits només amb noms de pila o àlies.</td><td>Cap cognom ni nom complet dels membres.</td></tr>
+                        <tr><td>Ningú apareix sense haver-ho acceptat.</td><td>Persones de pas o del fons que no són del grup.</td></tr>
+                        <tr><td>El canal no mostra cap dada personal.</td><td>Nom i bio del canal sense edat, curs, centre, adreça, telèfon ni horaris; comentaris revisats.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <vf-text>Indicador O2 (llista d'observació): *Molt bé (10)* si assenyala dades o riscos concrets amb el minut, o confirma raonadament que no n'hi ha · *Bé (5)* si marca la comprovació sense concretar · *Malament (0)* si no revisa la privacitat.</vf-text>
+        </vf-content>
+
+        <!-- ============================================================ S11 -->
+        <vf-title level="2">Sessió 11 · El meu perfil digital</vf-title>
+        <vf-content>
+            <vf-text>«Mesura la teua petjada» és *privat*: no es guarda ni s'entrega, i no s'ha de demanar. Resultat que mostra la pàgina segons els «sí»: 0-3 petjada lleugera · 4-6 mitjana · 7-10 profunda. Cap resposta és «correcta»; en la reflexió només es demana usar-ho, sense copiar les respostes.</vf-text>
+        </vf-content>
+
+        <!-- ============================================================ S12 -->
+        <vf-title level="2">Sessió 12 · Gala del Festival</vf-title>
+        <vf-content>
+            <vf-list>
+                <li>Categories: millor guió, millor muntatge, missatge més clar, millor protecció de la privacitat, premi del públic, i una menció per a cada grup.</li>
+                <li>Votació individual, no es pot votar el propi grup; dos escrutadors amb el professorat; en cas d'empat, guanyen els dos. No compta en la nota.</li>
+                <li>Segell Director/a i rang Cap d'agència per a cada grup que projecta el vídeo. Rangs: el segell Guionista dona Agent especial; Director/a, Cap d'agència.</li>
+            </vf-list>
+        </vf-content>
+
+        <!-- ============================================================ PENDENT -->
+        <vf-title level="2">Material pendent del professorat</vf-title>
+        <vf-content>
+            <vf-text>Marcadors <code>&lt;!-- PENDENT --&gt;</code> i caixes «PENDENT (professorat)» que l'alumnat veu en les pàgines de la unitat.</vf-text>
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr><th style="min-width: 220px;">Fitxer (línia)</th><th style="min-width: 60px;">Sessió</th><th style="min-width: 260px;">Què falta</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><code>fase-1-investigacio.html</code> (222)</td><td>S3</td><td>Enllaç a la fitxa de fonts en document compartit.</td></tr>
+                        <tr><td><code>fase-2-preproduccio.html</code> (118)</td><td>S4</td><td>Enllaç a la plantilla de guió en document compartit.</td></tr>
+                        <tr><td><code>fase-2-preproduccio.html</code> (171)</td><td>S5</td><td>Enllaç a la plantilla de storyboard (per a imprimir o en Canva).</td></tr>
+                        <tr><td><code>fase-3-rodatge.html</code> (115)</td><td>S7</td><td>Captura de l'app OneDrive del mòbil amb el botó «+ → Penja» marcat.</td></tr>
+                        <tr><td><code>fase-3-rodatge.html</code> (124)</td><td>S7</td><td>Enllaç a la carpeta de grup en el servidor o núvol del centre.</td></tr>
+                        <tr><td><code>fase-5-festival.html</code> (147)</td><td>S11</td><td>Enllaç a la tasca d'Aules per a la reflexió «El meu perfil digital».</td></tr>
+                        <tr><td><code>caixa-eines.html</code> (86)</td><td>S8-S9</td><td>Captura de «Crea un disseny → Vídeo» en Canva.</td></tr>
+                        <tr><td><code>caixa-eines.html</code> (89)</td><td>S8-S9</td><td>Captura del panell «Càrregues» amb el botó «Puja fitxers».</td></tr>
+                        <tr><td><code>caixa-eines.html</code> (92)</td><td>S8-S9</td><td>Captura de la línia de temps amb una escena per pàgina.</td></tr>
+                        <tr><td><code>caixa-eines.html</code> (95)</td><td>S8-S9</td><td>Captura de l'eina de retallar un clip.</td></tr>
+                        <tr><td><code>caixa-eines.html</code> (98)</td><td>S8-S9</td><td>Captura d'un àudio de veu davall d'una escena en la línia de temps.</td></tr>
+                        <tr><td><code>caixa-eines.html</code> (101)</td><td>S8-S9</td><td>Captura d'una escena amb un text en pantalla gran i llegible.</td></tr>
+                        <tr><td><code>caixa-eines.html</code> (104)</td><td>S8-S9</td><td>Captura del panell «Àudio» amb una peça sense corona i el control de volum.</td></tr>
+                        <tr><td><code>caixa-eines.html</code> (107)</td><td>S8-S9</td><td>Captura de «Comparteix → Baixa» amb el format MP4.</td></tr>
+                        <tr><td><code>festival.html</code> (84)</td><td>S12</td><td>Data de la gala.</td></tr>
+                        <tr><td><code>festival.html</code> (155)</td><td>S12</td><td>Galeria de vídeos després de la gala (amb autorització).</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <vf-text>Tots els fitxers són dins de <code>unitats/ordinadors/el-que-publiques-et-defineix/</code>. Les pàgines de tema, el perfil de la Mar, el circuit, les targetes CC, els plans prohibits i la patrulla no tenen res pendent.</vf-text>
+        </vf-content>
+    </div>
+    <div id="footer"></div>
+    <script>$('#footer').load('footer.html');</script>
+
+</body>
+
+</html>

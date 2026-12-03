@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <style>
+        /* Pantalla de carrega: evita el flaix de contingut sense estils
+           mentre header.html (que porta tot el CSS/JS propi) encara no ha
+           arribat. Colors en literal, no variables de general.css: eixe
+           fitxer encara no ha carregat en este punt. */
+        #loading {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #6d5fb3;
+            transition: opacity .3s ease;
+        }
+        #loading.vf-loading-hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+        #loading .vf-spinner {
+            width: 48px;
+            height: 48px;
+            border: 5px solid rgba(255, 255, 255, .35);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: vf-spin .8s linear infinite;
+        }
+
+        @keyframes vf-spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+    <base href="../../../">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rodatge · El que publiques et defineix</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <link rel="stylesheet" href="unitats/ordinadors/agencia-ciberagents/agencia.css">
+
+    <div id="header"></div>
+    <script>$('#header').load('header.html');</script>
+
+</head>
+
+<body>
+    <div id="loading">
+        <div class="vf-spinner"></div>
+    </div>
+    <script>
+        // Xarxa de seguretat independent de header.html: si per qualsevol
+        // motiu no arriba a carregar (CDN caiguda, error de xarxa...), no
+        // ens quedem amb l'espera infinita.
+        setTimeout(function () {
+            var l = document.getElementById('loading');
+            if (l) { l.style.display = 'none'; }
+        }, 5000);
+    </script>
+
+    <div id="menu"></div>
+    <script>$('#menu').load('menu.html');</script>
+    <div id="content">
+        <vf-title level="1" subtitle="Nivell 3 · Rodatge">Rodatge</vf-title>
+
+        <div class="center">
+            <vf-badge>1r ESO</vf-badge>
+            <vf-badge>Sessió 7</vf-badge>
+        </div>
+
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/el-que-publiques-et-defineix/index.html"><i class="fas fa-map" aria-hidden="true"></i> Mapa de la unitat</vf-btn>
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/agencia-ciberagents/carnet.html?unitat=eqped"><i class="fas fa-id-card" aria-hidden="true"></i> El meu carnet d'agent</vf-btn>
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/agencia-ciberagents/personatges.html"><i class="fas fa-users" aria-hidden="true"></i> Qui és qui</vf-btn>
+
+        <div id="vf-index" levels="2,3"></div>
+
+        <vf-title level="2">Sessió 7 · Plans prohibits i gravació</vf-title>
+        <vf-content>
+            <vf-mission session="S7" title="Llums, càmera… i ulls oberts">Abans de cada pla, mireu el fons: ací s'amaguen les dades. Hui graveu tot el material sense deixar-ne escapar ni una.</vf-mission>
+            <vf-callout type="atencio">*Sense guió validat no es grava.*</vf-callout>
+
+            <vf-title level="3">A8. Plans prohibits</vf-title>
+        <a class="ag-play" href="unitats/ordinadors/el-que-publiques-et-defineix/plans-prohibits.html">
+            <img src="assets/unitats/ordinadors/el-que-publiques-et-defineix/plans/pla-4.svg" alt="">
+            <span>
+                <span class="ag-play-title">Plans prohibits</span>
+                <span class="ag-play-desc">5 fotogrames amb una dada personal amagada. Trobeu-la, digueu quin risc té i com l'arreglaríeu.</span>
+                <span class="ag-play-go"><i class="fas fa-video-slash" aria-hidden="true"></i> Busca la dada</span>
+            </span>
+        </a>
+            <vf-text>Després, repasseu les *zones roges* del vostre storyboard: com les evitareu en cada pla?</vf-text>
+
+            <vf-title level="3">Normes de gravació</vf-title>
+            <vf-concepts>
+                <vf-concept icon="fa-sun" title="Llum">La llum davant de qui parla, mai darrere (si no, es veu una silueta fosca).</vf-concept>
+                <vf-concept icon="fa-volume-up" title="So">Lloc sense soroll i el mòbil a prop de qui parla. Feu una prova i escolteu-la.</vf-concept>
+                <vf-concept icon="fa-crop-alt" title="Enquadrament">Mòbil en horitzontal i fix (trípode o recolzat). Deixeu un segon de marge al principi i al final.</vf-concept>
+                <vf-concept icon="fa-handshake" title="Només qui ho accepta" color="verd">Abans de gravar, pregunteu. Qui no vol aparéixer pot posar la veu o fer captures.</vf-concept>
+                <vf-concept icon="fa-eye" title="Mira el fons" color="roig">Pantalles, cartells, roba, portals i persones de pas. Mode avió en el mòbil que grava.</vf-concept>
+            </vf-concepts>
+
+            <vf-title level="3">A9. La veu, amb el mòbil</vf-title>
+            <vf-steps>
+                <vf-step title="Un racó sense soroll">Busqueu el lloc més silenciós (millor amb cortines o roba al voltant). Mode avió o «no molestar».</vf-step>
+                <vf-step title="Grava">Obriu l'app de gravadora de veu del mòbil. Mòbil a un pam de la boca, sense bufar-hi. Una gravació per escena; si us equivoqueu, repetiu-la sencera.</vf-step>
+                <vf-step title="Posa-li nom">Canvieu el nom de cada àudio: <code>escena1-veu</code>, <code>escena2-veu</code>…</vf-step>
+                <vf-step title="Passa-la amb OneDrive">En el mòbil, obriu <strong>OneDrive</strong> → botó <strong>+</strong> → <strong>Penja</strong> → trieu els àudios. En l'ordinador (LliureX), entreu a OneDrive amb el navegador i baixeu-los a la carpeta del grup.</vf-step>
+                <vf-step title="Comprova-ho">Escolteu cada àudio amb auriculars en l'ordinador abans d'acabar la sessió.</vf-step>
+            </vf-steps>
+            <div class="vf-img-missing ag-pendent ag-img-pendent"><i class="far fa-image" aria-hidden="true"></i><span>PENDENT (professorat): captura de l'app OneDrive del mòbil amb el botó «+ → Penja» marcat.</span></div>
+
+            <vf-title level="3">La carpeta del grup</vf-title>
+            <vf-concepts>
+                <vf-concept icon="fa-folder" title="clips">Els vídeos gravats: <code>escena3-clip1.mp4</code></vf-concept>
+                <vf-concept icon="fa-folder" title="veu">Les gravacions de veu: <code>escena3-veu.m4a</code></vf-concept>
+                <vf-concept icon="fa-folder" title="imatges">Captures i imatges lliures (amb la llicència apuntada).</vf-concept>
+                <vf-concept icon="fa-folder" title="música">Música lliure (si no useu la de Canva).</vf-concept>
+            </vf-concepts>
+            <!-- PENDENT: enllaç a la carpeta de grup en el servidor o núvol del centre (S7) -->
+        <vf-btn classes="btn-short ag-pendent"><i class="fas fa-link" aria-hidden="true"></i> Carpeta del grup <small>(enllaç pendent)</small></vf-btn>
+
+            <vf-stamp key="eqped-camera-discreta" icon="fa-video" session="S7" condition="Tot el material gravat i copiat en la carpeta, sense dades visibles.">Càmera discreta</vf-stamp>
+            <vf-stamp key="eqped-s7" kind="missio" session="S7">Material gravat</vf-stamp>
+
+            <vf-btn classes="btn-short" link="unitats/ordinadors/el-que-publiques-et-defineix/fase-4-muntatge.html">Següent nivell: Muntatge <i class="fas fa-arrow-right" aria-hidden="true"></i></vf-btn>
+        </vf-content>
+    </div>
+    <div id="footer"></div>
+    <script>$('#footer').load('footer.html');</script>
+
+</body>
+
+</html>

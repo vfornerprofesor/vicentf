@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Fotograma 5: el grup grava una escena al pati">
+<rect width="800" height="450" fill="#bfe3f2"/>
+<rect y="230" width="800" height="220" fill="#d8c3a0"/>
+<rect x="0" y="150" width="800" height="90" fill="#e8e0d0"/>
+<g stroke="#8a7a5a" stroke-width="4"><line x1="0" y1="150" x2="800" y2="150"/></g>
+<rect x="40" y="60" width="16" height="120" fill="#888"/><rect x="20" y="40" width="80" height="60" fill="#fff" stroke="#888" stroke-width="4"/><circle cx="60" cy="70" r="16" fill="none" stroke="#e0453a" stroke-width="4"/>
+<circle cx="200" cy="300" r="14" fill="#e0453a"/>
+<g transform="translate(660 175) scale(0.6)">
+<path d="M-60 170 Q-60 70 0 70 Q60 70 60 170Z" fill="#9b59b6"/>
+<rect x="-12" y="40" width="24" height="34" rx="8" fill="#c68642"/>
+<path d="M-42 10 Q-44 -46 0 -46 Q44 -46 42 10 Q34 -20 0 -22 Q-34 -20 -42 10Z" fill="#111"/>
+<ellipse cx="0" cy="4" rx="36" ry="42" fill="#c68642"/>
+<path d="M-38 -6 Q-30 -40 0 -40 Q30 -40 38 -6 Q20 -26 0 -26 Q-20 -26 -38 -6Z" fill="#111"/>
+<circle cx="-13" cy="4" r="4.5" fill="#2a2a2a"/><circle cx="13" cy="4" r="4.5" fill="#2a2a2a"/>
+<path d="M-11 22 Q0 31 11 22" stroke="#2a2a2a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+</g>
+<path d="M690 168 l24 -30" stroke="#c68642" stroke-width="10" stroke-linecap="round"/>
+<g transform="translate(250 270) scale(1.05)">
+<path d="M-60 170 Q-60 70 0 70 Q60 70 60 170Z" fill="#4a90b8"/>
+<rect x="-12" y="40" width="24" height="34" rx="8" fill="#f1c27d"/>
+<path d="M-42 10 Q-44 -46 0 -46 Q44 -46 42 10 Q34 -20 0 -22 Q-34 -20 -42 10Z" fill="#2b1b10"/>
+<ellipse cx="0" cy="4" rx="36" ry="42" fill="#f1c27d"/>
+<path d="M-38 -6 Q-30 -40 0 -40 Q30 -40 38 -6 Q20 -26 0 -26 Q-20 -26 -38 -6Z" fill="#2b1b10"/>
+<circle cx="-13" cy="4" r="4.5" fill="#2a2a2a"/><circle cx="13" cy="4" r="4.5" fill="#2a2a2a"/>
+<path d="M-11 22 Q0 31 11 22" stroke="#2a2a2a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+</g>
+<g transform="translate(400 285) scale(1.05)">
+<path d="M-60 170 Q-60 70 0 70 Q60 70 60 170Z" fill="#e0529c"/>
+<rect x="-12" y="40" width="24" height="34" rx="8" fill="#e0ac69"/>
+<path d="M-42 10 Q-44 -46 0 -46 Q44 -46 42 10 Q34 -20 0 -22 Q-34 -20 -42 10Z" fill="#6b3e26"/>
+<ellipse cx="0" cy="4" rx="36" ry="42" fill="#e0ac69"/>
+<path d="M-38 -6 Q-30 -40 0 -40 Q30 -40 38 -6 Q20 -26 0 -26 Q-20 -26 -38 -6Z" fill="#6b3e26"/>
+<circle cx="-13" cy="4" r="4.5" fill="#2a2a2a"/><circle cx="13" cy="4" r="4.5" fill="#2a2a2a"/>
+<path d="M-11 22 Q0 31 11 22" stroke="#2a2a2a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+</g>
+<g transform="translate(540 280) scale(1.0)">
+<path d="M-60 170 Q-60 70 0 70 Q60 70 60 170Z" fill="#4f9e6b"/>
+<rect x="-12" y="40" width="24" height="34" rx="8" fill="#8d5524"/>
+<path d="M-42 10 Q-44 -46 0 -46 Q44 -46 42 10 Q34 -20 0 -22 Q-34 -20 -42 10Z" fill="#111"/>
+<ellipse cx="0" cy="4" rx="36" ry="42" fill="#8d5524"/>
+<path d="M-38 -6 Q-30 -40 0 -40 Q30 -40 38 -6 Q20 -26 0 -26 Q-20 -26 -38 -6Z" fill="#111"/>
+<circle cx="-13" cy="4" r="4.5" fill="#2a2a2a"/><circle cx="13" cy="4" r="4.5" fill="#2a2a2a"/>
+<path d="M-11 22 Q0 31 11 22" stroke="#2a2a2a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+</g>
+<rect x="250" y="400" width="300" height="40" rx="8" fill="#1f1b3a" opacity=".85"/>
+<text x="400" y="427" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#fff" text-anchor="middle">Escena 4: «Tres consells»</text>
+<rect x="0" y="0" width="800" height="450" fill="none" stroke="#1f1b3a" stroke-width="6"/>
+<rect x="14" y="14" width="74" height="30" rx="6" fill="#1f1b3a" opacity=".8"/><circle cx="32" cy="29" r="8" fill="#e0453a"/><text x="46" y="35" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#fff" font-weight="bold">REC</text>
+</svg>

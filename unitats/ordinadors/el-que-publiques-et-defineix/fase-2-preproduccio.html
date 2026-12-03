@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <style>
+        /* Pantalla de carrega: evita el flaix de contingut sense estils
+           mentre header.html (que porta tot el CSS/JS propi) encara no ha
+           arribat. Colors en literal, no variables de general.css: eixe
+           fitxer encara no ha carregat en este punt. */
+        #loading {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #6d5fb3;
+            transition: opacity .3s ease;
+        }
+        #loading.vf-loading-hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+        #loading .vf-spinner {
+            width: 48px;
+            height: 48px;
+            border: 5px solid rgba(255, 255, 255, .35);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: vf-spin .8s linear infinite;
+        }
+
+        @keyframes vf-spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+    <base href="../../../">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preproducció · El que publiques et defineix</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <link rel="stylesheet" href="unitats/ordinadors/agencia-ciberagents/agencia.css">
+
+    <div id="header"></div>
+    <script>$('#header').load('header.html');</script>
+
+</head>
+
+<body>
+    <div id="loading">
+        <div class="vf-spinner"></div>
+    </div>
+    <script>
+        // Xarxa de seguretat independent de header.html: si per qualsevol
+        // motiu no arriba a carregar (CDN caiguda, error de xarxa...), no
+        // ens quedem amb l'espera infinita.
+        setTimeout(function () {
+            var l = document.getElementById('loading');
+            if (l) { l.style.display = 'none'; }
+        }, 5000);
+    </script>
+
+    <div id="menu"></div>
+    <script>$('#menu').load('menu.html');</script>
+    <div id="content">
+        <vf-title level="1" subtitle="Nivell 2 · Preproducció">Preproducció</vf-title>
+
+        <div class="center">
+            <vf-badge>1r ESO</vf-badge>
+            <vf-badge>Sessions 4 · 5 · 6</vf-badge>
+        </div>
+
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/el-que-publiques-et-defineix/index.html"><i class="fas fa-map" aria-hidden="true"></i> Mapa de la unitat</vf-btn>
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/agencia-ciberagents/carnet.html?unitat=eqped"><i class="fas fa-id-card" aria-hidden="true"></i> El meu carnet d'agent</vf-btn>
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/agencia-ciberagents/personatges.html"><i class="fas fa-users" aria-hidden="true"></i> Qui és qui</vf-btn>
+
+        <div id="vf-index" levels="2,3"></div>
+
+        <!-- ============================================================ S4 -->
+        <vf-title level="2">Sessió 4 · Del cas al guió</vf-title>
+        <vf-content>
+            <vf-mission session="S4" title="Llum verda al guió">Ja teniu les dades. Ara cal convertir-les en una història que un adolescent vulga escoltar fins al final.</vf-mission>
+
+            <vf-title level="3">El model</vf-title>
+            <vf-text>Partiu de l'*exemple de guió de 3 línies* de la pàgina del vostre tema i amplieu-lo.</vf-text>
+            <vf-concepts>
+                <vf-concept icon="fa-play" title="Inici (15-20 s)">Una pregunta o un cas que enganxe. Hi pot aparéixer un personatge de l'Institut Píxel.</vf-concept>
+                <vf-concept icon="fa-list-ol" title="Desenvolupament (1:30-2:20)">Un punt clau per escena, amb una dada de la fitxa de fonts.</vf-concept>
+                <vf-concept icon="fa-flag-checkered" title="Tancament (15-20 s)">Una frase per a adolescents que es quede al cap.</vf-concept>
+                <vf-concept icon="fa-stopwatch" title="1 minut ≈ 130 paraules" color="groc">Un vídeo de 2-3 minuts són unes 260-390 paraules de veu.</vf-concept>
+            </vf-concepts>
+            <vf-callout type="atencio">Escena obligatòria: *«Què diu de tu publicar o compartir això»*. Expliqueu amb un exemple com el vostre tema deixa petjada o diu alguna cosa de qui publica o comparteix.</vf-callout>
+        <div class="eq-temes">
+            <a class="eq-tema" href="unitats/ordinadors/el-que-publiques-et-defineix/noticies-falses.html"><i class="fas fa-newspaper" aria-hidden="true"></i><span><strong>Notícies falses</strong><small>Com detectar una notícia falsa</small></span></a>
+            <a class="eq-tema" href="unitats/ordinadors/el-que-publiques-et-defineix/protegir-identitat-digital.html"><i class="fas fa-user-lock" aria-hidden="true"></i><span><strong>Protegir la identitat digital</strong><small>Com protegir la teua identitat digital</small></span></a>
+            <a class="eq-tema" href="unitats/ordinadors/el-que-publiques-et-defineix/petjada-digital.html"><i class="fas fa-shoe-prints" aria-hidden="true"></i><span><strong>Petjada digital</strong><small>Què és la petjada digital i per què importa</small></span></a>
+            <a class="eq-tema" href="unitats/ordinadors/el-que-publiques-et-defineix/discursos-odi-internet.html"><i class="fas fa-comment-slash" aria-hidden="true"></i><span><strong>Discursos d'odi</strong><small>Com evitar difondre discursos d'odi a internet</small></span></a>
+            <a class="eq-tema" href="unitats/ordinadors/el-que-publiques-et-defineix/perfil-digital-segur.html"><i class="fas fa-id-badge" aria-hidden="true"></i><span><strong>Perfil digital segur</strong><small>Com crear un perfil digital segur i responsable</small></span></a>
+        </div>
+
+            <vf-title level="3">A4. Plantilla de guió</vf-title>
+            <vf-text>Títol · Tema · Canal · Rols (portaveu, documentalista, editor/a) · Públic: adolescents de 12-14 anys. La capçalera *«Com ens presentem»* (cara, només veu, àlies, avatar) la completareu en la sessió 6.</vf-text>
+            <table class="table table-bordered ag-fitxa">
+                <thead><tr><th>Escena</th><th>Veu (qui parla i què diu)</th><th>Text en pantalla (idea clau)</th><th>Imatge / so</th><th>Durada</th><th>Font de la dada</th><th>Recurs (Canva o extern amb llicència)</th></tr></thead>
+                <tbody>
+                    <tr><td>1. Inici</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>2</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>3</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>4</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>5. Què diu de tu publicar o compartir això</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>6. Tancament</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>Crèdits</td><td>—</td><td>Recursos externs (autor, títol, llicència, enllaç); grup amb nom de pila o àlies</td><td>Fons simple</td><td>10 s</td><td></td><td></td></tr>
+                </tbody>
+            </table>
+        <!-- PENDENT: enllaç a la plantilla de guió en document compartit (S4) -->
+        <vf-btn classes="btn-short ag-pendent"><i class="fas fa-link" aria-hidden="true"></i> Plantilla de guió (document per a omplir) <small>(enllaç pendent)</small></vf-btn>
+            <vf-details summary="Frases de suport">
+                <vf-list>
+                    <li>«Alguna vegada t'has preguntat si…?»</li>
+                    <li>«Una dada: … (font: …).»</li>
+                    <li>«Quan publiques o comparteixes…, la gent pensa que tu…»</li>
+                    <li>«Això deixa petjada perquè…»</li>
+                    <li>«Per això, recorda: …»</li>
+                </vf-list>
+            </vf-details>
+        <div class="ag-nivells">
+            <div class="ag-nivell ag-nivell-basic"><span class="ag-nivell-tag">Nivell bàsic</span><vf-text>Frases model de la plantilla i ampliació de l'exemple de 3 línies.</vf-text></div>
+            <div class="ag-nivell ag-nivell-estandard"><span class="ag-nivell-tag">Nivell estàndard</span><vf-text>Guió complet per escenes amb els punts de «Informació que ha d'aparéixer al vídeo».</vf-text></div>
+            <div class="ag-nivell ag-nivell-ampliacio"><span class="ag-nivell-tag">Ampliació</span><vf-text>Un exemple propi adaptat a adolescents en cada punt.</vf-text></div>
+        </div>
+
+            <vf-title level="3">Lectura en veu alta cronometrada</vf-title>
+            <vf-text>La portaveu llig el guió en veu alta i l'equip cronometra. Ha de quedar entre *2:00 i 3:00*.</vf-text>
+            <div data-eq-crono="0" data-eq-objectiu="120-180"></div>
+
+            <vf-stamp key="eqped-s4" kind="missio" session="S4">Guió redactat</vf-stamp>
+        </vf-content>
+
+        <!-- ============================================================ S5 -->
+        <vf-title level="2">Sessió 5 · Storyboard i validació del guió</vf-title>
+        <vf-content>
+            <vf-mission session="S5" title="Veure-ho abans de gravar-ho">Abans de gravar, cal veure el vídeo. Dibuixeu-lo en 6 vinyetes i marqueu en roig on es podria colar una dada.</vf-mission>
+
+            <vf-title level="3">A5. Storyboard en 6 vinyetes</vf-title>
+            <vf-text>Una vinyeta per escena del guió. Davall de cada una: el *pla*, *què es veu*, *què se sent* (veu, música, so) i el *text en pantalla*. Encercleu en roig les *zones de risc* i escriviu com les evitareu.</vf-text>
+            <vf-concepts>
+                <vf-concept icon="fa-mountain" title="Pla general">Es veu tot l'espai i les persones senceres. Compte amb el fons!</vf-concept>
+                <vf-concept icon="fa-user" title="Pla mitjà">De la cintura cap amunt. El més habitual per a parlar a càmera.</vf-concept>
+                <vf-concept icon="fa-eye" title="Primer pla">La cara o un objecte de prop. Bo per a emocions i detalls.</vf-concept>
+                <vf-concept icon="fa-desktop" title="Captura de pantalla">El que es veu en l'ordinador o el mòbil. Sense noms, correus ni notificacions.</vf-concept>
+                <vf-concept icon="fa-exclamation-triangle" title="Zones de risc" color="roig">Fons, pantalles, roba, finestres i persones de pas: ací s'amaguen les dades.</vf-concept>
+            </vf-concepts>
+            <vf-text>Exemple (tema «Notícies falses»). En la vinyeta 3 hi ha una zona de risc: la finestra pot ensenyar el carrer.</vf-text>
+            <div class="eq-storyboard">
+            <div class="eq-vinyeta"><div class="eq-vinyeta-pic"></div>
+                <dl><dt>Pla</dt><dd>Primer pla</dd><dt>Què es veu</dt><dd>La portaveu fa una pregunta</dd><dt>Què se sent</dt><dd>Veu: «Has vist…?»</dd><dt>Text en pantalla</dt><dd>¿Ho compartiries?</dd></dl></div>
+            <div class="eq-vinyeta"><div class="eq-vinyeta-pic"></div>
+                <dl><dt>Pla</dt><dd>Captura de pantalla</dd><dt>Què es veu</dt><dd>La notícia falsa (sense dades)</dd><dt>Què se sent</dt><dd>Veu + música baixa</dd><dt>Text en pantalla</dt><dd>Mira qui ho diu</dd></dl></div>
+            <div class="eq-vinyeta"><div class="eq-vinyeta-pic"><span class="eq-vinyeta-risc" title="Zona de risc"></span></div>
+                <dl><dt>Pla</dt><dd>Pla mitjà</dd><dt>Què es veu</dt><dd>L'editor davant d'una finestra ⚠</dd><dt>Què se sent</dt><dd>Veu</dd><dt>Text en pantalla</dt><dd>Busca la font</dd></dl></div>
+            <div class="eq-vinyeta"><div class="eq-vinyeta-pic"></div>
+                <dl><dt>Pla</dt><dd>Captura de pantalla</dd><dt>Què es veu</dt><dd>Verificador en el navegador</dd><dt>Què se sent</dt><dd>Veu</dd><dt>Text en pantalla</dt><dd>Verifica</dd></dl></div>
+            <div class="eq-vinyeta"><div class="eq-vinyeta-pic"></div>
+                <dl><dt>Pla</dt><dd>Pla general</dd><dt>Què es veu</dt><dd>Avatar del canal</dd><dt>Què se sent</dt><dd>Veu: «Què diu de tu…»</dd><dt>Text en pantalla</dt><dd>El bulo parla de tu</dd></dl></div>
+            <div class="eq-vinyeta"><div class="eq-vinyeta-pic"></div>
+                <dl><dt>Pla</dt><dd>Primer pla</dd><dt>Què es veu</dt><dd>Logotip del canal</dd><dt>Què se sent</dt><dd>Frase final</dd><dt>Text en pantalla</dt><dd>Verifica abans de reenviar</dd></dl></div>
+            </div>
+        <!-- PENDENT: enllaç a la plantilla de storyboard per a imprimir o en Canva (S5) -->
+        <vf-btn classes="btn-short ag-pendent"><i class="fas fa-link" aria-hidden="true"></i> Plantilla de storyboard (paper o Canva) <small>(enllaç pendent)</small></vf-btn>
+        <div class="ag-nivells">
+            <div class="ag-nivell ag-nivell-basic"><span class="ag-nivell-tag">Nivell bàsic</span><vf-text>Figures de pals i plantilla amb els tipus de pla ja dibuixats.</vf-text></div>
+            <div class="ag-nivell ag-nivell-estandard"><span class="ag-nivell-tag">Nivell estàndard</span><vf-text>Les 6 vinyetes completes amb les zones de risc marcades.</vf-text></div>
+            <div class="ag-nivell ag-nivell-ampliacio"><span class="ag-nivell-tag">Ampliació</span><vf-text>Indiqueu també la música i com canvieu d'escena.</vf-text></div>
+        </div>
+
+            <vf-title level="3">Validació del guió</vf-title>
+            <vf-text>Mentre dibuixeu, el professorat passa grup per grup (4 minuts). Repasseu abans esta llista:</vf-text>
+            <vf-list>
+                <li>☐ Estan els punts d'«Informació que ha d'aparéixer al vídeo».</li>
+                <li>☐ Hi ha l'escena de la petjada amb un exemple.</li>
+                <li>☐ Cada dada té la seua font.</li>
+                <li>☐ Està escrit amb paraules nostres.</li>
+                <li>☐ Dura 2-3 minuts cronometrats.</li>
+                <li>☐ Hi ha un text en pantalla per escena.</li>
+                <li>☐ Ningú apareix sense acceptar-ho.</li>
+                <li>☐ No es preveu cap dada personal.</li>
+                <li>☐ Hi ha una frase final per a adolescents.</li>
+            </vf-list>
+            <vf-callout type="atencio">*Sense guió validat no es grava.*</vf-callout>
+
+            <vf-stamp key="eqped-s5" kind="missio" session="S5">Storyboard fet</vf-stamp>
+        </vf-content>
+
+        <!-- ============================================================ S6 -->
+        <vf-title level="2">Sessió 6 · Com ens presentem?</vf-title>
+        <vf-content>
+            <vf-mission session="S6" title="El canal també parla de vosaltres">El vostre canal també parla de vosaltres. Decidiu què mostreu… i què no.</vf-mission>
+
+            <vf-title level="3">A6. Tres creadors del Píxel i el canal del grup</vf-title>
+        <a class="ag-play" href="unitats/ordinadors/el-que-publiques-et-defineix/com-ens-presentem.html">
+            <img src="assets/unitats/ordinadors/agencia-ciberagents/agencia.svg" alt="">
+            <span>
+                <span class="ag-play-title">Com ens presentem?</span>
+                <span class="ag-play-desc">Compareu tres creadors de l'Institut Píxel, decidiu com apareixereu en el vídeo i dissenyeu el canal del grup (serà l'acreditació de la gala).</span>
+                <span class="ag-play-go"><i class="fas fa-user-astronaut" aria-hidden="true"></i> Dissenya el canal</span>
+            </span>
+        </a>
+
+            <vf-title level="3">A7. Joc de targetes CC i recerca de recursos</vf-title>
+        <a class="ag-play" href="unitats/ordinadors/el-que-publiques-et-defineix/targetes-cc.html">
+            <img src="assets/unitats/ordinadors/agencia-ciberagents/galaxy-clash.svg" alt="">
+            <span>
+                <span class="ag-play-title">Targetes CC</span>
+                <span class="ag-play-desc">6 targetes: puc usar este recurs en el nostre vídeo? Què he de posar en els crèdits?</span>
+                <span class="ag-play-go"><i class="fas fa-copyright" aria-hidden="true"></i> Juga</span>
+            </span>
+        </a>
+            <vf-text>Després, busqueu recursos en la biblioteca de Canva (sense corona 👑) o en [Openverse](https://openverse.org/), [Pixabay](https://pixabay.com/) i [Freesound](https://freesound.org/). Com filtrar per llicència: en la [Caixa d'eines del cineasta](unitats/ordinadors/el-que-publiques-et-defineix/caixa-eines.html).</vf-text>
+
+            <vf-title level="3">Llista de recursos externs</vf-title>
+            <table class="table table-bordered ag-fitxa">
+                <thead><tr><th>Autor/a</th><th>Títol</th><th>Llicència</th><th>Enllaç</th><th>Escena</th></tr></thead>
+                <tbody><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+            </table>
+
+            <vf-stamp key="eqped-guionista" icon="fa-pen-nib" session="S6" condition="Guió validat pel professorat. Dona el rang *Agent especial*.">Guionista</vf-stamp>
+            <vf-stamp key="eqped-s6" kind="missio" session="S6">Canal dissenyat</vf-stamp>
+
+            <vf-btn classes="btn-short" link="unitats/ordinadors/el-que-publiques-et-defineix/fase-3-rodatge.html">Següent nivell: Rodatge <i class="fas fa-arrow-right" aria-hidden="true"></i></vf-btn>
+        </vf-content>
+    </div>
+    <div id="footer"></div>
+    <script>$('#footer').load('footer.html');</script>
+    <script src="unitats/ordinadors/el-que-publiques-et-defineix/jocs/comu.js"></script>
+</body>
+
+</html>

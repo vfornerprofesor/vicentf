@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <style>
+        /* Pantalla de carrega: evita el flaix de contingut sense estils
+           mentre header.html (que porta tot el CSS/JS propi) encara no ha
+           arribat. Colors en literal, no variables de general.css: eixe
+           fitxer encara no ha carregat en este punt. */
+        #loading {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #6d5fb3;
+            transition: opacity .3s ease;
+        }
+        #loading.vf-loading-hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+        #loading .vf-spinner {
+            width: 48px;
+            height: 48px;
+            border: 5px solid rgba(255, 255, 255, .35);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: vf-spin .8s linear infinite;
+        }
+
+        @keyframes vf-spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+    <base href="../../../">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Targetes CC · El que publiques et defineix</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <link rel="stylesheet" href="unitats/ordinadors/agencia-ciberagents/agencia.css">
+
+    <div id="header"></div>
+    <script>$('#header').load('header.html');</script>
+
+</head>
+
+<body>
+    <div id="loading">
+        <div class="vf-spinner"></div>
+    </div>
+    <script>
+        // Xarxa de seguretat independent de header.html: si per qualsevol
+        // motiu no arriba a carregar (CDN caiguda, error de xarxa...), no
+        // ens quedem amb l'espera infinita.
+        setTimeout(function () {
+            var l = document.getElementById('loading');
+            if (l) { l.style.display = 'none'; }
+        }, 5000);
+    </script>
+
+    <div id="menu"></div>
+    <script>$('#menu').load('menu.html');</script>
+    <div id="content">
+        <vf-title level="1" subtitle="Nivell 2 · Preproducció · Sessió 6">Joc de targetes CC</vf-title>
+
+        <vf-mission session="S6" title="Creadors amb llicència">Cada imatge, música o so té qui l'ha fet. Abans de posar-lo en el vídeo, comproveu si podeu… i com l'heu de citar.</vf-mission>
+
+        <vf-content>
+            <vf-title level="2">Les llicències en 1 minut</vf-title>
+            <vf-concepts>
+                <vf-concept icon="fas fa-user" title="BY">Reconeixement: cal citar l'autor/a.</vf-concept>
+                <vf-concept icon="fas fa-sync-alt" title="SA">Compartir igual: si la modifiques, el resultat va amb la mateixa llicència.</vf-concept>
+                <vf-concept icon="fas fa-hand-holding-usd" title="NC" color="groc">No comercial: no es pot guanyar diners amb ella.</vf-concept>
+                <vf-concept icon="fas fa-lock" title="ND" color="roig">Sense obres derivades: sencera i sense canvis.</vf-concept>
+                <vf-concept icon="fas fa-globe" title="CC0" color="verd">Domini públic: es pot usar sense condicions.</vf-concept>
+                <vf-concept icon="fas fa-copyright" title="Tots els drets reservats" color="roig">No es pot usar sense permís, encara que siga gratis per a mirar.</vf-concept>
+            </vf-concepts>
+
+            <vf-title level="2">A7. Les 6 targetes</vf-title>
+            <vf-quiz title="Targetes CC" scale="0" final="Ara apunteu en la llista de recursos els recursos de fora de Canva que usareu, amb la seua llicència.">
+            <vf-q><div class="eq-cc-card"><span class="eq-cc-n">Targeta 1</span><i class="fas fa-image" aria-hidden="true"></i> Una foto d'un mòbil en Openverse amb llicència *CC BY 4.0*.</div>Puc usar este recurs en el nostre vídeo? Què he de posar en els crèdits?
+                <vf-opt correct explain="Per exemple: «"Mòbil sobre la taula" de A. Ferrer, CC BY 4.0, via Openverse».">Sí, citant autor, títol, llicència i enllaç.</vf-opt>
+                <vf-opt explain="BY vol dir que cal reconéixer l'autor/a.">Sí, i no cal posar res en els crèdits.</vf-opt>
+                <vf-opt explain="La llicència CC BY ho permet si en cites l'autoria.">No, perquè és la foto d'una altra persona.</vf-opt>
+            </vf-q>
+            <vf-q><div class="eq-cc-card"><span class="eq-cc-n">Targeta 2</span><i class="fas fa-bell" aria-hidden="true"></i> Un so de notificació en Freesound amb llicència *CC0*.</div>Puc usar este recurs en el nostre vídeo? Què he de posar en els crèdits?
+                <vf-opt correct explain="Per exemple: «So de notificació, CC0, via Freesound».">Sí. Citar no és obligatori, però és bona pràctica.</vf-opt>
+                <vf-opt explain="CC0 és domini públic: no cal demanar res.">Sí, però cal demanar permís a l'autor/a.</vf-opt>
+                <vf-opt explain="Amb CC0 l'autor/a renuncia als drets: es pot usar.">No, perquè no sabem qui l'ha fet.</vf-opt>
+            </vf-q>
+            <vf-q><div class="eq-cc-card"><span class="eq-cc-n">Targeta 3</span><i class="fas fa-music" aria-hidden="true"></i> La música de la banda sonora de Galaxy Clash, trobada en YouTube.</div>Puc usar este recurs en el nostre vídeo? Què he de posar en els crèdits?
+                <vf-opt correct explain="La plataforma pot silenciar o bloquejar el vídeo. Busqueu música lliure.">No: té tots els drets reservats.</vf-opt>
+                <vf-opt explain="Citar no dona permís: els drets continuen reservats.">Sí, si posem el nom del joc en els crèdits.</vf-opt>
+                <vf-opt explain="Gratis per a escoltar no vol dir lliure per a usar.">Sí, perquè està en YouTube i és gratis.</vf-opt>
+            </vf-q>
+            <vf-q><div class="eq-cc-card"><span class="eq-cc-n">Targeta 4</span><i class="fas fa-palette" aria-hidden="true"></i> Una il·lustració de Wikimedia Commons amb *CC BY-NC-SA*.</div>Puc usar este recurs en el nostre vídeo? Què he de posar en els crèdits?
+                <vf-opt correct explain="NC prohibeix els usos comercials, no els educatius. SA: «compartir igual».">Sí: el vídeo és educatiu i sense ànim de lucre. Cal citar i, si la modifiquem, compartir el resultat amb la mateixa llicència.</vf-opt>
+                <vf-opt explain="NC només prohibeix guanyar diners amb ella.">No, perquè NC prohibeix usar-la.</vf-opt>
+                <vf-opt explain="NC vol dir «no comercial»: no es pot vendre.">Sí, i després podem vendre el vídeo.</vf-opt>
+            </vf-q>
+            <vf-q><div class="eq-cc-card"><span class="eq-cc-n">Targeta 5</span><i class="fas fa-crop-alt" aria-hidden="true"></i> Una foto amb *CC BY-ND* que voleu retallar i posar-li text damunt.</div>Puc usar este recurs en el nostre vídeo? Què he de posar en els crèdits?
+                <vf-opt correct explain="Retallar-la o posar-li text és modificar-la.">No així: ND vol dir «sense obres derivades». Es pot usar sencera i sense canvis, citant, o buscar-ne una altra.</vf-opt>
+                <vf-opt explain="Citar no basta: ND no permet modificar-la.">Sí, si la citem.</vf-opt>
+                <vf-opt explain="Sí que ho és: és una obra derivada.">Sí, retallar no és modificar.</vf-opt>
+            </vf-q>
+            <vf-q><div class="eq-cc-card"><span class="eq-cc-n">Targeta 6</span><i class="fab fa-google" aria-hidden="true"></i> Una imatge trobada en Google Imatges sense cap informació de llicència.</div>Puc usar este recurs en el nostre vídeo? Què he de posar en els crèdits?
+                <vf-opt correct explain="Busqueu en Openverse o Pixabay, o useu el filtre de llicències del cercador.">No. Si no sabem la llicència, no la podem usar.</vf-opt>
+                <vf-opt explain="Google és el cercador, no l'autor/a.">Sí, si posem «imatge de Google».</vf-opt>
+                <vf-opt explain="Retallar-la no la fa vostra.">Sí, si la retallem una mica.</vf-opt>
+            </vf-q>
+            </vf-quiz>
+            <vf-callout type="recorda">La música i les imatges de la *biblioteca de Canva* es poden usar dins dels vostres dissenys de Canva sense citar-les (podeu posar «Música i imatges: biblioteca de Canva»). Tot el que porteu de fora (Openverse, Pixabay, Freesound, Commons) va en els crèdits amb la seua llicència.</vf-callout>
+
+            <vf-title level="2">Generador de crèdits</vf-title>
+            <vf-text>Format: *«Títol» de Autor, llicència, via Banc*.</vf-text>
+            <div data-eq-credits></div>
+            <vf-btn classes="btn-short" inverse link="unitats/ordinadors/el-que-publiques-et-defineix/fase-2-preproduccio.html"><i class="fas fa-arrow-left" aria-hidden="true"></i> Tornar a la Preproducció</vf-btn>
+        </vf-content>
+    </div>
+    <div id="footer"></div>
+    <script>$('#footer').load('footer.html');</script>
+    <script src="unitats/ordinadors/el-que-publiques-et-defineix/jocs/comu.js"></script>
+</body>
+
+</html>

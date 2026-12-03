@@ -4,7 +4,7 @@ curs: 1r ESO
 materia: Taller de Relacions Digitals Responsables
 unitat: unitats/ordinadors/digitalitzacio-saludable
 sessions: 12
-data: 2026-10-05
+data: 2026-12-02
 estat: esborrany
 ---
 
@@ -12,15 +12,61 @@ estat: esborrany
 
 ## Justificació i context
 
-L'alumnat de 1r ESO ja viu connectat: mòbil, consola, xats de joc, xarxes. Però usa els dispositius sense criteri sobre el seu impacte, cerca i comparteix informació sense contrastar-la, deixa petjada sense saber-ho i té pocs recursos davant situacions de conflicte en línia. La SA recorre les quatre dimensions de la unitat (dispositius, informació, identitat, relacions) amb 3 sessions per part, alternant activitats breus, jocs i un producte per part.
+L'alumnat de 1r ESO ja viu connectat: mòbil, consola, xats de joc, xarxes. Però usa els dispositius sense criteri sobre el seu impacte, cerca i comparteix informació sense contrastar-la, deixa petjada sense saber-ho i té pocs recursos davant situacions de conflicte en línia. La SA recorre les quatre dimensions de la unitat (dispositius, informació, identitat, relacions) amb 3 sessions per part, cadascuna amb un repte curt amb resposta immediata, una ferramenta nova i un producte.
 
-Les sessions són de 55 min. En cada sessió s'han descomptat 5-8 min d'arrencada i inici de sessió.
+Tots els casos passen en un món inventat, l'**Institut Píxel**, de la població fictícia de Vila-sol. Els personatges tornen sessió rere sessió i també apareixen en la SA «El que publiques et defineix», que ve després:
+
+| Personatge | Qui és | On apareix en aquesta SA |
+|---|---|---|
+| **Pau** | Alumne de 1r, s'acaba de comprar un mòbil i li han entrat al compte del joc. | S1 (fitxa del seu mòbil), S2 (contrasenya robada) |
+| **Mar** | La *influencer* de l'institut. | S6 (vol fer stories amb imatges d'Internet), A10 |
+| **Laia** | Alumna de 1r B. | S11 (cas del grup de missatgeria) |
+| **Noa_Gamer** | 13 anys, ho comparteix tot. | S7-S9 (escape room, cas de petjada, perfil) |
+| **Galaxy Clash** | El videojoc de moda de l'institut. | S2, S10, S11 |
+| **Píxel Notícies** | Compte de «notícies» de l'institut que publica bulos. | S4-S6 |
+
+Totes les sessions són de 55 min i descompten 5 min d'arrencada, que coincideixen amb la projecció de la missió del dia. Tots els jocs, fitxes i pàgines es fan en valencià.
 
 ## Repte / producte final
 
 > **"Cuida la teua vida digital."** Al final de la unitat cada alumne té el seu pla digital saludable: coneix i cuida els seus dispositius, sap contrastar el que llig, protegeix el que publica i té pautes per a conviure bé en línia.
 
-Productes: pòster de dispositius (Canva), infografia de grup sobre salut i medi ambient, dossier de contrast de fonts, microcontingut verificat, informe del cas de petjada digital i cartell/meme positiu amb decàleg de ciberconvivència. Evidències menors: contrasenya, escape room, ajustos de privacitat, joc de rol, registre de temps de pantalla i qüestionaris.
+Productes: pòster del dispositiu (Canva), infografia de grup amb les dades reals de la classe, dossier de contrast de fonts, story verificat, informe del cas de petjada, pla personal de 3 mesures amb gràfic del temps de pantalla i cartell/meme del decàleg de ciberconvivència. Evidències menors: radiografia del dispositiu, contrasenya, escape room, ajustos de privacitat, foto neta, fitxa del xat de joc, joc de rol i qüestionaris.
+
+### Capa de joc: Agència de Ciberagents
+
+La classe és una agència que forma ciberagents. La capa de joc no canvia ni competències, ni criteris, ni pesos, ni instruments: només el que es veu i es viu.
+
+- **Esquadres**: equips heterogenis de 4 (3 si no quadra), fixos tota la SA. Tenen nom d'agència (sense noms reals) i són la base dels agrupaments.
+- **Carnet d'agent**: un per alumne (paper o pàgina web). Té 12 caselles de missió (una per sessió) i 7 segells:
+
+| Segell | Es guanya en | Condició (completar, no traure nota) |
+|---|---|---|
+| Guardià de claus | S2 | Crea una contrasenya forta i la recorda al final de la classe. |
+| Salvadispositius | S3 | Ha participat en «Repara o tira?» i en la infografia amb dades. |
+| Caçabulos | S5 | Ha desbloquejat les 6 tècniques de «La fàbrica de bulos» i ha desmuntat una publicació de Píxel Notícies. |
+| Creador amb llicència | S6 | El story cita l'autoria de totes les imatges. |
+| Rastrejador de petjades | S8 | L'esquadra lliura l'informe del cas Noa. |
+| Escut de privacitat | S9 | Perfil de Noa remodelat i foto neta. |
+| Ciberaliat | S11 | Ha aplicat el protocol en el joc de rol (amb qualsevol paper, també el d'observador/a). |
+
+- **Missió del dia**: dues línies projectades a l'inici de cada sessió (ganxo narratiu). Al final, si la missió s'ha complit, es marca la casella del carnet.
+- **Punts d'equip** (no compten en la nota): +3 per repte superat, +2 per ajudar una altra esquadra sense donar-li la solució, +1 per treballar amb torns i rols respectats, +1 per missió del dia complida. El marcador es projecta amb el total de cada esquadra i amb un **comptador de classe**: si la suma de totes arriba a l'objectiu (orientatiu: 150 punts), la classe tria un premi col·lectiu per a la graduació (música, ordre de les presentacions, una sessió de joc lliure de 10 min…). Així la cooperació suma tant com la velocitat.
+- **Rangs** (segons els segells): Becari/a (0-1) → Agent (2-3) → Agent especial (4-6) → Cap d'agència (7).
+- **Cerimònia de graduació** en la S12: recompte de segells, diploma d'agent per a tothom i rang de cadascú.
+
+Els segells es guanyen completant la missió, també amb la versió bàsica de l'activitat: cap alumne queda sense progressar per nivell.
+
+## Fitxa de programació
+
+- **Context**: Personal, Educatiu i Social.
+- **Problema**: l'alumnat usa dispositius, cercadors, xarxes i jocs en línia cada dia sense criteris per a cuidar la seua salut, la informació que consumix, les seues dades i les relacions.
+- **Producte intermedi i/o final**: intermedis: pòster del dispositiu, infografia amb dades de la classe, dossier de fonts, story verificat, informe de petjada, perfil remodelat, fitxa del xat de joc. Final: pla digital personal (3 mesures amb gràfic del temps de pantalla), cartell del decàleg de classe i carnet d'agent complet.
+- **Reptes del s. XXI i ODS**:
+  - ODS 3 Salut i benestar: son, vista, postura i temps de pantalla.
+  - ODS 12 Producció i consum responsables: obsolescència, reparació i residus electrònics.
+  - ODS 16 Pau, justícia i institucions sòlides: lluita contra la desinformació, el discurs d'odi i el ciberassetjament.
+- **Competències clau**: CD, CPSAA, CC, CCL, STEM, CP, CCEC.
 
 ## Competència específica
 
@@ -38,18 +84,18 @@ Es treballen les quatre competències de la matèria, una per part, amb el matei
 | Criteri | Descripció | Pes % | Justificació del pes |
 |---|---|---|---|
 | CE1.1 | Identificar característiques bàsiques dels dispositius digitals d'ús personal en l'entorn domèstic i educatiu. | 8 % | Coneixement de base, dificultat baixa. |
-| CE1.4 | Reconéixer les implicacions de l'ús i consum de tecnologia sobre la salut i el medi ambient. | 9 % | Exigeix investigar, argumentar i debatre. |
+| CE1.4 | Reconéixer les implicacions de l'ús i consum de tecnologia sobre la salut i el medi ambient. | 9 % | Exigix recollir dades, interpretar-les i argumentar. |
 | CE1.5 | Mostrar hàbits bàsics de seguretat per a protegir els dispositius. | 8 % | Destresa concreta i observable. |
 | CE2.1 | Buscar, seleccionar i interpretar informació d'acord amb les necessitats a partir de diverses fonts amb sentit crític, contrastant-ne la veracitat. | 10 % | Nucli de la part 2: integra cerca, selecció i contrast. |
 | CE2.2 | Reconéixer la importància de les notícies falses en la desinformació de la societat. | 7 % | Conceptual; es comprova amb joc i anàlisi breu. |
 | CE2.6 | Crear, integrar i editar continguts digitals amb sentit estètic de manera creativa i respectant els drets d'autoria. | 8 % | Producte creatiu amb eina nova i criteris estètics i legals. |
 | CE3.1 | Identificar i valorar diferents maneres de representar la identitat en Internet i la petjada digital que deixen. | 7 % | Anàlisi de cas; base de la part 3. |
-| CE3.3 | Reconéixer les implicacions de la publicació de dades personals en la xarxa. | 8 % | Qüestió clau de seguretat; exigeix vincular dada i risc. |
-| CE3.4 | Adoptar conductes bàsiques que protegisquen la identitat digital i les dades personals. | 10 % | És el nucli actitudinal: allò que de veres canvia el comportament. |
-| CE4.1 | Analitzar el funcionament de plataformes d'interacció social i joc en xarxa. | 6 % | Anàlisi guiada de baixa-mitjana dificultat. |
+| CE3.3 | Reconéixer les implicacions de la publicació de dades personals en la xarxa. | 8 % | Qüestió clau de seguretat; exigix vincular dada i risc. |
+| CE3.4 | Adoptar conductes bàsiques que protegisquen la identitat digital i les dades personals. | 10 % | Nucli actitudinal: allò que de veres canvia el comportament. |
+| CE4.1 | Analitzar el funcionament de plataformes d'interacció social i joc en xarxa. | 6 % | Anàlisi guiada de dificultat baixa-mitjana. |
 | CE4.2 | Adoptar conductes bàsiques que fomenten relacions personals respectuoses i enriquidores. | 5 % | Producte col·lectiu; també es treballa en tota la part. |
 | CE4.4 | Identificar i saber reaccionar de manera bàsica davant situacions que representen comportaments abusius o amenaces a través de dispositius digitals tot valorant el benestar personal i col·lectiu. | 8 % | Màxima rellevància: saber actuar davant del ciberassetjament. |
-| CE4.5 | Prendre mesures bàsiques de prevenció davant l'ús continuat de dispositius digitals. | 6 % | Hàbit personal verificable amb registre. |
+| CE4.5 | Prendre mesures bàsiques de prevenció davant l'ús continuat de dispositius digitals. | 6 % | Hàbit personal verificable amb dades reals. |
 | | **Total** | **100 %** | CE1 25 % · CE2 25 % · CE3 25 % · CE4 25 % |
 
 ## Sabers bàsics
@@ -63,8 +109,8 @@ Es treballen les quatre competències de la matèria, una per part, amb el matei
 
 | Competència clau | Relació amb la SA |
 |---|---|
-| STEM | Característiques tècniques dels dispositius; impacte ambiental i obsolescència. |
-| CD | Cerca i contrast, creació de contingut, protecció de dispositius i dades, interacció en entorns digitals. |
+| STEM | Característiques tècniques dels dispositius; dades de l'enquesta (mitjana i gràfic); impacte ambiental i obsolescència. |
+| CD | Cerca avançada i cerca inversa, creació de contingut, protecció de dispositius i dades, metadades, interacció en entorns digitals. |
 | CCL | Interpretació de textos digitals i explicació per escrit i oralment dels resultats. |
 | CP | Lectura de fonts en diverses llengües i comunicació d'un missatge propi. |
 | CPSAA | Cura de la salut digital, autoconcepte en línia, empatia i treball cooperatiu. |
@@ -73,305 +119,403 @@ Es treballen les quatre competències de la matèria, una per part, amb el matei
 
 ## Seqüència de sessions
 
-### Part 1 — Dispositius digitals
+| Sessió | Part | Ferramenta que s'aprén | Segell |
+|---|---|---|---|
+| S1 | 1. Laboratori de dispositius | Configuració del sistema; Canva (plantilla d'infografia, icones, gràfics) | Casella de missió |
+| S2 | 1 | Verificador de contrasenyes; gestor de contrasenyes (demostració) | Guardià de claus |
+| S3 | 1 | Eina web de dades (mitjana, gràfics) | Salvadispositius |
+| S4 | 2. Unitat Caçabulos | Cometes, `site:`, filtre de data; cerca inversa d'imatges | Casella de missió |
+| S5 | 2 | «La fàbrica de bulos» | Caçabulos |
+| S6 | 2 | Canva (animació, QR); bancs d'imatges lliures; Padlet | Creador amb llicència |
+| S7 | 3. Operació Noa | Visor de metadades; mapa | Casella de missió |
+| S8 | 3 | Tauler col·laboratiu (Padlet) | Rastrejador de petjades |
+| S9 | 3 | Propietats del fitxer: llevar metadades | Escut de privacitat |
+| S10 | 4. Missió Ciberaliats | Funcions de seguretat d'un joc (silenciar, bloquejar, reportar) | Casella de missió |
+| S11 | 4 | — | Ciberaliat |
+| S12 | 4 | Benestar digital / Temps d'ús; full de càlcul; votació en línia | Graduació |
 
-### Sessió 1 — Els meus dispositius (55 min)
-**Objectiu**: identificar els dispositius i les característiques bàsiques. **Agrupament**: gran grup i individual. **Material**: projector, Canva, mòbil o notes de casa.
+### Part 1 — Laboratori de dispositius
 
-| Temps | Activitat |
-|---|---|
-| 8 min | Arrencada i inici de sessió. |
-| 12 min | Explicació interactiva: dispositius digitals i IoT (exemples dels propis alumnes). Com mirar processador i RAM en un ordinador i un mòbil. |
-| 35 min | **A1. Pòster de dispositius** en Canva. |
-
-### Sessió 2 — Obsolescència i contrasenyes (55 min)
-**Objectiu**: reconéixer l'obsolescència programada i protegir els dispositius amb contrasenyes fortes. **Agrupament**: individual. **Material**: vídeo, qüestionari en línia, verificador de contrasenyes, Aules.
-
-| Temps | Activitat |
-|---|---|
-| 8 min | Arrencada. Cinc minuts per a acabar l'A1 (entrega en Aules). |
-| 20 min | **A2. Vídeo i qüestionari** d'obsolescència. |
-| 22 min | **A3. Contrasenya segura**, amb els dos mètodes. |
-| 5 min | Entrega en Aules i preguntes flash. |
-
-### Sessió 3 — Tecnologia, salut i planeta (55 min)
-**Objectiu**: argumentar l'impacte de la tecnologia en la salut i el medi ambient. **Agrupament**: individual, grups de 5 i grups de 10. **Material**: dispositius amb accés a Internet, Canva.
+### Sessió 1 — Radiografia del meu dispositiu (55 min)
+**Missió del dia**: *«Benvinguts a l'Agència. Pau s'ha comprat un mòbil i l'institut té ordinadors nous, però ningú sap què porten dins. Feu-los una radiografia.»*
+**Objectiu**: identificar els dispositius i les característiques bàsiques. **Agrupament**: gran grup, esquadres i individual. **Material**: projector, carnets d'agent, fitxa del mòbil de Pau, plantilla d'infografia de Canva.
 
 | Temps | Activitat |
 |---|---|
-| 5 min | Arrencada. |
-| 8 min | **A4**, pas 1: recerca individual i notes. |
-| 10 min | **A4**, pas 2: grups de 5 posen en comú. |
-| 7 min | **A4**, pas 3: grups de 10 (intercalats). |
-| 25 min | **A4**, pas 4: infografia de grup en Canva. |
+| 5 min | Arrencada i missió del dia. |
+| 5 min | Presentació de l'Agència: carnet, segells, rangs, punts i formació de les esquadres. |
+| 10 min | **A1, part 1. Radiografia**: caça del tresor en l'ordinador de l'aula (processador, RAM, emmagatzematge, sistema operatiu) i en la fitxa del mòbil de Pau. |
+| 8 min | Explicació interactiva: dispositius digitals i IoT amb exemples de l'alumnat; què vol dir cada dada de la radiografia. |
+| 25 min | **A1, part 2. Pòster del dispositiu** en Canva a partir de la plantilla d'infografia. |
+| 2 min | Casella de missió i punts. L'A1 s'entrega a l'inici de la S2. |
 
-### Part 2 — Recerca d'informació i creació de contingut
+### Sessió 2 — Guardians de claus (55 min)
+**Missió del dia**: *«Algú ha entrat al compte de Galaxy Clash de Pau. La seua contrasenya era «pau2013». Creeu la clau més forta de l'Agència… i recordeu-la.»*
+**Objectiu**: protegir els dispositius amb contrasenyes fortes i reconéixer l'obsolescència. **Agrupament**: esquadres i individual. **Material**: verificador de contrasenyes de la pàgina de la unitat, 3 objectes reals per al debat, qüestionari en línia, Aules.
+
+| Temps | Activitat |
+|---|---|
+| 5 min | Arrencada, missió del dia i entrega de l'A1 en Aules. |
+| 23 min | **A3. Contrasenyes en mode joc**: els dos mètodes (4 min), demostració d'un gestor de contrasenyes (2 min), competició per esquadres amb el verificador (12 min) i entrega en Aules (5 min). |
+| 12 min | **A2, part 1. Repara o tira?** amb 3 objectes reals. |
+| 8 min | **A2, part 2. Qüestionari** en Codocente d'obsolescència, salut i medi ambient. |
+| 5 min | **A3, prova de memòria**: cada agent escriu de memòria la seua contrasenya i es comprova. |
+| 2 min | Segell *Guardià de claus* i punts. |
+
+### Sessió 3 — Dades de veritat (55 min)
+**Missió del dia**: *«La direcció de l'Institut Píxel diu que «els de 1r dormen poc per culpa del mòbil». És veritat en la nostra classe? Demostreu-ho amb dades.»*
+**Objectiu**: argumentar amb dades l'impacte de la tecnologia en la salut i el medi ambient. **Agrupament**: individual i esquadres. **Material**: paperets anònims, eina web de dades de la pàgina, Canva.
+
+| Temps | Activitat |
+|---|---|
+| 5 min | Arrencada i missió del dia. |
+| 4 min | **A4, pas 1. Fitxa anònima** en paper (3 preguntes). |
+| 14 min | **A4, pas 2. Dades i gràfics**: cada esquadra introdueix les fitxes en l'eina de la pàgina, descarrega els gràfics i els interpreta. |
+| 8 min | **A4, pas 3. Recerca en esquadra**: cada membre un tema (son, vista i postura, residus electrònics, minerals i energia). |
+| 22 min | **A4, pas 4. Infografia** de l'esquadra en Canva amb el gràfic i els efectes. |
+| 2 min | Segell *Salvadispositius* i punts. |
+
+### Part 2 — Unitat Caçabulos
 
 ### Sessió 4 — Detectius de fonts (55 min)
-**Objectiu**: cercar i contrastar informació amb sentit crític. **Agrupament**: equips de 3. **Material**: dispositius, plantilla del dossier, fitxa "semàfor de fonts".
+**Missió del dia**: *«Píxel Notícies ha publicat tres «veritats» sobre mòbils i tot l'institut les comparteix. Investigueu-les abans que se les crega tothom.»*
+**Objectiu**: cercar i contrastar informació amb sentit crític. **Agrupament**: esquadres. **Material**: fitxa «semàfor de fonts», plantilla del dossier, una foto real reutilitzada fora de context (triada pel professorat).
 
 | Temps | Activitat |
 |---|---|
-| 7 min | Arrencada. |
-| 10 min | Mini-lliçó: filtres del buscador, operadors bàsics i el semàfor de fonts (autor, data, fonts que cita, domini, to). |
-| 35 min | **A5. Detectius de fonts**. |
-| 3 min | Tancament: cada equip diu quina afirmació és falsa, quina és enganyosa i quina depén, amb una raó. |
+| 5 min | Arrencada i missió del dia. |
+| 12 min | Mini-lliçó: semàfor de fonts, 3 trucs de cerca (cometes, `site:`, filtre de data) i cerca inversa d'imatges (demostració). |
+| 33 min | **A5. Detectius de fonts** (inclou el repte «D'on ix aquesta foto?»). |
+| 3 min | Tancament: cada esquadra diu quina afirmació és falsa, quina és enganyosa i quina depén, amb una raó. |
+| 2 min | Casella de missió i punts (un per truc usat en el dossier). |
 
-### Sessió 5 — Bulos, a la paperera (55 min)
-**Objectiu**: reconéixer notícies falses i les estratègies de difusió. **Agrupament**: gran grup i parelles. **Material**: Kahoot, fitxes de bulos, Canva.
-
-| Temps | Activitat |
-|---|---|
-| 5 min | Arrencada. |
-| 15 min | **A6**, part 1: Kahoot "Bulo o veritat?". |
-| 15 min | **A6**, part 2: cada parella desmunta un bulo assignat. |
-| 20 min | **A7. Microcontingut verificat**: planificació (guió, imatges amb llicència) i primera versió. |
-
-### Sessió 6 — Creem i compartim (55 min)
-**Objectiu**: editar un contingut digital amb criteri estètic i respectant l'autoria. **Agrupament**: individual, galeria final per parelles. **Material**: Canva, bancs d'imatges amb llicència lliure.
+### Sessió 5 — La fàbrica de bulos (55 min)
+**Missió del dia**: *«Infiltració: Píxel Notícies busca col·laboradors. Entreu-hi d'incògnit, apreneu els seus trucs… i després desmunteu-los.»*
+**Objectiu**: reconéixer les tècniques de les notícies falses i com es difonen. **Agrupament**: individual o parelles, gran grup. **Material**: joc «La fàbrica de bulos» (pàgina de la unitat), qüestionari en Codocente, publicacions de Píxel Notícies.
 
 | Temps | Activitat |
 |---|---|
-| 5 min | Arrencada. |
-| 30 min | **A7**: edició, revisió d'estètica i citació de l'autoria. |
-| 15 min | Galeria de la classe: cada alumne comenta dos continguts amb la fitxa de coavaluació. |
-| 5 min | Entrega en Aules. |
+| 5 min | Arrencada i missió del dia. |
+| 17 min | **A6, part 1. La fàbrica de bulos**: l'alumnat fa de creador de bulos i desbloqueja 6 tècniques. |
+| 10 min | **A6, part 2. Qüestionari «Bulo o veritat?» en Codocente**. |
+| 15 min | **A6, part 3. Desmunta Píxel Notícies**: cada parella analitza una publicació. |
+| 6 min | **A7, guió**: tria de l'afirmació i guió del story en paper (una frase per pantalla). |
+| 2 min | Segell *Caçabulos* i punts. |
 
-### Part 3 — Identitat digital
-
-### Sessió 7 — Escape room "Fort Knox digital" (55 min)
-**Objectiu**: aplicar conductes que protegisquen les dades. **Agrupament**: equips de 4. **Material**: formulari amb seccions bloquejades per codi (o sobres amb candau de codi), dispositius.
+### Sessió 6 — Creadors amb llicència (55 min)
+**Missió del dia**: *«Mar vol fer stories amb imatges que troba en Internet, però no sap si pot. Demostreu-li com es crea un story que diu la veritat i respecta els autors.»*
+**Objectiu**: editar un contingut digital amb criteri estètic i respectant l'autoria. **Agrupament**: individual i gran grup. **Material**: Canva, Openverse i Wikimedia Commons, mur de Padlet de la classe.
 
 | Temps | Activitat |
 |---|---|
-| 7 min | Arrencada i història: "El Fort Knox digital s'ha tancat; teniu 35 minuts per a eixir". |
-| 35 min | **A8. Escape room** (4 reptes). |
-| 13 min | Debriefing: què ha fallat i per què; "una cosa que canviaré en els meus comptes". |
+| 5 min | Arrencada i missió del dia. |
+| 5 min | Demostració: buscar una imatge lliure i copiar-ne l'atribució, crear un QR i una animació de pàgina en Canva. |
+| 30 min | **A7. Story verificat**: edició, revisió d'estètica i citació de l'autoria. |
+| 12 min | Galeria en Padlet: cada alumne deixa 2 *m'agrada* raonats en stories d'altres. |
+| 3 min | Entrega en Aules, segell *Creador amb llicència* i punts. |
+
+### Part 3 — Operació Noa
+
+### Sessió 7 — Escape room «Fort Knox digital» (55 min)
+**Missió del dia**: *«Alerta: algú intenta entrar en els comptes de Noa_Gamer. Tanqueu les cinc portes del Fort Knox digital en 40 minuts.»*
+**Objectiu**: aplicar conductes que protegisquen les dades. **Agrupament**: esquadres. **Material**: escape room de la pàgina de la unitat, foto «La foto que parla», visor de metadades, mapa en línia.
+
+| Temps | Activitat |
+|---|---|
+| 5 min | Arrencada i missió del dia. |
+| 2 min | Normes: un dispositiu per a escriure els codis, rols de l'esquadra, 2 pistes per esquadra. |
+| 40 min | **A8. Escape room** (5 reptes). |
+| 6 min | Debriefing: quin repte ha costat més; què diu una foto sense que ho sapiem; cada agent escriu en el carnet «una cosa que canviaré en els meus comptes». |
+| 2 min | Casella de missió i punts. |
 
 ### Sessió 8 — Detectius de petjada (55 min)
-**Objectiu**: reconstruir una identitat a partir de les seues pistes en línia. **Agrupament**: equips de 4. **Material**: dossier del cas "Noa_Gamer" (pistes impreses o en carpeta compartida), plantilla d'informe.
+**Missió del dia**: *«Noa no sap tot el que Internet diu d'ella. Reconstruïu-ho abans que ho faça un desconegut.»*
+**Objectiu**: reconstruir una identitat a partir de les seues pistes en línia. **Agrupament**: esquadres amb rols (cap d'equip, arxivista, analista, portaveu). **Material**: dossier del cas Noa_Gamer, un tauler de Padlet per esquadra, plantilla d'informe.
 
 | Temps | Activitat |
 |---|---|
-| 5 min | Arrencada. |
-| 8 min | Presentació del cas i dels rols (cap d'equip, arxivista, analista, portaveu). |
-| 30 min | **A9. Detectius de petjada**. |
-| 12 min | Posada en comú: quins equips han trobat més dades i quines són les més perilloses. |
+| 5 min | Arrencada i missió del dia. |
+| 5 min | Presentació del cas, dels rols i del tauler. |
+| 18 min | **A9, part 1. Tauler de pistes**: l'esquadra penja les pistes i les connecta. |
+| 15 min | **A9, part 2. Informe d'investigació**. |
+| 10 min | Posada en comú: quines dades són les més perilloses i quines combinacions. |
+| 2 min | Segell *Rastrejador de petjades* i punts. |
 
-### Sessió 9 — Remodela el perfil (55 min)
-**Objectiu**: protegir un perfil i reconéixer què no es publica. **Agrupament**: individual i gran grup. **Material**: perfil simulat de Noa, Kahoot, full del repte de desconnexió.
-
-| Temps | Activitat |
-|---|---|
-| 5 min | Arrencada. |
-| 15 min | **A10. Kahoot de privacitat**. |
-| 25 min | **A11. Remodela el perfil de Noa**. |
-| 10 min | Es presenta l'**A14. Repte de desconnexió**: comença el registre de 5 dies. |
-
-### Part 4 — Hàbits per a les relacions digitals
-
-### Sessió 10 — Dins del xat de joc (55 min)
-**Objectiu**: analitzar una plataforma de joc en xarxa i detectar senyals de risc. **Agrupament**: equips de 4. **Material**: simulació impresa o digital del xat de "Galaxy Clash", fitxa d'anàlisi.
+### Sessió 9 — Escut de privacitat (55 min)
+**Missió del dia**: *«Noa ha llegit el vostre informe i demana ajuda: «Arregleu-me el perfil!». I compte amb les fotos: parlen.»*
+**Objectiu**: protegir un perfil, llevar les metadades d'una foto i reconéixer què no es publica. **Agrupament**: individual i gran grup. **Material**: qüestionari en Codocente, perfil simulat de Noa, «La foto que parla», full del repte de desconnexió.
 
 | Temps | Activitat |
 |---|---|
-| 5 min | Arrencada. Recordatori del registre de l'A14. |
-| 10 min | Debat inicial: "Qui juga en línia? Amb qui? Què us ha passat alguna vegada?". Normes del debat (cap nom propi, sense judicis). |
-| 35 min | **A12. Dins del xat de joc**. |
-| 5 min | Resum de les funcions clau (reportar, bloquejar, mode privat, control de compres). |
+| 5 min | Arrencada i missió del dia. |
+| 12 min | **A10. Qüestionari de privacitat en Codocente**. |
+| 18 min | **A11, part 1. Remodela el perfil de Noa**. |
+| 10 min | **A11, part 2. Foto neta**: comprovar les metadades, llevar-les i tornar a comprovar-ho; desactivar la ubicació de la càmera. |
+| 8 min | Es presenta l'**A14. Repte de desconnexió**: com es consulta Benestar digital / Temps d'ús; comença el registre de 5 dies. |
+| 2 min | Segell *Escut de privacitat* i punts. |
+
+### Part 4 — Missió Ciberaliats
+
+### Sessió 10 — Trampes en Galaxy Clash (55 min)
+**Missió del dia**: *«Vega_Z acaba d'arribar a l'Institut Píxel i juga la seua primera partida de Galaxy Clash. Hi ha trampes amagades en el xat. Trobeu-les abans que hi caiga.»*
+**Objectiu**: analitzar una plataforma de joc en xarxa i detectar senyals de risc. **Agrupament**: gran grup i esquadres. **Material**: xat simulat de Galaxy Clash i Centre d'ajuda (pàgina de la unitat), fitxa de la plataforma.
+
+| Temps | Activitat |
+|---|---|
+| 5 min | Arrencada, missió del dia i recordatori del registre de l'A14. |
+| 8 min | Debat inicial: «Qui juga en línia? Amb qui?». Normes: cap nom propi, sense judicis, ningú ha de contar res que no vulga. |
+| 30 min | **A12. Trampes en Galaxy Clash**: xat simulat (15 min) i fitxa de la plataforma (15 min). |
+| 10 min | Posada en comú de les trampes i de les funcions clau (silenciar, bloquejar, reportar, mode privat, límit de compres). |
+| 2 min | Casella de missió i punts. |
 
 ### Sessió 11 — Què faries? (55 min)
-**Objectiu**: reaccionar davant d'abusos en línia i fomentar la ciberconvivència respectuosa. **Agrupament**: equips de 4 i gran grup. **Material**: targetes de cas, targetes de protocol, Kahoot, Canva.
+**Missió del dia**: *«Al grup de 1r B de l'Institut Píxel ha passat alguna cosa amb Laia. Els ciberaliats no miren cap a un altre costat.»*
+**Objectiu**: reaccionar davant d'abusos en línia i fomentar la ciberconvivència respectuosa. **Agrupament**: esquadres i gran grup. **Material**: targetes de cas i de protocol, cartells ACORD / DEPÉN / DESACORD, bitlleta de sortida en línia, Canva.
 
 | Temps | Activitat |
 |---|---|
-| 5 min | Arrencada. |
-| 8 min | Presentació del protocol **Para · Bloqueja · Guarda · Conta**. |
-| 20 min | **A13**, part 1: joc de rol "Què faries?" (3 casos per equip, rotant papers). |
-| 12 min | **A13**, part 2: Kahoot de dilemes. |
-| 10 min | **A15**: inici del decàleg i del cartell/meme positiu. |
+| 5 min | Arrencada i missió del dia. |
+| 6 min | Presentació del protocol **Para · Bloqueja · Guarda · Conta**. |
+| 18 min | **A13, part 1. Joc de rol «Què faries?»** (3 casos per esquadra, rotant papers). |
+| 10 min | **A13, part 2. Línia de decisió**: l'alumnat es mou per l'aula davant de 6 afirmacions. |
+| 5 min | **A13, part 3. Bitlleta de sortida**: 5 dilemes individuals. |
+| 9 min | **A15**: inici del cartell/meme positiu. |
+| 2 min | Segell *Ciberaliat* i punts. |
 
-### Sessió 12 — El meu pla i el nostre decàleg (55 min)
-**Objectiu**: prendre mesures personals de prevenció i fixar pautes col·lectives. **Agrupament**: individual i grup classe. **Material**: registre de l'A14, Canva, diana d'autoavaluació.
+### Sessió 12 — El meu pla i graduació (55 min)
+**Missió del dia**: *«Última missió: demostreu que sabeu cuidar la vostra vida digital… i la dels altres. Hui us gradueu.»*
+**Objectiu**: prendre mesures personals de prevenció, fixar pautes col·lectives i tancar la SA. **Agrupament**: individual i grup classe. **Material**: dades de Benestar digital / Temps d'ús, plantilla del full de càlcul, Canva, votació en línia, diana d'autoavaluació, diplomes.
 
 | Temps | Activitat |
 |---|---|
-| 5 min | Arrencada. |
-| 20 min | **A14**: anàlisi del registre i pla personal de 3 mesures. |
-| 15 min | **A15**: finalització del cartell/meme i votació del decàleg de la classe. |
-| 10 min | Galeria i coavaluació del cartell. |
+| 5 min | Arrencada i missió del dia. |
+| 17 min | **A14**: dades del registre al full de càlcul, gràfic i pla personal de 3 mesures. |
+| 12 min | **A15**: final del cartell/meme i votació en directe del decàleg de la classe. |
+| 6 min | Galeria i coavaluació dels cartells. |
 | 5 min | Autoavaluació amb la diana final. |
+| 10 min | **Cerimònia de graduació d'agents**: recompte de segells i rangs, comptador de classe, premi col·lectiu i diplomes. |
 
 ## Activitats
 
-### A1. Pòster de dispositius (S1)
-**Enunciat**: crea en Canva un pòster/diagrama amb: llistat de dispositius digitals de casa; classificació per ús (entreteniment, relacionar-se, jugar, classes, personal…); temps mitjà diari d'ús; top 3 amb característiques tècniques (processador, RAM, emmagatzematge); i una breu explicació de per què són importants per a tu.
-- **Bàsic**: llistat, classificació i temps; top 3 només amb el nom i una característica. Pòster d'exemple a la pàgina.
+### A1. Radiografia i pòster del dispositiu (S1)
+**Enunciat**: (1) **Radiografia**: troba en l'ordinador de l'aula el processador, la RAM, l'emmagatzematge i el sistema operatiu, i les mateixes dades en la fitxa del mòbil de Pau. Apunta-les en la fitxa de radiografia. (2) **Pòster**: amb la plantilla d'infografia de Canva, fes el pòster dels dispositius de casa: llistat; classificació per ús (entreteniment, relacionar-se, jugar, classes, personal…); temps mitjà diari d'ús; top 3 amb característiques tècniques (processador, RAM, emmagatzematge); i per què són importants per a tu. Usa almenys un *element de gràfic* de Canva per al temps d'ús.
+- **Bàsic**: radiografia amb captures que indiquen on mirar; pòster amb llistat, classificació i temps, i top 3 amb el nom i una característica. Pòster d'exemple a la pàgina.
 - **Estàndard**: l'enunciat complet.
-- **Ampliació**: afig una comparativa entre dos dispositius (quin és millor per a què) i un dispositiu IoT.
+- **Ampliació**: compara dos dispositius (quin és millor per a què) i afig un dispositiu IoT.
 
-### A2. Obsolescència programada (S2)
-**Enunciat**: mira el vídeo i respon el qüestionari de 10 preguntes amb l'assistent d'IA. Avisa el professor quan tingues la qualificació.
-- **Bàsic**: pots tornar a veure el vídeo amb subtítols i demanar ajuda a l'amic digital.
-- **Ampliació**: busca un cas real d'obsolescència programada i descriu-lo en 3 línies.
+### A2. Repara o tira? (S2)
+**Enunciat**: (1) L'esquadra examina un dels 3 objectes que porta el professorat i decidix: **repara**, **reutilitza o dona** o **recicla al punt net**, amb una raó i amb una paraula clau (obsolescència programada, obsolescència percebuda, residu electrònic, dret a reparar). El portaveu ho explica en 30 segons. (2) Qüestionari individual de 10 preguntes en Codocente; la nota de l'activitat és la del qüestionari.
 
-### A3. Contrasenya segura (S2)
-**Enunciat**: crea una contrasenya amb el mètode "Mix de paraules" i una altra amb el mètode "Frase". Comprova en cada pas la seua fortalesa amb el verificador. Escriu en la tasca *Contrasenya Segura* de les Aules la contrasenya final i una frase que explique per què és forta.
-- **Bàsic**: només un mètode, guiat pel professor.
+### A3. Contrasenyes en mode joc (S2)
+**Enunciat**: inventa una contrasenya amb el mètode «Mix de paraules» i una altra amb el mètode «Frase» (mai una que uses de veritat). Comprova en cada pas, amb el verificador de la pàgina, quant de temps tardaria un atacant a endevinar-la. L'esquadra presenta la millor de cada membre a la competició. Escriu en la tasca *Contrasenya segura* d'Aules la contrasenya final i una frase que explique per què és forta i per què no s'ha de reutilitzar. Al final de la classe, sense mirar, l'has d'escriure de memòria: si no la recordes, no puntua en la competició.
+- **Bàsic**: un sol mètode, guiat pel professorat, amb el quadre de paraules.
 - **Estàndard**: els dos mètodes i la justificació.
-- **Ampliació**: explica per què no s'ha de reutilitzar una contrasenya i proposa un truc per recordar-la sense escriure-la.
+- **Ampliació**: explica què fa un gestor de contrasenyes i proposa un truc per recordar una contrasenya sense escriure-la.
 
-### A4. Debat sobre tecnologia, salut i medi ambient (S3)
-**Enunciat**: individual (recerca i notes), grups de 5 i grups de 10 per a posar en comú, i infografia de grup en Canva amb els punts acordats (salut: son, vista, postura, ansietat; medi: residus electrònics, mines, energia).
-- **Bàsic**: llista de recerca preparada amb 3 enllaços ja seleccionats.
-- **Ampliació**: afig 3 mesures que pot prendre la classe (reciclar, ampliar vida útil, reparar).
+### A4. Dades de veritat: salut i medi ambient (S3)
+**Enunciat**: (1) Contesta la fitxa anònima: hores de son, hores de pantalla fora de classe i mòbil a l'habitació. (2) Amb l'esquadra, introduïu les fitxes en l'eina de la pàgina, que calcula les mitjanes i fa els gràfics; trieu-ne un i interpreteu-lo. (3) Cada membre investiga un tema (son, vista i postura, residus electrònics, minerals i energia) amb la llista d'enllaços. (4) L'esquadra fa una infografia en Canva amb el gràfic, una frase que l'interprete i els efectes trobats en salut i medi ambient.
+- **Bàsic**: introdueix les fitxes amb ajuda, tria un gràfic i completa la frase model; un sol enllaç del seu tema.
+- **Ampliació**: compara la mitjana de son de la classe amb la recomanació de salut per a la vostra edat i afig 3 mesures que pot prendre la classe (reciclar, allargar la vida útil, reparar).
 
 ### A5. Detectius de fonts (S4)
-**Enunciat**: cada equip rep **3 afirmacions virals** (p. ex. "Cal carregar el mòbil només fins al 80 %", "Els mòbils escolten les converses per a mostrar anuncis", "Les apps de netejar la RAM acceleren el mòbil"). Per a cadascuna: cerca amb almenys dos buscadors diferents, troba **3 fonts**, valora cada font amb el semàfor (autor, data, fonts que cita, domini, to) i decideix: **cert / fals / enganyosa / depén**. Entrega un dossier (document compartit) amb URL, data de consulta i conclusió.
+**Enunciat**: cada esquadra rep les **3 afirmacions virals** de Píxel Notícies. Per a cadascuna: cerca amb almenys dos buscadors, usa almenys un truc de cerca (cometes, `site:` o filtre de data), troba **3 fonts**, valora cada font amb el semàfor (autor, data, fonts que cita, domini, to) i decidix: **cert / fals / enganyosa / depén**. Entrega un dossier (document compartit) amb URL, data de consulta, truc usat i conclusió. **Repte «D'on ix aquesta foto?»**: amb la cerca inversa d'imatges, troba on i quan es va publicar per primera vegada la foto que acompanya una de les publicacions.
 - **Bàsic**: una sola afirmació, amb una cerca guiada pas a pas.
-- **Estàndard**: les tres afirmacions.
+- **Estàndard**: les tres afirmacions i el repte de la foto.
 - **Ampliació**: afig una afirmació pròpia i fes la cerca en una altra llengua.
 
-### A6. Bulos, a la paperera (S5)
-**Enunciat**: (1) participa al Kahoot "Bulo o veritat?" (titulars, captures, imatges manipulades). (2) En parelles, rep un bulo i anota **2 senyals de falsedat** (urgència, to emocional, falta de font, imatge reutilitzada…), la **estratègia** que fa que es difonga i, si cal, si inclou algun missatge d'odi cap a un col·lectiu.
-- **Bàsic**: llista de senyals per a marcar.
-- **Ampliació**: busca el desmentit en un verificador (Maldita, Newtral…) i compara.
+### A6. La fàbrica de bulos (S5)
+**Enunciat**: (1) Juga a **«La fàbrica de bulos»**: fas de col·laborador encobert de Píxel Notícies i, escena a escena, tries com fabricar un bulo. Cada escena desbloqueja una tècnica (to emocional, urgència, falsa autoritat, imatge fora de context, suplantació, nosaltres contra ells). Ensenya al professorat la pantalla final amb les 6 tècniques. (2) Participa en el qüestionari «Bulo o veritat?» en Codocente. (3) En parelles, desmunta una publicació de Píxel Notícies: anota **2 senyals de falsedat**, quines **tècniques** de la fàbrica usa, per què es difon i si conté missatges d'odi cap a un col·lectiu.
+- **Bàsic**: joc en parella; llista de senyals i de tècniques per a marcar.
+- **Ampliació**: busca el desmentit d'un bulo real en un verificador i compara'l amb la publicació de Píxel Notícies.
 
-### A7. Microcontingut verificat (S5-S6)
-**Enunciat**: tria una de les afirmacions de l'A5 i crea en Canva un **story de 3-5 pantalles** (format vertical, no vídeo) que explique la veritat. Requisits: títol clar, paleta de colors coherent, ≤ 30 paraules per pantalla, imatges amb llicència lliure i **citació de l'autoria** en l'última pantalla.
-- **Bàsic**: plantilla de Canva prèvia amb l'estructura.
-- **Ampliació**: afig un codi QR cap a la font principal i adapta-ho a un altre format.
+### A7. Story verificat (S5-S6)
+**Enunciat**: tria una de les afirmacions de l'A5 i crea en Canva un **story de 3-5 pantalles** (format vertical, no vídeo) que explique la veritat. Requisits: títol clar, paleta de colors coherent, ≤ 30 paraules per pantalla, imatges amb llicència lliure (Openverse, Wikimedia Commons), **una animació de pàgina**, **un codi QR** cap a la font principal i **atribució** de totes les imatges en l'última pantalla. Penja'l en el Padlet de la classe i deixa 2 *m'agrada* raonats («M'agrada perquè… / Milloraria…»).
+- **Bàsic**: plantilla de Canva amb l'estructura; model d'atribució per a copiar.
+- **Ampliació**: adapta'l a un altre format (cartell o publicació quadrada).
 
-### A8. Escape room "Fort Knox digital" (S7)
-**Enunciat**: els equips han de superar 4 reptes (cada un dona un codi per al següent):
+### A8. Escape room «Fort Knox digital» (S7)
+**Enunciat**: l'esquadra ha de superar 5 reptes en la pàgina de la unitat; cada repte dona el codi que obri el següent:
 1. **Phishing**: 5 missatges, marca els 3 falsos i justifica per què.
-2. **Públic o privat?**: classifica 12 dades personals (nom, telèfon, foto amb uniforme, ubicació en directe, malnom de joc…).
-3. **Detecta l'engany**: un perfil de "amic" que demana dades; indica què no faries.
-4. **Configura**: ordena els passos d'ajust de privacitat d'un compte.
-- **Bàsic**: pistes extra per a un equip (el professor pot donar 2 pistes).
-- **Ampliació**: dissenya un cinqué repte per a un altre equip.
+2. **Públic o privat?**: classifica 12 dades personals.
+3. **La foto que parla**: descarrega la foto que Noa va publicar amb el text «Passejant el Bruno», obri-la amb el visor de metadades i descobrix qui la va fer, quan, amb quin mòbil i on (amb el mapa).
+4. **Detecta l'engany**: un perfil d'«amic» que demana dades; indica què no faries.
+5. **Configura**: ordena els passos d'ajust de privacitat d'un compte.
+- **Bàsic**: el professorat pot donar 2 pistes més a l'esquadra.
+- **Ampliació**: dissenya un sisé repte per a una altra esquadra.
 
 ### A9. Detectius de petjada: el cas de Noa_Gamer (S8)
-**Enunciat**: Noa és un personatge fictici de 13 anys. El dossier conté pistes: captura del seu perfil de xarxa, comentaris en un fòrum de joc, una foto amb la camiseta de l'institut, un vídeo antic i el seu àlies. Reconstruïx en l'**informe d'investigació**: (1) formes d'identitat que usa (àlies, avatar, nom real); (2) la petjada que deixa (activa i passiva); (3) les dades personals que es poden deduir (nom, centre, rutines, ubicació); (4) riscos concrets; (5) la imatge que dona de si mateixa i com la veuria un desconegut o un futur empresari.
+**Enunciat**: Noa és un personatge fictici de 13 anys de l'Institut Píxel. (1) **Tauler de pistes**: pengeu en el Padlet de l'esquadra les pistes del dossier (perfil, fòrum de Galaxy Clash, foto amb la samarreta de l'institut, vídeo antic, resultats de buscar l'àlies) i connecteu amb fletxes les que, juntes, donen una dada nova. (2) **Informe d'investigació**: (a) formes d'identitat que usa (àlies, avatar, nom real); (b) petjada que deixa (activa i passiva); (c) dades personals que es poden deduir (nom, centre, rutines, ubicació); (d) riscos concrets; (e) la imatge que dona de si mateixa i com la veuria un desconegut o un futur empresari.
 - **Bàsic**: informe amb una taula prefixada.
-- **Ampliació**: calcula quanta informació trobaria algú en 10 minuts de cerca i què faria amb ella.
+- **Ampliació**: calculeu quanta informació trobaria algú en 10 minuts de cerca i què en faria.
 
-### A10. Kahoot de privacitat (S9)
-**Enunciat**: Kahoot individual de 15 preguntes sobre dades personals, consentiment, petjada i fraus. La nota és la del propi Kahoot (0-10).
+### A10. Qüestionari de privacitat en Codocente (S9)
+**Enunciat**: Qüestionari individual en Codocente de 15 preguntes sobre dades personals, consentiment, petjada i fraus. La nota és la del qüestionari (0-10).
 
-### A11. Remodela el perfil de Noa (S9)
-**Enunciat**: amb un perfil simulat, aplica **5 ajustos de privacitat** (compte privat, qui veu les fotos, desactivar ubicació, etiquetatge, filtre de missatges de desconeguts), canvia l'àlies i l'avatar per uns més segurs i fes captures abans i després.
-- **Bàsic**: una llista de verificació dels ajustos.
-- **Ampliació**: repeteix els ajustos al teu propi compte (si en tens) i comenta'ls amb la família.
+### A11. Escut de privacitat: perfil i foto neta (S9)
+**Enunciat**: (1) Amb el perfil simulat de Noa, aplica **5 ajustos de privacitat** (compte privat, qui veu les fotos, desactivar ubicació, etiquetatge amb aprovació, filtre de missatges de desconeguts), canvia l'àlies i l'avatar per uns més segurs i fes captures abans i després. (2) **Foto neta**: obri «La foto que parla» amb el visor de metadades, lleva-li les metadades (eina «Neteja la foto» de la pàgina, propietats del fitxer o una captura de pantalla) i comprova amb el visor que ja no hi ha ni autor ni ubicació. Escriu en una línia com evitaràs que les teues fotos porten la ubicació.
+- **Bàsic**: llista de verificació dels ajustos i dels passos de la foto.
+- **Ampliació**: revisa amb la família els ajustos i la ubicació de la càmera del teu mòbil (si en tens).
 
-### A12. Dins del xat de joc (S10)
-**Enunciat**: llig la transcripció del xat de la partida de "Galaxy Clash" (jugadors, un insult, una oferta de "skins gratis" amb enllaç, un desconegut que demana el telèfon, una compra en l'aplicació). Per equips: (1) completa la fitxa de la plataforma (qui pot parlar amb qui, xat de veu, compres, edat mínima/PEGI, com reportar i bloquejar, moderació); (2) marca **almenys 3 senyals de risc** del xat; (3) escriu què faries en cada cas.
-- **Bàsic**: la fitxa ja té les preguntes numerades i els senyals en colors a retallar.
+### A12. Trampes en Galaxy Clash (S10)
+**Enunciat**: (1) Entra en la partida simulada de Galaxy Clash com a Vega_Z. Els missatges van apareixent: marca amb la bandera cada **trampa** que veges i, si cal, usa les accions del joc (silenciar, bloquejar, reportar). En acabar, el joc et mostra les trampes trobades i et pregunta què faries en cadascuna. (2) En esquadra, amb el Centre d'ajuda del joc, completa la fitxa de la plataforma (qui pot parlar amb qui, xat de veu, compres, edat mínima/PEGI, com reportar i bloquejar, moderació, mode privat) i escriu la reacció adequada per a **almenys 3 trampes**.
+- **Bàsic**: missatges amb lectura en veu alta i fitxa amb les preguntes numerades i les respostes per a triar.
 - **Ampliació**: investiga els controls parentals d'una plataforma real.
 
 ### A13. Què faries? (S11)
-**Enunciat**: part 1, **joc de rol** en equips de 4 (víctima, agressor/a, testimoni, mediador/a) amb 3 casos: grup de WhatsApp que es burla d'una persona, foto compartida sense permís, exclusió d'una partida. Cada equip representa el cas i apliquen el protocol **Para · Bloqueja · Guarda · Conta**. Els testimonis analitzen amb una pauta d'observació. Part 2: Kahoot de dilemes (nota única 0-10).
-- **Bàsic**: targetes amb les frases que poden dir.
-- **Ampliació**: afig un final alternatiu: què canvia si el testimoni intervé?
+**Enunciat**: (1) **Joc de rol** en esquadres (víctima, agressor/a, testimoni, mediador/a) amb 3 casos: el grup de missatgeria que es burla de Laia, una foto compartida sense permís i l'exclusió d'una partida de Galaxy Clash. Cada esquadra representa el cas i aplica el protocol **Para · Bloqueja · Guarda · Conta**; qui fa de testimoni ho analitza amb la pauta d'observació. (2) **Línia de decisió**: davant de cada afirmació, col·loca't a la zona ACORD, DEPÉN o DESACORD i, si et toca, explica per què. (3) **Bitlleta de sortida**: respon 5 dilemes individuals en línia.
+- **Bàsic**: targetes amb les frases que poden dir; en la línia, targetes de colors des del lloc.
+- **Ampliació**: afig un final alternatiu: què canvia si el testimoni intervé abans?
 
 ### A14. Repte de desconnexió (S9-S12)
-**Enunciat**: durant 5 dies registra en una taula (full impres o Canva) el temps d'ús del mòbil/consola i com et sents; un dia (a triar) fes un repte de 2 h sense pantalles. En l'S12 analitza el teu registre i escriu **3 mesures personals** (horaris, notificacions, mode nit, no dormir amb el mòbil...).
-- **Bàsic**: taula amb franges ja preparades.
-- **Ampliació**: calcula el teu total setmanal i compara-ho amb les recomanacions de salut.
+**Enunciat**: durant 5 dies, cada nit consulta el temps de pantalla en **Benestar digital** (Android) o **Temps d'ús** (iPhone) o, si no en tens, apunta-ho tu, i registra'l en el full amb com et sents (1-5). Un dia (a triar) fes un repte de 2 h sense pantalles. En la S12 passa les dades a la plantilla del full de càlcul, fes un gràfic de columnes dels 5 dies i escriu **3 mesures personals** (horaris, notificacions, mode nit, límit d'app, no dormir amb el mòbil…) relacionades amb el que mostra el gràfic.
+- **Bàsic**: full amb franges ja preparades i plantilla amb el gràfic a mig fer.
+- **Ampliació**: calcula el total i la mitjana setmanal i compara-ho amb les recomanacions de salut.
 
 ### A15. Decàleg i cartell positiu (S11-S12)
-**Enunciat**: per parelles, creeu en Canva un **cartell o meme positiu** que promoga una pauta de ciberconvivència (respecte, consentiment, no compartir sense permís, no riure's de ningú, ajudar). La classe vota les 10 pautes que formaran el decàleg i es penja a l'aula i al grup de classe.
+**Enunciat**: per parelles, creeu en Canva un **cartell o meme positiu** que promoga una pauta de ciberconvivència (respecte, consentiment, no compartir sense permís, no riure's de ningú, ajudar). La classe vota en directe les 10 pautes del decàleg, que es penja a l'aula i al grup de classe.
 - **Bàsic**: plantilla i banc de frases.
 - **Ampliació**: afig un eslògan en dues llengües.
 
 ## Atenció a la diversitat (DUA)
 
-- **Representació**: instruccions en pantalla i en paper amb pictogrames; vídeo amb subtítols; glossari visual (petjada, bulo, phishing); Kahoot amb temps ampliat.
-- **Acció i expressió**: es pot respondre per escrit, en Canva, en àudio o dibuixant; el rol del joc de rol es tria (qui no vol actuar pot ser observador/a o mediador/a).
-- **Implicació**: elecció de l'afirmació de l'A5 i del tema del cartell; casos propers i sense noms reals; es respecta qui no vol compartir la seua experiència (cap cas real de l'aula).
-- **Suports**: equips heterogenis amb rols fixos; versió bàsica de cada activitat; pistes graduades; temps addicional; alumnat amb poca competència lingüística: plantilles amb frases model i traductor.
-- **Gestió emocional**: ciberassetjament i identitat poden remoure experiències; acordar normes del debat, tindre preparat el contacte d'orientació, i que el professor puga atendre en privat.
+**Mesures de resposta I-II (metodologia, agrupament i recursos)**
+- **Representació**: cada part té la missió del dia projectada i en la pàgina; teoria curta en targetes amb icona; vídeo amb subtítols; glossari visual (petjada, bulo, phishing, metadades); els jocs web amb text gran i botó d'escoltar; els missatges del xat simulat es poden avançar al ritme de cadascú.
+- **Acció i expressió**: es pot respondre per escrit, en Canva, en àudio o dibuixant; el paper del joc de rol es tria (qui no vol actuar fa d'observador/a o mediador/a); en la línia de decisió es pot respondre amb targetes de colors des del lloc.
+- **Implicació**: casos de l'Institut Píxel, propers i sense noms reals; tria de l'afirmació de l'A7 i del tema del cartell; segells per completar, no per traure nota; el marcador premia també la cooperació i hi ha un objectiu comú de classe.
+- **Agrupament**: esquadres heterogènies i fixes amb rols; versió bàsica de cada activitat; pistes graduades en l'escape room; temps addicional en els qüestionaris i qüestionaris amb temps ampliat.
+
+**Mesures de resposta III-IV (Decret 104/2018)**
+- Alumnat amb necessitats específiques de suport educatiu: adaptació d'accés (lector de pantalla, zoom, ratolí adaptat), instruccions amb pictogrames, una sola tasca per pantalla, avaluació amb la versió bàsica i suport de la persona especialista quan coincidisca en l'aula.
+- Alumnat d'incorporació tardana o amb poca competència lingüística: plantilles amb frases model, glossari visual en dues llengües i traductor en la recerca.
+- Alumnat amb altes capacitats: activitats d'ampliació i paper de «mentor d'agència» en l'escape room i en l'eina de dades.
+
+**Accessibilitat**
+- **Física**: la línia de decisió es pot fer des del lloc; espai lliure entre taules en el joc de rol.
+- **Sensorial**: els jocs no depenen només del color (icones i text en les trampes i en el semàfor); subtítols en els vídeos; contrast alt en les pàgines.
+- **Cognitiva**: consignes curtes i visuals, passos numerats, una missió per sessió i temps visible en pantalla.
+- **Emocional**: ciberassetjament, identitat i temps de pantalla poden remoure experiències; normes del debat al principi, cap cas real de l'aula, l'enquesta i el registre són anònims o privats, el marcador mai mostra rànquings individuals, i el professorat té preparat el contacte d'orientació i pot atendre en privat.
 
 ## Instruments d'avaluació
 
 | Instrument | Moment | Qui avalua | Activitat on s'aplica | Tipus de qualificació |
 |---|---|---|---|---|
 | **I1. Rúbrica de productes** | Entrega dels productes | Hetero (coavaluació formativa en A7 i A15) | A1, A4, A5, A7, A9, A15 | Rúbrica de 4 nivells |
-| **I2. Llista de control** | Durant i en acabar l'activitat | Hetero (observació i revisió) | A3, A5, A6, A7, A8, A11, A12, A13, A14 | Fet / no fet (10/0) |
-| **I3. Qüestionaris en línia** | Final de cada activitat | Automàtica i hetero | A2, A6, A10, A13 | Nota única 0-10 |
+| **I2. Llista de control** | Durant i en acabar l'activitat | Hetero (observació i revisió) | A1, A3, A5, A6, A7, A8, A11, A12, A13, A14 | Fet / no fet (10/0) |
+| **I3. Qüestionaris en línia** | Final de l'activitat | Automàtica i hetero | A2, A6, A10, A13 | Nota única 0-10 |
 | **I4. Diana d'autoavaluació i coavaluació** | S6, S12 | Auto i co | Tota la SA | Formativa, no qualifica |
 
 ## Indicadors d'èxit
 
 ### I1. Rúbrica de productes
-**Tipus de qualificació**: rúbrica de 4 nivells: Insuficient (1-4) · Suficient-Bé (5-6) · Notable (7-8) · Excel·lent (9-10).
+**Tipus de qualificació**: rúbrica de 4 nivells.
 
-| Indicador | Criteri | Pes | Insuficient (1-4) | Suficient-Bé (5-6) | Notable (7-8) | Excel·lent (9-10) |
+| Categoria | Valor |
+|---|---|
+| Baix (0) | 0 |
+| Mitjà-baix (1) | 3,33 |
+| Mitjà-alt (2) | 6,67 |
+| Alt (3) | 10 |
+
+| Indicador | Criteri | Pes | Baix (0) | Mitjà-baix (1) | Mitjà-alt (2) | Alt (3) |
 |---|---|---|---|---|---|---|
-| R1. Pòster de dispositius (A1) | CE1.1 | 100 % | Llista incompleta o sense característiques. | Llista i classificació, amb característiques d'un sol dispositiu del top 3. | Llista, classificació, temps i característiques tècniques correctes dels 3 dispositius. | A més, explica amb precisió per què els necessita i compara característiques. |
-| R2. Infografia de grup (A4) | CE1.4 | 60 % | Menciona un efecte sense explicar-lo. | Recull almenys 2 efectes (salut i medi) amb una explicació breu. | Recull 3 o més efectes de salut i medi ambient amb causa i conseqüència. | A més, inclou mesures concretes i dades procedents de fonts citades. |
-| R3. Dossier de contrast (A5) | CE2.1 | 70 % | Cerca amb una sola font o sense valorar-la. | Per a cada afirmació usa 2 fonts i les valora amb el semàfor. | Per a cada afirmació usa 3 fonts diferents, justifica la valoració i conclou. | A més, discrimina entre fonts primàries i secundàries i matisa les conclusions. |
-| R4. Microcontingut (A7) | CE2.6 | 75 % | Desordenat, text excessiu o imatges poc llegibles. | Estructura clara però estètica poc cuidada. | Estructura, paleta i tipografia coherents; missatge clar en ≤ 30 paraules per pantalla. | A més, original i creatiu, i adaptat al públic de 12-13 anys. |
-| R5. Informe de petjada (A9) | CE3.1 | 100 % | Descriu una forma d'identitat o una pista. | Identifica identitat i petjada en part, amb alguna pista. | Distingix petjada activa i passiva, i la imatge que dona el personatge. | A més, valora la imatge des de diversos punts de vista (amic, desconegut, futur empresari). |
-| R6. Informe de petjada (A9) | CE3.3 | 50 % | Cita dades sense explicar-ne el risc. | Identifica 3 dades personals i un risc. | Identifica 5 o més dades (directes i deduïdes) i els riscos associats. | A més, ordena les dades per perillositat i explica com es pot combinar la informació. |
-| R7. Cartell / meme positiu (A15) | CE4.2 | 100 % | Missatge poc clar o poc respectuós. | Missatge entenedor, amb disseny bàsic. | Missatge clar, respectuós i enriquidor, amb disseny cuidat. | A més, original, inclusiu i amb una crida a l'acció concreta. |
+| R1. Pòster del dispositiu (A1) | CE1.1 | 3 · avançat | No hi ha pòster o no hi ha característiques de cap dispositiu. | Llista de dispositius, però sense classificació per ús o amb característiques de menys de 2 dispositius del top 3. | Llista, classificació, temps d'ús i característiques (processador, RAM, emmagatzematge) d'almenys 2 dispositius del top 3, encara que amb algun error. | Tot complet i correcte en els 3 dispositius, amb gràfic del temps d'ús i explicació de per què els necessita; com a màxim un error menor. |
+| R2. Infografia amb dades (A4) | CE1.4 | 3 · avançat | No hi ha cap efecte explicat ni dades. | Un sol efecte, o només de salut o només de medi ambient, sense el gràfic de l'enquesta. | Almenys 2 efectes (de salut i de medi ambient) amb una explicació breu i el gràfic de l'enquesta amb títol. | 3 o més efectes amb causa i conseqüència, el gràfic interpretat amb una frase i almenys una mesura concreta; en pot faltar un element. |
+| R3. Dossier de contrast (A5) | CE2.1 | 3 · avançat | No hi ha cerca o hi ha una sola font sense valorar. | Menys de la meitat de les afirmacions tenen 2 fonts valorades amb el semàfor. | Totes les afirmacions tenen almenys 2 fonts valorades amb el semàfor i una conclusió. | 3 fonts per afirmació, valoració justificada i conclusió matisada (cert / fals / enganyosa / depén); com a màxim un defecte. |
+| R4. Story verificat (A7) | CE2.6 | 3 · avançat | No hi ha story o no transmet cap missatge. | Estructura confusa, més de 30 paraules en la majoria de pantalles o imatges poc llegibles. | 3-5 pantalles amb títol clar, ≤ 30 paraules per pantalla i paleta coherent, encara que amb algun defecte estètic. | A més, animació de pàgina amb sentit, QR que funciona cap a la font i disseny original pensat per a 12-13 anys; com a màxim 2 defectes menors. |
+| R5. Informe de petjada (A9) | CE3.1 | 3 · avançat | No identifica cap forma d'identitat ni cap pista. | Identifica alguna forma d'identitat o alguna pista, sense distingir petjada activa i passiva. | Identifica àlies, avatar i nom real i distingix petjada activa i passiva amb almenys 2 pistes de cada, encara que amb algun error. | A més, descriu la imatge de Noa des de 3 punts de vista (amic, desconegut, futur empresari) i descarta la pista falsa amb una raó. |
+| R6. Informe de petjada (A9) | CE3.3 | 2 · intermedi | Cap dada personal relacionada amb un risc. | Menys de 6 dades personals amb el seu risc. | Almenys 6 dades personals (directes i deduïdes) amb el seu risc. | Almenys 10 dades amb el seu risc, ordenades per perillositat i amb una combinació perillosa explicada. |
+| R7. Cartell / meme positiu (A15) | CE4.2 | 3 · avançat | No hi ha cartell o el missatge és irrespectuós. | Missatge poc clar o sense relació amb la ciberconvivència. | Missatge clar i respectuós sobre una pauta, amb disseny bàsic llegible. | A més, crida a l'acció concreta, missatge inclusiu i disseny cuidat i original. |
 
 ### I2. Llista de control
 **Tipus de qualificació**: fet/no fet (10/0).
 
-| Indicador | Criteri | Pes | Compta com "fet" (10) | No fet (0) |
+| Indicador | Criteri | Pes | Compta com «fet» (10) | No fet (0) |
 |---|---|---|---|---|
-| F1. Contrasenya segura (A3) | CE1.5 | 60 % | ≥ 12 caràcters, majúscules, minúscules, números i símbols, sense dades personals i verificada. | No arriba a algun requisit. |
-| F2. Justificació de la contrasenya (A3) | CE1.5 | 40 % | Explica en una frase què la fa forta i per què no s'ha de reutilitzar. | No ho explica o és incorrecte. |
-| F3. Tres fonts citades (A5) | CE2.1 | 30 % | Cada afirmació té 3 fonts amb URL i data de consulta. | Falten fonts o dades de cita. |
-| F4. Senyals de falsedat (A6) | CE2.2 | 50 % | Identifica 2 senyals de falsedat i l'estratègia de difusió del bulo. | Menys de 2 o sense estratègia. |
-| F5. Autoria i llicència (A7) | CE2.6 | 25 % | Cita l'autor i la font de totes les imatges i usa llicències lliures. | Falta alguna citació o usa imatges sense permís. |
-| F6. Escape room (A8) | CE3.4 | 40 % | L'equip supera ≥ 3 dels 4 reptes i el membre participa en la resolució. | Menys de 3 reptes o no participa. |
-| F7. Ajustos de privacitat (A11) | CE3.4 | 60 % | Aplica 5 ajustos, aporta captures abans/després i canvia àlies i avatar. | Menys de 5 ajustos o sense captures. |
-| F8. Fitxa del xat de joc (A12) | CE4.1 | 100 % | Completa la fitxa de la plataforma i marca ≥ 3 senyals de risc amb la reacció adequada. | Fitxa incompleta o menys de 3 senyals. |
-| F9. Protocol en el joc de rol (A13) | CE4.4 | 50 % | En l'únic cas d'avaluació assignat a l'equip (un dels 3 del joc de rol) aplica els 4 passos del protocol amb arguments. | Omet algun pas clau. |
-| F10. Registre de 5 dies (A14) | CE4.5 | 50 % | Registre complet (5 dies) i reflexió sobre com se sent. | Registre incomplet. |
-| F11. Pla de 3 mesures (A14) | CE4.5 | 50 % | Escriu 3 mesures concretes, realistes i relacionades amb el registre. | Menys de 3 o genèriques. |
+| F1. Radiografia (A1) | CE1.1 | 1 · bàsic | Troba almenys 3 de les 4 dades en l'ordinador de l'aula i en la fitxa del mòbil. | Menys de 3 en algun dels dos. |
+| F2. Contrasenya segura (A3) | CE1.5 | 3 · avançat | ≥ 12 caràcters, majúscules, minúscules, números i símbols, sense dades personals i comprovada amb el verificador. | No arriba a algun requisit. |
+| F3. Justificació de la contrasenya (A3) | CE1.5 | 2 · intermedi | Explica en una frase què la fa forta i per què no s'ha de reutilitzar. | No ho explica o és incorrecte. |
+| F4. Fonts citades i truc de cerca (A5) | CE2.1 | 1 · bàsic | Cada afirmació té 3 fonts amb URL i data de consulta, i el dossier indica almenys un truc de cerca usat. | Falten fonts, dades de cita o el truc. |
+| F5. Desmunta Píxel Notícies (A6) | CE2.2 | 2 · intermedi | Identifica 2 senyals de falsedat, almenys una tècnica de la fàbrica i per què es difon. | Menys de 2 senyals o sense tècnica. |
+| F6. Autoria i llicència (A7) | CE2.6 | 1 · bàsic | Totes les imatges tenen llicència lliure i atribució (autor, font i llicència). | Falta alguna atribució o hi ha imatges sense permís. |
+| F7. Escape room (A8) | CE3.4 | 2 · intermedi | L'esquadra supera almenys 4 dels 5 reptes i l'alumne participa en la resolució. | Menys de 4 reptes o no participa. |
+| F8. Ajustos de privacitat (A11) | CE3.4 | 3 · avançat | Aplica els 5 ajustos, aporta captures abans i després i canvia àlies i avatar per uns de segurs. | Menys de 5 ajustos o sense captures. |
+| F9. Foto neta (A11) | CE3.4 | 1 · bàsic | Lleva les metadades i demostra amb el visor que la foto ja no té ni autor ni ubicació. | La foto conserva metadades o no ho comprova. |
+| F10. Fitxa de Galaxy Clash (A12) | CE4.1 | 2 · intermedi | Completa la fitxa de la plataforma i marca almenys 3 trampes amb la reacció adequada. | Fitxa incompleta o menys de 3 trampes. |
+| F11. Protocol en el joc de rol (A13) | CE4.4 | 2 · intermedi | En el cas d'avaluació assignat a l'esquadra aplica els 4 passos del protocol amb arguments. | Omet algun pas clau. |
+| F12. Registre de 5 dies (A14) | CE4.5 | 2 · intermedi | Registre complet (5 dies), gràfic dels 5 dies i reflexió sobre com se sent. | Registre incomplet o sense gràfic. |
+| F13. Pla de 3 mesures (A14) | CE4.5 | 2 · intermedi | 3 mesures concretes, realistes i relacionades amb el gràfic. | Menys de 3 o genèriques. |
 
 ### I3. Qüestionaris en línia
-**Tipus de qualificació**: nota única 0-10 (la que dona cada qüestionari o Kahoot, ajustada a escala 0-10).
+**Tipus de qualificació**: nota única 0-10.
 
 | Indicador | Criteri | Pes | Com es posa la nota |
 |---|---|---|---|
-| Q1. Qüestionari d'obsolescència (A2) | CE1.4 | 40 % | Nota del qüestionari de 10 preguntes (1 punt per pregunta). |
-| Q2. Kahoot "Bulo o veritat?" (A6) | CE2.2 | 50 % | Percentatge d'encerts sobre 10. |
-| Q3. Kahoot de privacitat (A10) | CE3.3 | 50 % | Percentatge d'encerts sobre 15 (nota = encerts × 10 / 15). |
-| Q4. Kahoot de dilemes (A13) | CE4.4 | 50 % | Percentatge d'encerts sobre 10. |
+| Q1. Qüestionari «Repara o tira?» (A2) | CE1.4 | 2 · intermedi | 1 punt per pregunta encertada (10 preguntes). |
+| Q2. Qüestionari «Bulo o veritat?» en Codocente (A6) | CE2.2 | 2 · intermedi | Encerts sobre 10. |
+| Q3. Qüestionari de privacitat en Codocente (A10) | CE3.3 | 2 · intermedi | Encerts × 10 / 15. |
+| Q4. Bitlleta de sortida de dilemes (A13) | CE4.4 | 2 · intermedi | 2 punts per dilema encertat (5 dilemes). |
 
 ### I4. Diana d'autoavaluació i coavaluació
-Formativa, sense qualificació: diana de 4 sectors (Participe, Cuide el que publique, Contraste el que llig, Respecte en línia) i fitxa de coavaluació amb dos aspectes positius i un de millora.
+Formativa, sense qualificació: diana de 4 sectors (Participe, Cuide el que publique, Contraste el que llig, Respecte en línia), *m'agrada* raonats en el Padlet de stories (S6) i fitxa de coavaluació del cartell amb dos aspectes positius i un de millora (S12).
 
 ## Taula de traçabilitat i qualificació
 
-| Criteri | Pes % | Activitat(s) | Instrument(s) i indicadors | Pes de cada indicador dins del criteri |
-|---|---|---|---|---|
-| CE1.1 | 8 % | A1 | I1: R1 | R1 100 % |
-| CE1.4 | 9 % | A2, A4 | I1: R2; I3: Q1 | R2 60 % · Q1 40 % |
-| CE1.5 | 8 % | A3 | I2: F1, F2 | F1 60 % · F2 40 % |
-| CE2.1 | 10 % | A5 | I1: R3; I2: F3 | R3 70 % · F3 30 % |
-| CE2.2 | 7 % | A6 | I3: Q2; I2: F4 | Q2 50 % · F4 50 % |
-| CE2.6 | 8 % | A7 | I1: R4; I2: F5 | R4 75 % · F5 25 % |
-| CE3.1 | 7 % | A9 | I1: R5 | R5 100 % |
-| CE3.3 | 8 % | A9, A10 | I1: R6; I3: Q3 | R6 50 % · Q3 50 % |
-| CE3.4 | 10 % | A8, A11 | I2: F6, F7 | F6 40 % · F7 60 % |
-| CE4.1 | 6 % | A12 | I2: F8 | F8 100 % |
-| CE4.2 | 5 % | A15 | I1: R7 | R7 100 % |
-| CE4.4 | 8 % | A13 | I2: F9; I3: Q4 | F9 50 % · Q4 50 % |
-| CE4.5 | 6 % | A14 | I2: F10, F11 | F10 50 % · F11 50 % |
+| Criteri | Pes % | Activitat(s) | Indicadors (instrument): pes 1-3 i % dins del criteri |
+|---|---|---|---|
+| CE1.1 | 8 % | A1 | R1 (rúbrica): pes 3, 75 % · F1 (llista): pes 1, 25 % |
+| CE1.4 | 9 % | A2, A4 | R2 (rúbrica): pes 3, 60 % · Q1 (qüestionari): pes 2, 40 % |
+| CE1.5 | 8 % | A3 | F2 (llista): pes 3, 60 % · F3 (llista): pes 2, 40 % |
+| CE2.1 | 10 % | A5 | R3 (rúbrica): pes 3, 75 % · F4 (llista): pes 1, 25 % |
+| CE2.2 | 7 % | A6 | Q2 (qüestionari): pes 2, 50 % · F5 (llista): pes 2, 50 % |
+| CE2.6 | 8 % | A7 | R4 (rúbrica): pes 3, 75 % · F6 (llista): pes 1, 25 % |
+| CE3.1 | 7 % | A9 | R5 (rúbrica): pes 3, 100 % |
+| CE3.3 | 8 % | A9, A10 | R6 (rúbrica): pes 2, 50 % · Q3 (qüestionari): pes 2, 50 % |
+| CE3.4 | 10 % | A8, A11 | F7 (llista): pes 2, 33 % · F8 (llista): pes 3, 50 % · F9 (llista): pes 1, 17 % |
+| CE4.1 | 6 % | A12 | F10 (llista): pes 2, 100 % |
+| CE4.2 | 5 % | A15 | R7 (rúbrica): pes 3, 100 % |
+| CE4.4 | 8 % | A13 | F11 (llista): pes 2, 50 % · Q4 (bitlleta): pes 2, 50 % |
+| CE4.5 | 6 % | A14 | F12 (llista): pes 2, 50 % · F13 (llista): pes 2, 50 % |
 
-Nota del criteri = Σ nota de l'indicador × pes dins del criteri. Nota de la CE = Σ nota dels seus criteris × pes dins de la CE (CE1: 8/9/8; CE2: 10/7/8; CE3: 7/8/10; CE4: 6/5/8/6, sobre 25). Nota de la SA = Σ nota de cada CE × 25 %.
+- **Nota del criteri** = Σ (nota de l'indicador × pes) ÷ Σ pesos dels seus indicadors. Exemple en CE3.4: F7 fet (10), F8 fet (10), F9 no fet (0) → (10 × 2 + 10 × 3 + 0 × 1) ÷ 6 = 8,33. Si un indicador encara no s'ha avaluat, la nota provisional és la mitjana ponderada dels que ja ho estan.
+- **Nota de la CE** = Σ nota del criteri × el seu pes dins de la CE (CE1: 8/9/8; CE2: 10/7/8; CE3: 7/8/10; CE4: 6/5/8/6, sobre 25).
+- **Nota de la SA** = Σ nota de cada CE × 25 %.
 
 ## Recursos i materials
 
-- Canva (compte d'aula), Aules, formularis en línia, Kahoot.
-- Verificador de contrasenyes i quadre de paraules de l'A3.
-- Dossier del cas "Noa_Gamer", transcripció del xat de "Galaxy Clash" i casos de joc de rol (material fictici, elaborat pel professor).
-- Fitxa "semàfor de fonts", plantilla del dossier de l'A5, fitxes de bulos.
-- Targetes del protocol Para · Bloqueja · Guarda · Conta.
-- Bancs d'imatges amb llicència lliure (Wikimedia Commons, Pixabay, Unsplash).
-- Full de registre del temps de pantalla (A14).
+- Canva (versió gratuïta: només elements sense corona), Aules, eina web de dades, Codocente, formularis en línia, full de càlcul, Padlet (murs privats per enllaç, l'alumnat hi entra sense compte i signa amb el nom de l'esquadra).
+- Cerca avançada i cerca inversa d'imatges (Google Lens); Openverse i Wikimedia Commons; verificadors de fets (Maldita, Newtral, Verificat).
+- Benestar digital (Android) / Temps d'ús (iPhone).
+- Carnet d'agent, marcador de punts, cartells ACORD / DEPÉN / DESACORD i diplomes de graduació.
+- 3 objectes per a «Repara o tira?» (sense bateries inflades ni cables pelats).
+- Dossier de materials de la SA: fitxa del mòbil de Pau, enquesta, afirmacions i semàfor, «La fàbrica de bulos», publicacions de Píxel Notícies, escape room amb «La foto que parla», dossier de Noa_Gamer, perfil simulat, xat de Galaxy Clash, casos de rol, línia de decisió, bitlleta de sortida i full de registre (tot fictici).
+
+## Materials que cal crear en la web
+
+Cada pàgina de part ha de seguir el mateix format: **missió del dia** de cada sessió, **teoria curta** (com a màxim una pantalla, en targetes amb icona i desplegable per a ampliar), **repte interactiu** i **botó de l'activitat**. Tot en valencià. El contingut detallat de cada joc i fitxa és en el dossier de materials de la SA.
+
+**Comú a tota la unitat**
+- **Mapa de progrés** a l'índex: les 4 parts com a nivells d'un videojoc (Laboratori de dispositius, Unitat Caçabulos, Operació Noa, Missió Ciberaliats).
+- **Carnet d'agent** imprimible (A4 plegat): nom d'agent, esquadra, 12 caselles de missió, 7 segells, escala de rangs i espai «una cosa que canviaré».
+- **Marcador de l'Agència** projectable: punts per esquadra i comptador de classe amb l'objectiu comú.
+- **Qui és qui a l'Institut Píxel**: fitxa visual dels personatges (dibuixos o avatars, mai fotos de persones reals).
+- **Diploma de graduació** imprimible amb el rang.
+
+**Part 1 — Laboratori de dispositius** (la pàgina existix: cal retallar la teoria en targetes)
+- S1: guia «Radiografia» amb captures de on es mira cada dada en el sistema de l'aula; fitxa del mòbil de Pau (fitxa tècnica fictícia amb dades que cal buscar entre informació sobrera); fitxa de radiografia per a omplir; enllaç a la plantilla de Canva i pòster d'exemple.
+- S2: verificador de contrasenyes integrat en la secció (en lloc de l'enllaç extern); els dos mètodes en passos; targetes de «Repara o tira?»; qüestionari de 10 preguntes en Codocente (fora de la pàgina); comprovador de memòria de la contrasenya.
+- S3: eina web de dades anònimes amb mitjanes i gràfics; llista d'enllaços per tema.
+
+**Part 2 — Unitat Caçabulos** (pàgina buida)
+- S4: semàfor de fonts interactiu (5 preguntes amb colors i icones); els 3 trucs de cerca amb un mini-exercici cadascun; guia de la cerca inversa d'imatges; les 3 afirmacions de Píxel Notícies en format de publicació; botó a la plantilla del dossier.
+- S5: **joc «La fàbrica de bulos»** (pàgina interactiva pròpia: 7 escenes, comptadors de seguidors i sospita, retroacció de l'Ombra i de l'Agència, 6 tècniques desbloquejables, fase «Desmunta» i pantalla final); les 4 publicacions de Píxel Notícies per a desmuntar; fitxa de senyals i tècniques.
+- S6: guia del story (requisits, com copiar l'atribució en Openverse i Wikimedia Commons, QR i animació en Canva); model d'atribució; botó al Padlet i normes dels *m'agrada* raonats.
+
+**Part 3 — Operació Noa** (pàgina buida)
+- S7: **escape room web** amb 5 portes bloquejades per codi i botó de pista; fitxer de **«La foto que parla»** (JPG amb metadades fictícies); **visor de metadades** dins de la pàgina, que llegix la foto en el navegador sense pujar-la enlloc i mostra autor, data, mòbil i ubicació amb enllaç al mapa.
+- S8: dossier de Noa_Gamer amb les pistes en format de captures falses; instruccions del tauler de Padlet; plantilla d'informe (normal i bàsica).
+- S9: qüestionari en Codocente; **perfil simulat de Noa** amb interruptors (públic/privat, ubicació, etiquetes, missatges, àlies i avatar) i vista «com et veu un desconegut»; eina **«Neteja la foto»** (genera una còpia sense metadades) i guia alternativa amb les propietats del fitxer; presentació de l'A14 amb on es troba Benestar digital / Temps d'ús i el full de registre descarregable.
+
+**Part 4 — Missió Ciberaliats** (pàgina buida)
+- S10: **xat simulat de Galaxy Clash** (missatges que apareixen un a un, bandera de trampa, menú de silenciar/bloquejar/reportar en cada nom, enllaç trampa, oferta amb compte enrere i revisió final amb «què faries?»); **Centre d'ajuda** del joc; fitxa de la plataforma.
+- S11: targetes del protocol Para · Bloqueja · Guarda · Conta; els 3 casos del joc de rol amb frases per al nivell bàsic; pauta d'observació; les 6 afirmacions de la línia de decisió per a projectar; **bitlleta de sortida** de 5 dilemes amb nota final.
+- S12: plantilla del full de càlcul del registre amb guia del gràfic; plantilla del pla de 3 mesures amb banc d'idees; plantilla del cartell i banc de frases; diana d'autoavaluació.

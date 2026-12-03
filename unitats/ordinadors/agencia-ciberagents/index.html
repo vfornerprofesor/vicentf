@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <style>
+        /* Pantalla de carrega: evita el flaix de contingut sense estils
+           mentre header.html (que porta tot el CSS/JS propi) encara no ha
+           arribat. Colors en literal, no variables de general.css: eixe
+           fitxer encara no ha carregat en este punt. */
+        #loading {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #6d5fb3;
+            transition: opacity .3s ease;
+        }
+        #loading.vf-loading-hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+        #loading .vf-spinner {
+            width: 48px;
+            height: 48px;
+            border: 5px solid rgba(255, 255, 255, .35);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: vf-spin .8s linear infinite;
+        }
+
+        @keyframes vf-spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+    <base href="../../../">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agència de Ciberagents</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <link rel="stylesheet" href="unitats/ordinadors/agencia-ciberagents/agencia.css">
+
+    <div id="header"></div>
+    <script>$('#header').load('header.html');</script>
+
+</head>
+
+<body>
+    <div id="loading">
+        <div class="vf-spinner"></div>
+    </div>
+    <script>
+        // Xarxa de seguretat independent de header.html: si per qualsevol
+        // motiu no arriba a carregar (CDN caiguda, error de xarxa...), no
+        // ens quedem amb l'espera infinita.
+        setTimeout(function () {
+            var l = document.getElementById('loading');
+            if (l) { l.style.display = 'none'; }
+        }, 5000);
+    </script>
+
+    <div id="menu"></div>
+    <script>$('#menu').load('menu.html');</script>
+    <div id="content">
+        <vf-title level="1" subtitle="La capa de joc comuna de «Digitalització saludable» i «El que publiques et defineix»">Agència de Ciberagents</vf-title>
+
+        <vf-content>
+            <vf-row>
+                <vf-col classes="col-md-3 col-12">
+                    <vf-img src="assets/unitats/ordinadors/agencia-ciberagents/agencia.svg" alt="Escut de l'Agència de Ciberagents" styles="max-width:180px"></vf-img>
+                </vf-col>
+                <vf-col classes="col-md-9 col-12">
+                    <vf-text>La classe és una *agència secreta* que forma ciberagents. Treballeu en *esquadres* de 4, cada sessió comença amb una *missió del dia* i, si la completeu, guanyeu *segells* per al vostre *carnet d'agent*. Amb els segells pugeu de rang: de becari/a a cap d'agència.</vf-text>
+                    <vf-text>Tots els casos passen a l'*Institut Píxel*, un institut inventat de la població inventada de Vila-sol. Cap personatge és real.</vf-text>
+                </vf-col>
+            </vf-row>
+        </vf-content>
+
+        <vf-title level="2">El material de l'agència</vf-title>
+        <vf-content>
+            <vf-row centered>
+                <vf-card link="unitats/ordinadors/agencia-ciberagents/carnet.html" img="assets/unitats/ordinadors/agencia-ciberagents/agencia.svg" contain>Carnet d'agent</vf-card>
+                <vf-card link="unitats/ordinadors/agencia-ciberagents/personatges.html" img="assets/unitats/ordinadors/agencia-ciberagents/noa.svg" contain>Qui és qui a l'Institut Píxel</vf-card>
+                <vf-card link="unitats/ordinadors/agencia-ciberagents/marcador.html" img="assets/unitats/ordinadors/agencia-ciberagents/galaxy-clash.svg" contain>Marcador de l'Agència</vf-card>
+                <vf-card link="unitats/ordinadors/agencia-ciberagents/diploma.html" img="assets/unitats/ordinadors/agencia-ciberagents/pixel-noticies.svg" contain>Diploma de graduació</vf-card>
+            </vf-row>
+        </vf-content>
+
+        <vf-title level="2">Com funciona</vf-title>
+        <vf-content>
+            <vf-concepts>
+                <vf-concept icon="fa-users" title="Esquadres">Equips de 4 (o 3) que no canvien en tota la unitat. Trieu un nom d'agència: *mai* noms reals.</vf-concept>
+                <vf-concept icon="fa-user-secret" title="Missió del dia">Dues línies al principi de cada sessió. Si la compliu, el professorat marca la casella del carnet.</vf-concept>
+                <vf-concept icon="fa-certificate" title="Segells">Es guanyen *completant* la missió, també amb la versió bàsica de l'activitat. No són una nota.</vf-concept>
+                <vf-concept icon="fa-star" title="Punts d'equip">+3 repte superat · +2 ajudar una altra esquadra (sense donar la solució) · +1 torns i rols · +1 missió complida. No compten en la nota.</vf-concept>
+                <vf-concept icon="fa-medal" title="Rangs">Becari/a (0-1 segells) → Agent (2-3) → Agent especial (4-6) → Cap d'agència (7).</vf-concept>
+                <vf-concept icon="fa-graduation-cap" title="Graduació">L'última sessió es compten els segells, es mira el comptador de classe i tothom rep el seu diploma.</vf-concept>
+            </vf-concepts>
+            <vf-callout type="consell">*Comptador de classe*: si la suma de punts de totes les esquadres arriba a l'objectiu (uns 150 punts), la classe tria un premi col·lectiu per a la graduació. Ajudar suma tant com córrer!</vf-callout>
+        </vf-content>
+
+        <vf-title level="2">Unitats de l'Agència</vf-title>
+        <vf-content>
+            <vf-btn classes="btn-short" link="unitats/ordinadors/digitalitzacio-saludable/index.html"><i class="fas fa-map" aria-hidden="true"></i> Digitalització saludable</vf-btn>
+            <vf-btn classes="btn-short" link="unitats/ordinadors/el-que-publiques-et-defineix/index.html"><i class="fas fa-film" aria-hidden="true"></i> El que publiques et defineix</vf-btn>
+        </vf-content>
+    </div>
+    <div id="footer"></div>
+    <script>$('#footer').load('footer.html');</script>
+
+</body>
+
+</html>

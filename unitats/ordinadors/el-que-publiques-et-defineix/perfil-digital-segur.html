@@ -40,8 +40,9 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>👤 Com crear un perfil digital segur i responsable</title>
+    <title>Perfil digital segur · El que publiques et defineix</title>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <link rel="stylesheet" href="unitats/ordinadors/agencia-ciberagents/agencia.css">
 
     <div id="header"></div>
     <script>$('#header').load('header.html');</script>
@@ -65,33 +66,96 @@
     <div id="menu"></div>
     <script>$('#menu').load('menu.html');</script>
     <div id="content">
-        <vf-title level="1">
-            👤 Com crear un perfil digital segur i responsable
-        </vf-title>
+        <vf-title level="1" subtitle="Tema del vídeo · Perfil digital segur">Com crear un perfil digital segur i responsable</vf-title>
 
+        <div class="center">
+            <vf-badge>1r ESO</vf-badge>
+            <vf-badge>Investigació (S3) · Guió (S4)</vf-badge>
+        </div>
 
-        <vf-title level="2">✅ Informació que ha d’aparèixer al vídeo</vf-title>
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/el-que-publiques-et-defineix/index.html"><i class="fas fa-map" aria-hidden="true"></i> Mapa de la unitat</vf-btn>
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/agencia-ciberagents/carnet.html?unitat=eqped"><i class="fas fa-id-card" aria-hidden="true"></i> El meu carnet d'agent</vf-btn>
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/agencia-ciberagents/personatges.html"><i class="fas fa-users" aria-hidden="true"></i> Qui és qui</vf-btn>
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/el-que-publiques-et-defineix/caixa-eines.html"><i class="fas fa-toolbox" aria-hidden="true"></i> Caixa d'eines del cineasta</vf-btn>
+
+        <div id="vf-index" levels="2,3"></div>
+
         <vf-content>
-<vf-text>Què és un perfil digital i com ens representa davant dels altres.</vf-text>
-<vf-text>Elements d’un perfil segur: nom d’usuari neutre, foto adequada, informació limitada.</vf-text>
-<vf-text>Configuració de privacitat: qui pot veure el teu contingut?</vf-text>
-<vf-text>Què compartir i què no (residència, escola, dades personals...).</vf-text>
-<vf-text>Bones pràctiques per construir una imatge digital positiva.</vf-text>
-        </vf-content>
-        <vf-title level="2">🔍 Tips per buscar informació</vf-title>
-        <vf-content>
-            <vf-text>Buscar “crear perfil seguro adolescentes” o “cómo tener redes sociales seguras”.</vf-text>
-
-            <vf-text>Fonts recomanades:
-                [Guia d'Instagram per a families i joves](https://about.instagram.com/safety)
-            </vf-text>
+            <vf-mission session="S3" title="El Club de robòtica necessita agents">El Club de robòtica del Píxel vol obrir un canal de vídeos. Configureu-lo perquè ensenye els robots… i res més.</vf-mission>
         </vf-content>
 
+        <vf-title level="2">El cas de l'Institut Píxel</vf-title>
+        <vf-content>
+            <vf-text>El *Club de robòtica del Píxel* vol obrir un canal per a penjar els vídeos dels seus robots. Us demanen ajuda per a configurar-lo: nom, imatge, bio i privacitat.</vf-text>
+            <vf-post author="Club de robòtica" handle="esborrany del canal (encara sense publicar)" initials="🤖" label="Cas" photo="Pantalla de «Crea el teu canal»: Nom · Imatge de perfil · Bio · Configuració">Ens ajudeu a triar? Volem que la gent veja els robots, però no volem problemes 🙏</vf-post>
+        </vf-content>
+
+        <vf-title level="2">Minijoc de comprovació</vf-title>
+        <vf-content>
+            <vf-text>4 preguntes sobre el cas. Després de cada resposta veureu per què cada opció és (o no és) correcta. No compta en la nota: és per a comprovar que ho teniu clar abans d'investigar.</vf-text>
+            <vf-quiz title="Perfil digital segur: comprova-ho" scale="0" final="Ja teniu el cas al cap. Ara, a investigar: obriu la fitxa de fonts i busqueu dades per al vostre vídeo.">
+                <vf-q>Quin nom de canal?
+                    <vf-opt explain="Diu curs, centre i ciutat.">@robotica_1rB_InstitutPixel_Valencia</vf-opt>
+                    <vf-opt correct explain="Identifica el club sense dades.">@PixelBots</vf-opt>
+                    <vf-opt explain="Noms i any de naixement.">@MarcIJanaRobotica2013</vf-opt>
+                </vf-q>
+                <vf-q>Quina imatge de perfil?
+                    <vf-opt explain="Cares i centre identificables.">Foto de tots els membres amb la dessuadora del centre.</vf-opt>
+                    <vf-opt correct explain="Representa el club sense mostrar ningú.">El logotip d'un robot dibuixat pel club.</vf-opt>
+                    <vf-opt explain="Localitza on són.">Foto de la porta de l'aula amb el número.</vf-opt>
+                </vf-q>
+                <vf-q>Quina bio?
+                    <vf-opt explain="Horari i lloc.">«Som 5 alumnes de 1r B. Ens trobem dimarts a les 16 h a l'aula 12.»</vf-opt>
+                    <vf-opt correct explain="Diu què aporta, no on són.">«Construïm robots i ensenyem com fer-los 🤖»</vf-opt>
+                    <vf-opt explain="Telèfon.">«Escriviu-nos al 6XX XXX XXX»</vf-opt>
+                </vf-q>
+                <vf-q>Quina configuració?
+                    <vf-opt explain="Qualsevol pot escriure qualsevol cosa en el canal.">Comentaris oberts a tothom i missatges de qualsevol persona.</vf-opt>
+                    <vf-opt correct explain="Controlen què apareix en el seu canal.">Comentaris revisats abans de publicar-se i missatges només de comptes aprovats.</vf-opt>
+                </vf-q>
+
+            </vf-quiz>
+        </vf-content>
+
+        <vf-title level="2">Exemple de guió en 3 línies</vf-title>
+        <vf-content>
+            <vf-text>Este és el punt de partida de la *sessió 4*. El vostre vídeo durarà 2-3 minuts (1 minut ≈ 130 paraules): l'ampliareu amb les vostres dades, amb el vostre estil i amb l'escena obligatòria *«Què diu de tu publicar o compartir això»*.</vf-text>
+            <vf-steps>
+            <vf-step title="Inici"><vf-quote>«Un canal segur ensenya el que tu tries, no on vius.»</vf-quote></vf-step>
+            <vf-step title="Desenvolupament"><vf-quote>«Àlies en compte de noms, un logotip en compte de cares, una bio que diu què fas i no on estàs.»</vf-quote></vf-step>
+            <vf-step title="Tancament"><vf-quote>«Abans de publicar, pregunta't: què sap de mi qui no em coneix?»</vf-quote></vf-step>
+            </vf-steps>
+        </vf-content>
+
+        <vf-title level="2">Informació que ha d'aparéixer al vídeo</vf-title>
+        <vf-content>
+            <vf-list>
+            <li>Què és un perfil digital i com ens representa davant dels altres.</li>
+            <li>Elements d'un perfil segur: nom d'usuari neutre, foto adequada, informació limitada.</li>
+            <li>Configuració de privacitat: qui pot veure el teu contingut?</li>
+            <li>Què compartir i què no (residència, escola, dades personals…).</li>
+            <li>Bones pràctiques per a construir una imatge digital positiva.</li>
+                <li>Una escena que explique *què diu de tu* publicar o compartir allò del tema (la petjada que deixa).</li>
+            </vf-list>
+        </vf-content>
+
+        <vf-title level="2">Consells de cerca i fonts recomanades</vf-title>
+        <vf-content>
+            <vf-text>Busqueu, per exemple: <code>crear perfil seguro adolescentes</code> o <code>cómo tener redes sociales seguras</code>.</vf-text>
+            <vf-text>Recordeu els trucs de l'Agència: *"cometes"* per a una frase exacta, *site:* per a buscar dins d'una web (per exemple <code>perfil segur site:is4k.es</code>) i el filtre d'eines per *data*.</vf-text>
+            <vf-text>Fonts recomanades:</vf-text>
+            <vf-list>
+            <li>[Centre de seguretat d'Instagram (guia per a famílies i joves)](https://about.instagram.com/safety)</li>
+            <li>[Internet Segura for Kids (IS4K): privacitat](https://www.is4k.es/necesitas-saber/privacidad)</li>
+            <li>[Pantallas Amigas](https://www.pantallasamigas.net/)</li>
+            </vf-list>
+            <vf-callout type="recorda">Per a cada font apunteu en la *fitxa de fonts*: nom, enllaç, qui l'escriu, data, una dada amb paraules vostres i una segona font que la confirme.</vf-callout>
+            <vf-btn classes="btn-short" link="unitats/ordinadors/el-que-publiques-et-defineix/fase-1-investigacio.html#fitxa-de-fonts"><i class="fas fa-clipboard-list" aria-hidden="true"></i> Fitxa de fonts (sessió 3)</vf-btn>
+            <vf-btn classes="btn-short" inverse link="unitats/ordinadors/el-que-publiques-et-defineix/fase-2-preproduccio.html"><i class="fas fa-pen-nib" aria-hidden="true"></i> Següent: del cas al guió</vf-btn>
+        </vf-content>
     </div>
     <div id="footer"></div>
     <script>$('#footer').load('footer.html');</script>
-    </div>
-
 
 </body>
 

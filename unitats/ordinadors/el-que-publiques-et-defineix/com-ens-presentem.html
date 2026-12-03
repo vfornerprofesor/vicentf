@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <style>
+        /* Pantalla de carrega: evita el flaix de contingut sense estils
+           mentre header.html (que porta tot el CSS/JS propi) encara no ha
+           arribat. Colors en literal, no variables de general.css: eixe
+           fitxer encara no ha carregat en este punt. */
+        #loading {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #6d5fb3;
+            transition: opacity .3s ease;
+        }
+        #loading.vf-loading-hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+        #loading .vf-spinner {
+            width: 48px;
+            height: 48px;
+            border: 5px solid rgba(255, 255, 255, .35);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: vf-spin .8s linear infinite;
+        }
+
+        @keyframes vf-spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+    <base href="../../../">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Com ens presentem? · El que publiques et defineix</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <link rel="stylesheet" href="unitats/ordinadors/agencia-ciberagents/agencia.css">
+
+    <div id="header"></div>
+    <script>$('#header').load('header.html');</script>
+
+</head>
+
+<body>
+    <div id="loading">
+        <div class="vf-spinner"></div>
+    </div>
+    <script>
+        // Xarxa de seguretat independent de header.html: si per qualsevol
+        // motiu no arriba a carregar (CDN caiguda, error de xarxa...), no
+        // ens quedem amb l'espera infinita.
+        setTimeout(function () {
+            var l = document.getElementById('loading');
+            if (l) { l.style.display = 'none'; }
+        }, 5000);
+    </script>
+
+    <div id="menu"></div>
+    <script>$('#menu').load('menu.html');</script>
+    <div id="content">
+        <vf-title level="1" subtitle="Nivell 2 · Preproducció · Sessió 6">Com ens presentem?</vf-title>
+
+        <vf-mission session="S6" title="El canal també parla de vosaltres">El vostre canal també parla de vosaltres. Decidiu què mostreu… i què no.</vf-mission>
+
+        <div id="vf-index" levels="2"></div>
+
+        <vf-title level="2">1. Tres creadors del Píxel</vf-title>
+        <vf-content>
+            <vf-text>En parelles, 15 minuts. Tres alumnes de l'Institut Píxel tenen canal de vídeos, però cadascun es presenta d'una manera diferent.</vf-text>
+            <vf-row>
+                <vf-col classes="col-lg-4 col-md-6 col-12">
+                    <vf-post author="@LaCuinaDeLaJana" handle="Jana Ribes Soler · 1.800 subscriptors" initials="🍳" network="VidaClip" label="Creadora 1" photo="Vídeo gravat a la cuina de casa. Per la finestra es veu el carrer i el rètol d'un forn">Receptes fàcils per a després de classe! Hui: creps de xocolata 🥞</vf-post>
+                </vf-col>
+                <vf-col classes="col-lg-4 col-md-6 col-12">
+                    <vf-post author="@VeuDeDrac" handle="3.100 subscriptors" initials="🐲" network="VidaClip" label="Creador 2" photo="Captures de pantalla i dibuixos. Només se sent una veu; mai es veu cap cara">Trucs de dibuix digital amb la veu del drac 🐉✏️</vf-post>
+                </vf-col>
+                <vf-col classes="col-lg-4 col-md-6 col-12">
+                    <vf-post author="@ElTeoExplica" handle="Teo · 2.400 subscriptors" initials="T" network="VidaClip" label="Creador 3" photo="El Teo parla a càmera davant d'una paret llisa, sense uniforme">Explique ciència en 60 segons. Hui: per què el cel és blau? 🔬</vf-post>
+                </vf-col>
+            </vf-row>
+            <table class="table table-bordered ag-fitxa">
+                <thead><tr><th>Creador</th><th>Quina imatge dona?</th><th>Quines dades exposa?</th><th>Què guanya?</th><th>Què perd?</th></tr></thead>
+                <tbody>
+                    <tr><td>@LaCuinaDeLaJana</td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>@VeuDeDrac</td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>@ElTeoExplica</td><td></td><td></td><td></td><td></td></tr>
+                </tbody>
+            </table>
+            <vf-text>Quina s'assembla més al que voleu fer vosaltres?</vf-text>
+            <vf-details summary="Conclusió (després de la posada en comú)">
+                <vf-quote>Es pot ser proper sense exposar-se: decidim què mostrem.</vf-quote>
+            </vf-details>
+        </vf-content>
+
+        <vf-title level="2">2. Com apareixerem en el vídeo?</vf-title>
+        <vf-content>
+            <vf-text>En grup, decidiu com us presentareu i anoteu-ho en la *capçalera del guió*:</vf-text>
+            <vf-concepts>
+                <vf-concept icon="fa-smile" title="Cara">Proper i de confiança. Compte amb el fons, la roba i el nom.</vf-concept>
+                <vf-concept icon="fa-microphone" title="Només veu">Misteriós i creatiu. Cal que les imatges ho expliquen tot.</vf-concept>
+                <vf-concept icon="fa-at" title="Àlies">Un nom inventat per al grup o per a cadascú, sense cognoms ni anys.</vf-concept>
+                <vf-concept icon="fa-robot" title="Avatar o dibuix">Una figura que us representa sense mostrar-vos.</vf-concept>
+            </vf-concepts>
+            <vf-list>
+                <li>Com ens presentem: ☐ Cara ☐ Només veu ☐ Àlies ☐ Avatar o dibuix ☐ Altres ______</li>
+                <li>Per què: ______</li>
+                <li>Quina imatge volem que s'enduga l'espectador: ______</li>
+            </vf-list>
+        </vf-content>
+
+        <vf-title level="2">3. El canal del grup</vf-title>
+        <vf-content>
+            <vf-text>Nom (àlies de grup), avatar o logotip, bio de dues línies i configuració. Ha de transmetre la imatge que voleu donar *sense cap dada personal*. Esta targeta serà l'*acreditació* de la gala.</vf-text>
+        </vf-content>
+
+        <div id="eq-canal" data-mode="editor"></div>
+
+        <vf-content>
+        <div class="ag-nivells">
+            <div class="ag-nivell ag-nivell-basic"><span class="ag-nivell-tag">Nivell bàsic</span><vf-text>Trieu entre les opcions suggerides (noms, avatars, bio «T'expliquem en 3 minuts…»).</vf-text></div>
+            <div class="ag-nivell ag-nivell-estandard"><span class="ag-nivell-tag">Nivell estàndard</span><vf-text>Canal complet: nom, avatar, bio i configuració coherents amb la imatge que voleu donar.</vf-text></div>
+            <div class="ag-nivell ag-nivell-ampliacio"><span class="ag-nivell-tag">Ampliació</span><vf-text>Penseu en un creador real que seguiu: com es presenta i què no mostra? Escriviu tres normes de comentaris del canal.</vf-text></div>
+        </div>
+            <vf-text>Després: *joc de targetes CC* i recerca de recursos.</vf-text>
+            <vf-btn classes="btn-short" link="unitats/ordinadors/el-que-publiques-et-defineix/targetes-cc.html"><i class="fab fa-creative-commons" aria-hidden="true"></i> Targetes CC</vf-btn>
+            <vf-btn classes="btn-short" inverse link="unitats/ordinadors/el-que-publiques-et-defineix/fase-2-preproduccio.html"><i class="fas fa-arrow-left" aria-hidden="true"></i> Tornar a la Preproducció</vf-btn>
+        </vf-content>
+    </div>
+    <div id="footer"></div>
+    <script>$('#footer').load('footer.html');</script>
+    <script src="unitats/ordinadors/el-que-publiques-et-defineix/jocs/comu.js"></script>
+    <script src="unitats/ordinadors/el-que-publiques-et-defineix/jocs/canal.js"></script>
+</body>
+
+</html>

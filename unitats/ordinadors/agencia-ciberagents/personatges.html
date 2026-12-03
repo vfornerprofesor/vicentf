@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <style>
+        /* Pantalla de carrega: evita el flaix de contingut sense estils
+           mentre header.html (que porta tot el CSS/JS propi) encara no ha
+           arribat. Colors en literal, no variables de general.css: eixe
+           fitxer encara no ha carregat en este punt. */
+        #loading {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #6d5fb3;
+            transition: opacity .3s ease;
+        }
+        #loading.vf-loading-hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+        #loading .vf-spinner {
+            width: 48px;
+            height: 48px;
+            border: 5px solid rgba(255, 255, 255, .35);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: vf-spin .8s linear infinite;
+        }
+
+        @keyframes vf-spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+    <base href="../../../">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qui és qui a l'Institut Píxel</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <link rel="stylesheet" href="unitats/ordinadors/agencia-ciberagents/agencia.css">
+
+    <div id="header"></div>
+    <script>$('#header').load('header.html');</script>
+
+</head>
+
+<body>
+    <div id="loading">
+        <div class="vf-spinner"></div>
+    </div>
+    <script>
+        // Xarxa de seguretat independent de header.html: si per qualsevol
+        // motiu no arriba a carregar (CDN caiguda, error de xarxa...), no
+        // ens quedem amb l'espera infinita.
+        setTimeout(function () {
+            var l = document.getElementById('loading');
+            if (l) { l.style.display = 'none'; }
+        }, 5000);
+    </script>
+
+    <div id="menu"></div>
+    <script>$('#menu').load('menu.html');</script>
+    <div id="content">
+        <vf-title level="1" subtitle="Institut Píxel · Vila-sol (tot és inventat)">Qui és qui a l'Institut Píxel</vf-title>
+
+        <vf-content>
+            <vf-text>Aquests personatges tornen sessió rere sessió. Són dibuixos inventats: cap és una persona real i cap foto és de ningú de veritat.</vf-text>
+        </vf-content>
+
+        <div class="ag-cast">
+            <article class="ag-person">
+                <img src="assets/unitats/ordinadors/agencia-ciberagents/pau.svg" alt="Dibuix de Pau">
+                <h3>Pau</h3>
+                <p class="ag-role">Alumne de 1r ESO</p>
+                <p>S'acaba de comprar el mòbil Fenix X12 i li han entrat al compte de Galaxy Clash: la seua contrasenya era «pau2013».</p>
+                <p class="ag-where"><i class="fas fa-map-pin" aria-hidden="true"></i> Digitalització saludable: S1, S2 (i com a Pixel_Pau en el xat de S10). El que publiques: publica fotos amb dades sense adonar-se'n.</p>
+            </article>
+            <article class="ag-person">
+                <img src="assets/unitats/ordinadors/agencia-ciberagents/mar.svg" alt="Dibuix de Mar">
+                <h3>Mar</h3>
+                <p class="ag-role">La <em>influencer</em> de l'institut</p>
+                <p>Fa moltes stories i té molts seguidors. Vol usar imatges d'Internet, però no sap si pot.</p>
+                <p class="ag-where"><i class="fas fa-map-pin" aria-hidden="true"></i> Digitalització saludable: S6. El que publiques: petjada activa i passiva.</p>
+            </article>
+            <article class="ag-person">
+                <img src="assets/unitats/ordinadors/agencia-ciberagents/laia.svg" alt="Dibuix de Laia">
+                <h3>Laia</h3>
+                <p class="ag-role">Alumna de 1r B</p>
+                <p>Algú ha fet un sticker burlesc amb ella i corre pel grup de classe.</p>
+                <p class="ag-where"><i class="fas fa-map-pin" aria-hidden="true"></i> Digitalització saludable: S11. El que publiques: vol obrir un perfil i demana ajuda.</p>
+            </article>
+            <article class="ag-person">
+                <img src="assets/unitats/ordinadors/agencia-ciberagents/noa.svg" alt="Dibuix de Noa_Gamer">
+                <h3>Noa_Gamer</h3>
+                <p class="ag-role">13 anys, ho comparteix tot</p>
+                <p>Juga a bàsquet i a Galaxy Clash. Té un gos, el Bruno. Publica tant que qualsevol pot saber on és.</p>
+                <p class="ag-where"><i class="fas fa-map-pin" aria-hidden="true"></i> Digitalització saludable: S7, S8 i S9 (Operació Noa).</p>
+            </article>
+            <article class="ag-person">
+                <img src="assets/unitats/ordinadors/agencia-ciberagents/vega.svg" alt="Dibuix de Vega_Z">
+                <h3>Vega_Z</h3>
+                <p class="ag-role">Alumna nova</p>
+                <p>Acaba d'arribar a l'Institut Píxel i juga la seua primera partida de Galaxy Clash.</p>
+                <p class="ag-where"><i class="fas fa-map-pin" aria-hidden="true"></i> Digitalització saludable: S10.</p>
+            </article>
+            <article class="ag-person">
+                <img src="assets/unitats/ordinadors/agencia-ciberagents/ombra.svg" alt="Dibuix de L'Ombra">
+                <h3>L'Ombra</h3>
+                <p class="ag-role">Porta Píxel Notícies</p>
+                <p>Ningú sap qui és. Busca clics, no la veritat.</p>
+                <p class="ag-where"><i class="fas fa-map-pin" aria-hidden="true"></i> Digitalització saludable: S4, S5 (La fàbrica de bulos).</p>
+            </article>
+            <article class="ag-person">
+                <img src="assets/unitats/ordinadors/agencia-ciberagents/pixel-noticies.svg" alt="Dibuix de Píxel Notícies">
+                <h3>Píxel Notícies</h3>
+                <p class="ag-role">@pixel_noticies</p>
+                <p>El compte de «notícies» de l'institut… que publica bulos.</p>
+                <p class="ag-where"><i class="fas fa-map-pin" aria-hidden="true"></i> Digitalització saludable: S4-S6. El que publiques: estació 1.</p>
+            </article>
+            <article class="ag-person">
+                <img src="assets/unitats/ordinadors/agencia-ciberagents/galaxy-clash.svg" alt="Dibuix de Galaxy Clash">
+                <h3>Galaxy Clash</h3>
+                <p class="ag-role">El videojoc de moda (PEGI 12)</p>
+                <p>Joc en línia amb xat de text i de veu. Hi ha de tot: bons companys i algunes trampes.</p>
+                <p class="ag-where"><i class="fas fa-map-pin" aria-hidden="true"></i> Digitalització saludable: S2, S10, S11.</p>
+            </article>
+            <article class="ag-person">
+                <span class="ag-person-ico" aria-hidden="true">🍳</span>
+                <h3>@LaCuinaDeLaJana</h3>
+                <p class="ag-role">Creadora de vídeos · 1.800 subscriptors</p>
+                <p>Jana fa receptes fàcils per a després de classe en el seu canal de VidaClip. Grava a la cuina de casa i es presenta amb la cara i el nom complet.</p>
+                <p class="ag-where"><i class="fas fa-map-pin" aria-hidden="true"></i> El que publiques: S6 (Com ens presentem?).</p>
+            </article>
+            <article class="ag-person">
+                <span class="ag-person-ico" aria-hidden="true">🐲</span>
+                <h3>@VeuDeDrac</h3>
+                <p class="ag-role">Creador de vídeos · 3.100 subscriptors</p>
+                <p>Ensenya trucs de dibuix digital amb captures de pantalla i dibuixos. Només se sent la seua veu i té un avatar de drac: mai es veu cap cara.</p>
+                <p class="ag-where"><i class="fas fa-map-pin" aria-hidden="true"></i> El que publiques: S6 (Com ens presentem?).</p>
+            </article>
+            <article class="ag-person">
+                <span class="ag-person-ico" aria-hidden="true">🔬</span>
+                <h3>@ElTeoExplica</h3>
+                <p class="ag-role">Creador de vídeos · 2.400 subscriptors</p>
+                <p>El Teo explica ciència en 60 segons. Parla a càmera davant d'una paret llisa, sense uniforme, i només usa l'àlies, sense cognoms.</p>
+                <p class="ag-where"><i class="fas fa-map-pin" aria-hidden="true"></i> El que publiques: S6 (Com ens presentem?).</p>
+            </article>
+            <article class="ag-person">
+                <span class="ag-person-ico" aria-hidden="true">🤖</span>
+                <h3>Club de robòtica</h3>
+                <p class="ag-role">Club de l'Institut Píxel</p>
+                <p>Construeixen robots i volen obrir un canal per a penjar-ne els vídeos. Demanen ajuda per a triar el nom, la imatge, la bio i la privacitat.</p>
+                <p class="ag-where"><i class="fas fa-map-pin" aria-hidden="true"></i> El que publiques: S3 (Perfil digital segur).</p>
+            </article>
+        </div>
+
+        <vf-content>
+            <vf-btn classes="btn-short" inverse link="unitats/ordinadors/agencia-ciberagents/index.html"><i class="fas fa-arrow-left" aria-hidden="true"></i> Tornar a l'Agència</vf-btn>
+        </vf-content>
+    </div>
+    <div id="footer"></div>
+    <script>$('#footer').load('footer.html');</script>
+
+</body>
+
+</html>

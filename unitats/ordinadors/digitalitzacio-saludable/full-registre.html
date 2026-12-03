@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <style>
+        /* Pantalla de carrega: evita el flaix de contingut sense estils
+           mentre header.html (que porta tot el CSS/JS propi) encara no ha
+           arribat. Colors en literal, no variables de general.css: eixe
+           fitxer encara no ha carregat en este punt. */
+        #loading {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #6d5fb3;
+            transition: opacity .3s ease;
+        }
+        #loading.vf-loading-hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+        #loading .vf-spinner {
+            width: 48px;
+            height: 48px;
+            border: 5px solid rgba(255, 255, 255, .35);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: vf-spin .8s linear infinite;
+        }
+
+        @keyframes vf-spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+    <base href="../../../">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full de registre</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <link rel="stylesheet" href="unitats/ordinadors/agencia-ciberagents/agencia.css">
+
+    <div id="header"></div>
+    <script>$('#header').load('header.html');</script>
+
+</head>
+
+<body class="ag-printable">
+    <div id="loading">
+        <div class="vf-spinner"></div>
+    </div>
+    <script>
+        // Xarxa de seguretat independent de header.html: si per qualsevol
+        // motiu no arriba a carregar (CDN caiguda, error de xarxa...), no
+        // ens quedem amb l'espera infinita.
+        setTimeout(function () {
+            var l = document.getElementById('loading');
+            if (l) { l.style.display = 'none'; }
+        }, 5000);
+    </script>
+
+    <div id="menu"></div>
+    <script>$('#menu').load('menu.html');</script>
+    <div id="content">
+        <vf-title level="1" subtitle="Activitat 14 · Repte de desconnexió (5 dies)">Full de registre</vf-title>
+        <div class="center ag-noprint">
+            <vf-btn classes="btn-short" onclick="window.print()"><i class="fas fa-print" aria-hidden="true"></i> Imprimeix</vf-btn>
+            <vf-btn classes="btn-short" inverse link="unitats/ordinadors/digitalitzacio-saludable/3-identitat-digital.html">Tornar a Operació Noa</vf-btn>
+        </div>
+        <vf-content>
+            <h3 class="ag-print-only">Full de registre · Repte de desconnexió</h3>
+            <vf-text>Nom d'agent: ______________________ &nbsp; Dies del registre: del ________ al ________</vf-text>
+            <vf-callout type="recorda">Aquest full és *teu*. El professorat només comprova que està complet, no jutja quant uses el mòbil. Si no vols compartir alguna cosa, no cal que l'escrigues.</vf-callout>
+            <vf-text>Cada nit mira quant has usat el mòbil i apunta-ho. Com et sents: de l'1 (fatal) al 5 (molt bé). Si l'app només dona el total del dia, escriu-lo en «Total» i deixa les franges en blanc.</vf-text>
+            <div class="table-responsive">
+            <table class="table table-bordered ag-fitxa ag-registre">
+                <thead><tr><th>Dia</th><th>Matí (h:min)</th><th>Vesprada (h:min)</th><th>Nit (h:min)</th><th>Total</th><th>Mòbil a l'habitació quan dorms?</th><th>Hora d'anar a dormir</th><th>Com em sent (1-5)</th><th>Notes</th></tr></thead>
+                <tbody>
+                    <tr><td>1</td><td></td><td></td><td></td><td></td><td>sí · no</td><td></td><td>1 · 2 · 3 · 4 · 5</td><td></td></tr>
+                    <tr><td>2</td><td></td><td></td><td></td><td></td><td>sí · no</td><td></td><td>1 · 2 · 3 · 4 · 5</td><td></td></tr>
+                    <tr><td>3</td><td></td><td></td><td></td><td></td><td>sí · no</td><td></td><td>1 · 2 · 3 · 4 · 5</td><td></td></tr>
+                    <tr><td>4</td><td></td><td></td><td></td><td></td><td>sí · no</td><td></td><td>1 · 2 · 3 · 4 · 5</td><td></td></tr>
+                    <tr><td>5</td><td></td><td></td><td></td><td></td><td>sí · no</td><td></td><td>1 · 2 · 3 · 4 · 5</td><td></td></tr>
+                </tbody>
+            </table>
+            </div>
+            <vf-text>*On ho mire?* Android: Configuració → Benestar digital i controls parentals · iPhone: Configuració → Temps d'ús → Veure tota l'activitat · Consola, tauleta o ordinador sense temps d'ús: apunta l'hora d'inici i de final · Sense dispositiu propi: registra qualsevol pantalla que uses.</vf-text>
+
+            <h4>Dia de repte: 2 hores sense pantalles</h4>
+            <table class="table table-bordered ag-fitxa">
+                <thead><tr><th>Pregunta</th><th>Resposta</th></tr></thead>
+                <tbody>
+                    <tr><td>Quin dia i a quina hora vas fer el repte?</td><td></td></tr>
+                    <tr><td>Què vas fer en lloc d'usar el mòbil?</td><td></td></tr>
+                    <tr><td>Què has notat (ganes de mirar-lo, avorriment, tranquil·litat…)?</td><td></td></tr>
+                    <tr><td>De l'1 al 5, com ha estat?</td><td></td></tr>
+                    <tr><td>Ho repetiries? Per què?</td><td></td></tr>
+                </tbody>
+            </table>
+        </vf-content>
+    </div>
+    <div id="footer"></div>
+    <script>$('#footer').load('footer.html');</script>
+
+</body>
+
+</html>

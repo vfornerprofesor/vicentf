@@ -1488,6 +1488,80 @@ async function copyToClipboard(text) {
     return ok;
 }
 
+/**
+ * Llig un text en veu alta amb la síntesi de veu del navegador (DUA:
+ * «botó d'escoltar» dels jocs i de les missions). Tria una veu catalana si
+ * n'hi ha; si no, una de castellana; si no, la que done el navegador.
+ * Torna false si el navegador no té síntesi de veu.
+ */
+function vfSpeak(text) {
+    if (!('speechSynthesis' in window) || !text) {
+        return false;
+    }
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ca-ES';
+    const voices = window.speechSynthesis.getVoices();
+    const voice = voices.find((v) => /^ca/i.test(v.lang)) || voices.find((v) => /^es/i.test(v.lang));
+    if (voice) {
+        u.voice = voice;
+    }
+    window.speechSynthesis.speak(u);
+    return true;
+}
+
+/**
+ * Crea un botó-icona d'«Escolta» (classe .vf-icon-btn) que llig en veu alta
+ * el text que torna getText() en el moment del clic. Si el navegador no té
+ * síntesi de veu, no crea res (torna null).
+ */
+function vfSpeakButton(getText, label) {
+    if (!('speechSynthesis' in window)) {
+        return null;
+    }
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.classList.add('vf-icon-btn', 'vf-speak-btn');
+    btn.setAttribute('aria-label', label || 'Escolta el text');
+    btn.title = label || 'Escolta el text';
+    btn.innerHTML = '<i class="fas fa-volume-up" aria-hidden="true"></i>';
+    btn.addEventListener('click', () => {
+        vfSpeak(typeof getText === 'function' ? getText() : getText);
+    });
+    return btn;
+}
+
+/**
+ * Magatzem de segells i missions de l'Agència de Ciberagents (vf-stamp,
+ * vf-levels i el carnet digital de unitats/ordinadors/agencia-ciberagents/).
+ * Es guarda en localStorage del navegador de l'alumne: res ix de l'ordinador.
+ */
+const VF_AGENCIA_KEY = 'vf-agencia-segells';
+
+function vfAgenciaGet() {
+    try {
+        return JSON.parse(localStorage.getItem(VF_AGENCIA_KEY)) || {};
+    } catch (e) {
+        return {};
+    }
+}
+
+function vfAgenciaSet(id, value) {
+    const data = vfAgenciaGet();
+    if (value) {
+        data[id] = true;
+    } else {
+        delete data[id];
+    }
+    try {
+        localStorage.setItem(VF_AGENCIA_KEY, JSON.stringify(data));
+    } catch (e) {
+        // Navegació privada o emmagatzematge ple: el segell es veu en
+        // aquesta pàgina però no es recordarà.
+    }
+    document.dispatchEvent(new CustomEvent('vf-agencia-change', { detail: { id: id, value: value } }));
+}
+
 ;/* ---- components/vf-element.js ---- */
 // Classe base comuna per als components vf-*. NOMES aporta la guarda que
 // evita renderitzar dues vegades el mateix element (vegeu
@@ -1709,6 +1783,199 @@ class VFCard extends VFElement {
 
 customElements.define('vf-card', VFCard);
 
+;/* ---- components/vf-classdata.js ---- */
+// vf-classdata: dades anònimes de la classe. S'introdueix una fitxa per
+// alumne (hores de son, hores de pantalla, mòbil a l'habitació) i calcula les
+// mitjanes i dibuixa gràfics de columnes i de sectors, descarregables en PNG.
+//
+//   <vf-classdata key="ds-dades"></vf-classdata>
+//
+// Atributs: key (nom per a desar les dades en el navegador), styles, classes.
+class VFClassdata extends VFElement {
+
+    render() {
+        this.storeKey = 'vf-classdata-' + (this.getAttribute('key') || 'classe');
+        try {
+            this.rows = JSON.parse(localStorage.getItem(this.storeKey)) || [];
+        } catch (e) {
+            this.rows = [];
+        }
+
+        const box = document.createElement('div');
+        box.classList.add('vf-classdata');
+        box.innerHTML =
+            '<form class="vf-cd-form" autocomplete="off" novalidate>' +
+            '<label>Hores que va dormir anit<input name="son" class="form-control" inputmode="decimal" placeholder="8,5"></label>' +
+            '<label>Hores de pantalla ahir fora de classe<input name="pantalla" class="form-control" inputmode="decimal" placeholder="3"></label>' +
+            '<label>Dorm amb el mòbil a l\'habitació?<select name="mobil" class="form-control"><option>Sí</option><option>No</option><option>No en té</option></select></label>' +
+            '<button type="submit" class="btn btn-primary">Afig la fitxa</button>' +
+            '</form>' +
+            '<p class="vf-cd-msg" aria-live="polite"></p>' +
+            '<div class="vf-cd-stats"></div>' +
+            '<div class="vf-cd-charts"></div>' +
+            '<details class="vf-cd-list"><summary></summary><ol></ol></details>' +
+            '<button type="button" class="btn btn-link vf-cd-clear">Esborra totes les dades</button>';
+
+        processClasses(box, this.getAttribute('classes'));
+        processStyles(box, this.getAttribute('styles'));
+        this.innerHTML = '';
+        this.appendChild(box);
+        this.box = box;
+
+        const form = box.querySelector('form');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const num = (v) => (v.trim() === '' ? NaN : Number(v.trim().replace(',', '.')));
+            const son = num(form.elements.son.value);
+            const pantalla = num(form.elements.pantalla.value);
+            const msg = box.querySelector('.vf-cd-msg');
+            if (!(son >= 0 && son <= 24 && pantalla >= 0 && pantalla <= 24)) {
+                msg.textContent = 'Escriu les dues quantitats d\'hores (entre 0 i 24).';
+                return;
+            }
+            msg.textContent = '';
+            this.rows.push({ son: son, pantalla: pantalla, mobil: form.elements.mobil.value });
+            form.reset();
+            form.elements.son.focus();
+            this.refresh();
+        });
+        box.querySelector('.vf-cd-clear').addEventListener('click', () => {
+            if (window.confirm('S\'esborraran totes les fitxes. Continuem?')) {
+                this.rows = [];
+                this.refresh();
+            }
+        });
+        this.refresh();
+    }
+
+    refresh() {
+        try {
+            localStorage.setItem(this.storeKey, JSON.stringify(this.rows));
+        } catch (e) {
+            // Sense emmagatzematge les dades duren fins que es tanca la pàgina.
+        }
+        const n = this.rows.length;
+        const stats = this.box.querySelector('.vf-cd-stats');
+        const charts = this.box.querySelector('.vf-cd-charts');
+        const list = this.box.querySelector('.vf-cd-list');
+        stats.innerHTML = '';
+        charts.innerHTML = '';
+        list.hidden = n === 0;
+        this.box.querySelector('.vf-cd-clear').hidden = n === 0;
+        if (!n) {
+            stats.textContent = 'Encara no hi ha cap fitxa. Afig-ne i els gràfics apareixeran sols.';
+            return;
+        }
+
+        const fmt = (v) => (Math.round(v * 10) / 10).toString().replace('.', ',');
+        const mean = (k) => this.rows.reduce((s, r) => s + r[k], 0) / n;
+        const son = fmt(mean('son'));
+        const pantalla = fmt(mean('pantalla'));
+        [['Fitxes', n], ['Mitjana de son', son + ' h'], ['Mitjana de pantalla', pantalla + ' h']].forEach((s) => {
+            const d = document.createElement('div');
+            d.innerHTML = '<strong>' + s[1] + '</strong><span>' + s[0] + '</span>';
+            stats.appendChild(d);
+        });
+
+        const count = (key) => {
+            const c = {};
+            this.rows.forEach((r) => {
+                const h = Math.round(r[key]);
+                c[h] = (c[h] || 0) + 1;
+            });
+            return Object.keys(c).map(Number).sort((a, b) => a - b).map((h) => [h + ' h', c[h]]);
+        };
+        const mobil = ['Sí', 'No', 'No en té'].map((o) => [o, this.rows.filter((r) => r.mobil === o).length]);
+
+        this.chart(charts, 'Hores de son (mitjana: ' + son + ' h)', count('son'), 'bars', 'son');
+        this.chart(charts, 'Hores de pantalla (mitjana: ' + pantalla + ' h)', count('pantalla'), 'bars', 'pantalla');
+        this.chart(charts, 'Mòbil a l\'habitació', mobil, 'pie', 'mobil');
+
+        list.querySelector('summary').textContent = 'Veure o corregir les ' + n + ' fitxes';
+        const ol = list.querySelector('ol');
+        ol.innerHTML = '';
+        this.rows.forEach((r, i) => {
+            const li = document.createElement('li');
+            li.textContent = 'Son ' + fmt(r.son) + ' h · Pantalla ' + fmt(r.pantalla) + ' h · Mòbil: ' + r.mobil + ' ';
+            const del = document.createElement('button');
+            del.type = 'button';
+            del.className = 'btn btn-link';
+            del.textContent = 'Esborra';
+            del.addEventListener('click', () => {
+                this.rows.splice(i, 1);
+                this.refresh();
+            });
+            li.appendChild(del);
+            ol.appendChild(li);
+        });
+    }
+
+    chart(parent, title, data, type, name) {
+        const css = getComputedStyle(document.documentElement);
+        const v = (n) => css.getPropertyValue(n).trim();
+        const colors = [v('--main-color'), v('--accent-color'), v('--accent-secondary')];
+        const canvas = document.createElement('canvas');
+        canvas.width = 640;
+        canvas.height = 420;
+        canvas.setAttribute('role', 'img');
+        canvas.setAttribute('aria-label', title + ': ' + data.map((d) => d[0] + ', ' + d[1]).join('; '));
+        const c = canvas.getContext('2d');
+        c.fillStyle = v('--white-color');
+        c.fillRect(0, 0, 640, 420);
+        c.fillStyle = v('--black-color');
+        c.textAlign = 'center';
+        c.font = 'bold 24px sans-serif';
+        c.fillText(title, 320, 36);
+        c.font = '18px sans-serif';
+        const total = data.reduce((s, d) => s + d[1], 0);
+
+        if (type === 'bars') {
+            const max = Math.max.apply(null, data.map((d) => d[1]));
+            const step = 580 / data.length;
+            data.forEach((d, i) => {
+                const h = 280 * d[1] / max;
+                const x = 30 + i * step;
+                c.fillStyle = colors[0];
+                c.fillRect(x + step * 0.15, 370 - h, step * 0.7, h);
+                c.fillStyle = v('--black-color');
+                c.fillText(d[1], x + step / 2, 362 - h);
+                c.fillText(d[0], x + step / 2, 394);
+            });
+            c.fillRect(30, 370, 580, 2);
+        } else {
+            let a = -Math.PI / 2;
+            data.forEach((d, i) => {
+                const b = a + 2 * Math.PI * d[1] / total;
+                c.fillStyle = colors[i];
+                if (d[1]) {
+                    c.beginPath();
+                    c.moveTo(210, 230);
+                    c.arc(210, 230, 150, a, b);
+                    c.fill();
+                }
+                a = b;
+                c.fillRect(400, 170 + i * 46, 24, 24);
+                c.fillStyle = v('--black-color');
+                c.textAlign = 'left';
+                c.fillText(d[0] + ': ' + d[1] + ' (' + Math.round(100 * d[1] / total) + ' %)', 434, 189 + i * 46);
+            });
+        }
+
+        const fig = document.createElement('figure');
+        const link = document.createElement('a');
+        link.className = 'btn btn-primary btn-short';
+        link.innerHTML = '<i class="fas fa-download" aria-hidden="true"></i> Descarrega el gràfic';
+        link.href = canvas.toDataURL('image/png');
+        link.download = 'grafic-' + name + '.png';
+        fig.appendChild(canvas);
+        fig.appendChild(link);
+        parent.appendChild(fig);
+    }
+
+}
+
+customElements.define('vf-classdata', VFClassdata);
+
 ;/* ---- components/vf-code.js ---- */
 class VFCode extends VFElement {
 
@@ -1830,6 +2097,80 @@ class VFCol extends VFElement {
 }
 customElements.define('vf-col', VFCol);
 
+;/* ---- components/vf-concept.js ---- */
+// vf-concepts / vf-concept: teoria curta en targetes amb icona.
+//
+//   <vf-concepts>
+//       <vf-concept icon="fa-microchip" title="Processador">
+//           El *cervell*: com de ràpid pensa.
+//           <vf-details summary="Vull saber-ne més">...</vf-details>
+//       </vf-concept>
+//   </vf-concepts>
+//
+// vf-concepts nomes posa la graella. vf-concept: icon (classe de
+// FontAwesome, per defecte fa-lightbulb), title, color (opcional: «verd»,
+// «groc», «roig», «blau» per a la vora superior), styles, classes. El
+// contingut passa pel mini-llenguatge (com vf-callout) i pot portar un
+// <vf-details> per a ampliar.
+class VFConcepts extends VFElement {
+    render() {
+        this.classList.add('vf-concepts');
+        processClasses(this, this.getAttribute('classes'));
+        processStyles(this, this.getAttribute('styles'));
+    }
+}
+
+class VFConcept extends VFElement {
+
+    render() {
+        const icon = this.getAttribute('icon') || 'fa-lightbulb';
+        const title = this.getAttribute('title') || '';
+        this.removeAttribute('title');
+        const color = this.getAttribute('color');
+
+        const html = processTextBoldAndLinks(this.innerHTML.trim());
+
+        const card = document.createElement('div');
+        card.classList.add('vf-concept');
+        if (color) {
+            card.classList.add('vf-concept-' + color);
+        }
+
+        const iconWrap = document.createElement('div');
+        iconWrap.classList.add('vf-concept-icon');
+        const i = document.createElement('i');
+        // Admet «fa-x» (s'hi afig «fas») o la classe completa «far fa-x».
+        icon.split(/\s+/).forEach((c) => i.classList.add(c));
+        if (!/\bfa[srb]\b/.test(icon)) {
+            i.classList.add('fas');
+        }
+        i.setAttribute('aria-hidden', 'true');
+        iconWrap.appendChild(i);
+
+        const t = document.createElement('p');
+        t.classList.add('vf-concept-title');
+        t.textContent = title;
+
+        const body = document.createElement('div');
+        body.classList.add('vf-concept-body');
+        body.innerHTML = html;
+
+        card.appendChild(iconWrap);
+        card.appendChild(t);
+        card.appendChild(body);
+
+        processClasses(card, this.getAttribute('classes'));
+        processStyles(card, this.getAttribute('styles'));
+
+        this.innerHTML = '';
+        this.appendChild(card);
+    }
+
+}
+
+customElements.define('vf-concepts', VFConcepts);
+customElements.define('vf-concept', VFConcept);
+
 ;/* ---- components/vf-content.js ---- */
 class VFContent extends VFElement {
     render() {
@@ -1901,6 +2242,486 @@ class VFDetails extends VFElement {
 
 customElements.define('vf-details', VFDetails);
 
+;/* ---- components/vf-diana.js ---- */
+// vf-diana: diana d'autoavaluació. Cada eix es puntua de 1 a 4 i es dibuixa
+// un gràfic de radar en SVG. Formativa: no es guarda enlloc.
+//
+//   <vf-diana axes="Participe|Cuide el que publique|Contraste el que llig|Respecte en línia"></vf-diana>
+//
+// Atributs: axes (obligatori, separats per «|»), max (per defecte 4),
+// styles, classes.
+class VFDiana extends VFElement {
+
+    render() {
+        const axes = (this.getAttribute('axes') || '').split('|').map((a) => a.trim()).filter((a) => a);
+        if (axes.length < 3) {
+            console.warn('vf-diana: l\'atribut "axes" necessita almenys 3 eixos');
+            return;
+        }
+        const max = parseInt(this.getAttribute('max'), 10) || 4;
+        const values = axes.map(() => 0);
+
+        const box = document.createElement('div');
+        box.classList.add('vf-diana');
+
+        const ns = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('viewBox', '-130 -130 260 260');
+        svg.setAttribute('role', 'img');
+        svg.setAttribute('aria-label', 'Diana d\'autoavaluació');
+        svg.classList.add('vf-diana-svg');
+        const R = 90;
+        const pt = (i, r) => {
+            const ang = -Math.PI / 2 + i * 2 * Math.PI / axes.length;
+            return [Math.cos(ang) * r, Math.sin(ang) * r];
+        };
+        for (let ring = 1; ring <= max; ring++) {
+            const c = document.createElementNS(ns, 'polygon');
+            c.setAttribute('points', axes.map((a, i) => pt(i, R * ring / max).join(',')).join(' '));
+            c.classList.add('vf-diana-ring');
+            svg.appendChild(c);
+        }
+        axes.forEach((a, i) => {
+            const l = document.createElementNS(ns, 'line');
+            const p = pt(i, R);
+            l.setAttribute('x1', 0);
+            l.setAttribute('y1', 0);
+            l.setAttribute('x2', p[0]);
+            l.setAttribute('y2', p[1]);
+            l.classList.add('vf-diana-axis');
+            svg.appendChild(l);
+            const tx = document.createElementNS(ns, 'text');
+            const q = pt(i, R + 22);
+            tx.setAttribute('x', q[0]);
+            tx.setAttribute('y', q[1]);
+            tx.setAttribute('text-anchor', Math.abs(q[0]) < 5 ? 'middle' : (q[0] > 0 ? 'start' : 'end'));
+            tx.setAttribute('dominant-baseline', 'middle');
+            tx.classList.add('vf-diana-text');
+            tx.textContent = (i + 1);
+            svg.appendChild(tx);
+        });
+        const shape = document.createElementNS(ns, 'polygon');
+        shape.classList.add('vf-diana-shape');
+        svg.appendChild(shape);
+
+        const draw = () => {
+            shape.setAttribute('points', values.map((v, i) => pt(i, R * v / max).join(',')).join(' '));
+        };
+
+        const list = document.createElement('div');
+        list.classList.add('vf-diana-list');
+        axes.forEach((a, i) => {
+            const row = document.createElement('div');
+            row.classList.add('vf-diana-row');
+            const name = document.createElement('span');
+            name.classList.add('vf-diana-name');
+            name.textContent = (i + 1) + '. ' + a;
+            const stars = document.createElement('span');
+            stars.classList.add('vf-diana-stars');
+            stars.setAttribute('role', 'radiogroup');
+            stars.setAttribute('aria-label', a);
+            for (let s = 1; s <= max; s++) {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.classList.add('vf-icon-btn');
+                b.setAttribute('role', 'radio');
+                b.setAttribute('aria-label', s + ' de ' + max);
+                b.innerHTML = '<i class="far fa-star" aria-hidden="true"></i>';
+                b.addEventListener('click', () => {
+                    values[i] = s;
+                    stars.querySelectorAll('button').forEach((x, k) => {
+                        x.innerHTML = '<i class="' + (k < s ? 'fas' : 'far') + ' fa-star" aria-hidden="true"></i>';
+                        x.setAttribute('aria-checked', k === s - 1 ? 'true' : 'false');
+                    });
+                    draw();
+                });
+                stars.appendChild(b);
+            }
+            row.append(name, stars);
+            list.appendChild(row);
+        });
+
+        box.append(svg, list);
+        draw();
+        processClasses(box, this.getAttribute('classes'));
+        processStyles(box, this.getAttribute('styles'));
+        this.innerHTML = '';
+        this.appendChild(box);
+    }
+
+}
+
+customElements.define('vf-diana', VFDiana);
+
+;/* ---- components/vf-exif.js ---- */
+// vf-exif: visor de metadades EXIF d'una foto JPG, i (amb l'atribut
+// `clean`) eina «Neteja la foto» que en genera una còpia sense metadades.
+// TOT passa dins del navegador: la foto no es puja a cap servidor.
+//
+//   <vf-exif sample="assets/.../bruno_al_parc.jpg" clean></vf-exif>
+//
+// Atributs: sample (foto d'exemple: afig un botó per a descarregar-la i un
+// altre per a obrir-la directament en el visor), clean (mostra l'eina de
+// neteja), styles, classes.
+class VFExif extends VFElement {
+
+    render() {
+        const sample = this.getAttribute('sample');
+        const withClean = this.hasAttribute('clean');
+
+        const box = document.createElement('div');
+        box.classList.add('vf-exif');
+
+        const head = document.createElement('div');
+        head.classList.add('vf-exif-head');
+        head.innerHTML = '<i class="fas fa-search-location" aria-hidden="true"></i> <span>Visor de metadades</span>'
+            + '<small><i class="fas fa-lock" aria-hidden="true"></i> La foto no ix del teu ordinador</small>';
+        box.appendChild(head);
+
+        const controls = document.createElement('div');
+        controls.classList.add('vf-exif-controls');
+
+        const fileLabel = document.createElement('label');
+        fileLabel.classList.add('btn', 'btn-primary', 'btn-short', 'vf-exif-file');
+        fileLabel.innerHTML = '<i class="fas fa-folder-open" aria-hidden="true"></i> Tria una foto';
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.accept = 'image/jpeg,image/*';
+        input.classList.add('vf-exif-input');
+        fileLabel.appendChild(input);
+        controls.appendChild(fileLabel);
+
+        if (sample) {
+            const dl = document.createElement('a');
+            dl.classList.add('btn', 'btn-primary', 'btn-primary-inverse', 'btn-short');
+            dl.href = sample;
+            dl.setAttribute('download', '');
+            dl.innerHTML = '<i class="fas fa-download" aria-hidden="true"></i> Descarrega la foto';
+            controls.appendChild(dl);
+
+            const direct = document.createElement('button');
+            direct.type = 'button';
+            direct.classList.add('btn', 'btn-primary', 'btn-primary-inverse', 'btn-short');
+            direct.innerHTML = '<i class="fas fa-bolt" aria-hidden="true"></i> Obri-la directament';
+            direct.addEventListener('click', () => {
+                fetch(sample)
+                    .then((r) => {
+                        if (!r.ok) {
+                            throw new Error(r.status);
+                        }
+                        return r.blob();
+                    })
+                    .then((b) => this.load(b, sample.split('/').pop()))
+                    .catch(() => this.showError('No s\'ha pogut obrir la foto d\'exemple.'));
+            });
+            controls.appendChild(direct);
+        }
+        box.appendChild(controls);
+
+        // Arrossegar i deixar anar damunt del visor.
+        box.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            box.classList.add('vf-exif-drag');
+        });
+        box.addEventListener('dragleave', () => box.classList.remove('vf-exif-drag'));
+        box.addEventListener('drop', (e) => {
+            e.preventDefault();
+            box.classList.remove('vf-exif-drag');
+            if (e.dataTransfer.files[0]) {
+                this.load(e.dataTransfer.files[0], e.dataTransfer.files[0].name);
+            }
+        });
+
+        input.addEventListener('change', () => {
+            if (input.files[0]) {
+                this.load(input.files[0], input.files[0].name);
+            }
+            input.value = '';
+        });
+
+        this.result = document.createElement('div');
+        this.result.classList.add('vf-exif-result');
+        this.result.setAttribute('aria-live', 'polite');
+        this.result.innerHTML = '<p class="vf-exif-hint">Tria una foto JPG (o arrossega-la ací) i mira què diu sense que ningú ho sàpia.</p>';
+        box.appendChild(this.result);
+
+        if (withClean) {
+            this.cleanBox = document.createElement('div');
+            this.cleanBox.classList.add('vf-exif-clean');
+            this.cleanBox.hidden = true;
+            box.appendChild(this.cleanBox);
+        }
+
+        processClasses(box, this.getAttribute('classes'));
+        processStyles(box, this.getAttribute('styles'));
+        this.innerHTML = '';
+        this.appendChild(box);
+    }
+
+    showError(msg) {
+        this.result.innerHTML = '';
+        const p = document.createElement('p');
+        p.classList.add('vf-exif-error');
+        p.innerHTML = '<i class="fas fa-exclamation-triangle" aria-hidden="true"></i> ';
+        p.appendChild(document.createTextNode(msg));
+        this.result.appendChild(p);
+    }
+
+    load(blob, name, isClean) {
+        blob.arrayBuffer().then((buf) => {
+            let tags = null;
+            let unsupported = false;
+            try {
+                tags = VFExif.parse(new DataView(buf));
+            } catch (e) {
+                unsupported = true;
+            }
+            this.show(blob, name, tags, unsupported, isClean);
+        });
+    }
+
+    show(blob, name, tags, unsupported, isClean) {
+        const url = URL.createObjectURL(blob);
+        this.result.innerHTML = '';
+
+        const wrap = document.createElement('div');
+        wrap.classList.add('vf-exif-grid');
+
+        const img = document.createElement('img');
+        img.src = url;
+        img.alt = 'Foto oberta en el visor: ' + name;
+        img.classList.add('vf-exif-thumb');
+        wrap.appendChild(img);
+
+        const data = document.createElement('div');
+        const fname = document.createElement('p');
+        fname.classList.add('vf-exif-name');
+        fname.innerHTML = '<i class="far fa-file-image" aria-hidden="true"></i> ';
+        fname.appendChild(document.createTextNode(name));
+        data.appendChild(fname);
+
+        const rows = tags ? VFExif.rows(tags) : [];
+        if (rows.length === 0) {
+            const ok = document.createElement('p');
+            ok.classList.add('vf-exif-empty');
+            ok.innerHTML = unsupported
+                ? '<i class="fas fa-question-circle" aria-hidden="true"></i> Aquest visor només llig fotos JPG. Prova amb una foto .jpg.'
+                : '<i class="fas fa-shield-alt" aria-hidden="true"></i> <strong>Aquesta foto no porta metadades. Bona feina!</strong>';
+            data.appendChild(ok);
+        } else {
+            const table = document.createElement('table');
+            table.classList.add('vf-exif-table');
+            rows.forEach((r) => {
+                const tr = document.createElement('tr');
+                const th = document.createElement('th');
+                th.innerHTML = '<i class="fas ' + r.icon + '" aria-hidden="true"></i> ';
+                th.appendChild(document.createTextNode(r.label));
+                const td = document.createElement('td');
+                td.textContent = r.value;
+                if (r.map) {
+                    const a = document.createElement('a');
+                    a.href = r.map;
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
+                    a.classList.add('btn', 'btn-primary', 'btn-short', 'vf-exif-map');
+                    a.innerHTML = '<i class="fas fa-map-marked-alt" aria-hidden="true"></i> Obri en el mapa';
+                    td.appendChild(document.createElement('br'));
+                    td.appendChild(a);
+                }
+                tr.append(th, td);
+                table.appendChild(tr);
+            });
+            data.appendChild(table);
+            const warn = document.createElement('p');
+            warn.classList.add('vf-exif-warn');
+            warn.innerHTML = '<i class="fas fa-eye" aria-hidden="true"></i> Tot açò viatja amagat dins de la foto si l\'envies o la penges tal com està.';
+            data.appendChild(warn);
+        }
+        wrap.appendChild(data);
+        this.result.appendChild(wrap);
+
+        if (this.cleanBox) {
+            this.renderClean(img, name, rows.length > 0 && !isClean);
+        }
+    }
+
+    renderClean(img, name, hasMeta) {
+        this.cleanBox.innerHTML = '';
+        this.cleanBox.hidden = !hasMeta;
+        if (!hasMeta) {
+            return;
+        }
+        const p = document.createElement('p');
+        p.innerHTML = '<i class="fas fa-broom" aria-hidden="true"></i> <strong>Neteja la foto</strong>: fes-ne una còpia sense metadades (es crea en el teu navegador).';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.classList.add('btn', 'btn-primary', 'btn-short');
+        btn.innerHTML = '<i class="fas fa-magic" aria-hidden="true"></i> Neteja la foto';
+        btn.addEventListener('click', () => {
+            const draw = () => {
+                const canvas = document.createElement('canvas');
+                canvas.width = img.naturalWidth;
+                canvas.height = img.naturalHeight;
+                canvas.getContext('2d').drawImage(img, 0, 0);
+                canvas.toBlob((blob) => {
+                    if (!blob) {
+                        this.showError('No s\'ha pogut netejar la foto.');
+                        return;
+                    }
+                    const cleanName = name.replace(/\.(jpe?g|png|webp)$/i, '') + '_neta.jpg';
+                    const a = document.createElement('a');
+                    a.href = URL.createObjectURL(blob);
+                    a.download = cleanName;
+                    a.classList.add('btn', 'btn-primary', 'btn-short');
+                    a.innerHTML = '<i class="fas fa-download" aria-hidden="true"></i> Descarrega ' + cleanName;
+                    // Comprovem la còpia amb el mateix visor: ha de dir que
+                    // ja no porta metadades.
+                    this.load(blob, cleanName, true);
+                    this.cleanBox.hidden = false;
+                    this.cleanBox.innerHTML = '<p><i class="fas fa-check-circle" aria-hidden="true"></i> Còpia neta creada i comprovada amb el visor (mira dalt). Descarrega-la:</p>';
+                    this.cleanBox.appendChild(a);
+                }, 'image/jpeg', 0.92);
+            };
+            if (img.complete) {
+                draw();
+            } else {
+                img.addEventListener('load', draw, { once: true });
+            }
+        });
+        this.cleanBox.append(p, btn);
+    }
+
+    // ---- Lectura de l'EXIF -------------------------------------------------
+    static parse(view) {
+        if (view.getUint16(0) !== 0xFFD8) {
+            throw new Error('no-jpeg');
+        }
+        let offset = 2;
+        while (offset + 4 < view.byteLength) {
+            if (view.getUint8(offset) !== 0xFF) {
+                return null;
+            }
+            const marker = view.getUint8(offset + 1);
+            const size = view.getUint16(offset + 2);
+            // APP1 amb capçalera «Exif\0\0»
+            if (marker === 0xE1 && view.getUint32(offset + 4) === 0x45786966 && view.getUint16(offset + 8) === 0) {
+                return VFExif.readTiff(view, offset + 10);
+            }
+            if (marker === 0xDA) {
+                return null;
+            }
+            offset += 2 + size;
+        }
+        return null;
+    }
+
+    static readTiff(view, start) {
+        const little = view.getUint16(start) === 0x4949;
+        const u16 = (o) => view.getUint16(start + o, little);
+        const u32 = (o) => view.getUint32(start + o, little);
+        const tags = {};
+        const readIfd = (ifdOffset, names) => {
+            const count = u16(ifdOffset);
+            for (let i = 0; i < count; i++) {
+                const e = ifdOffset + 2 + i * 12;
+                const tag = u16(e);
+                const type = u16(e + 2);
+                const num = u32(e + 4);
+                const sizes = { 1: 1, 2: 1, 3: 2, 4: 4, 5: 8, 7: 1, 9: 4, 10: 8 };
+                const total = (sizes[type] || 1) * num;
+                const valOff = total > 4 ? u32(e + 8) : e + 8;
+                const name = names[tag];
+                if (!name) {
+                    continue;
+                }
+                if (type === 2) {
+                    const bytes = new Uint8Array(view.buffer, view.byteOffset + start + valOff, num);
+                    tags[name] = new TextDecoder('utf-8').decode(bytes).replace(/\0+$/, '').trim();
+                } else if (type === 3) {
+                    tags[name] = u16(valOff);
+                } else if (type === 4) {
+                    tags[name] = u32(valOff);
+                } else if (type === 5) {
+                    const vals = [];
+                    for (let k = 0; k < num; k++) {
+                        const den = u32(valOff + k * 8 + 4);
+                        vals.push(den ? u32(valOff + k * 8) / den : 0);
+                    }
+                    tags[name] = vals;
+                }
+            }
+        };
+        const IFD0 = {
+            0x010E: 'ImageDescription', 0x010F: 'Make', 0x0110: 'Model', 0x0131: 'Software',
+            0x0132: 'DateTime', 0x013B: 'Artist', 0x8298: 'Copyright', 0x8769: 'ExifIFD', 0x8825: 'GPSIFD'
+        };
+        readIfd(u32(4), IFD0);
+        if (tags.ExifIFD) {
+            readIfd(tags.ExifIFD, { 0x9003: 'DateTimeOriginal' });
+        }
+        if (tags.GPSIFD) {
+            readIfd(tags.GPSIFD, { 1: 'GPSLatitudeRef', 2: 'GPSLatitude', 3: 'GPSLongitudeRef', 4: 'GPSLongitude' });
+        }
+        return tags;
+    }
+
+    static rows(t) {
+        const rows = [];
+        if (t.Artist) {
+            rows.push({ icon: 'fa-user', label: 'Autor/a', value: t.Artist });
+        }
+        const dt = t.DateTimeOriginal || t.DateTime;
+        if (dt) {
+            rows.push({ icon: 'fa-clock', label: 'Data i hora', value: VFExif.formatDate(dt) });
+        }
+        if (t.Make || t.Model) {
+            const model = t.Model || '';
+            const value = t.Make && model.toLowerCase().indexOf(t.Make.toLowerCase()) !== 0
+                ? t.Make + ' ' + model : (model || t.Make);
+            rows.push({ icon: 'fa-mobile-alt', label: 'Mòbil', value: value.trim() });
+        }
+        if (t.Software) {
+            rows.push({ icon: 'fa-cog', label: 'Programa', value: t.Software });
+        }
+        if (t.ImageDescription) {
+            rows.push({ icon: 'fa-comment-alt', label: 'Descripció', value: t.ImageDescription });
+        }
+        if (t.Copyright) {
+            rows.push({ icon: 'fa-copyright', label: 'Drets', value: t.Copyright });
+        }
+        if (Array.isArray(t.GPSLatitude) && Array.isArray(t.GPSLongitude)) {
+            const toDec = (a, ref, neg) => {
+                const d = a[0] + (a[1] || 0) / 60 + (a[2] || 0) / 3600;
+                return ref === neg ? -d : d;
+            };
+            const lat = toDec(t.GPSLatitude, t.GPSLatitudeRef, 'S');
+            const lon = toDec(t.GPSLongitude, t.GPSLongitudeRef, 'W');
+            const la = lat.toFixed(5);
+            const lo = lon.toFixed(5);
+            rows.push({
+                icon: 'fa-map-marker-alt',
+                label: 'Ubicació',
+                value: 'Latitud ' + la + ' · Longitud ' + lo,
+                map: 'https://www.openstreetmap.org/?mlat=' + la + '&mlon=' + lo + '#map=18/' + la + '/' + lo
+            });
+        }
+        return rows;
+    }
+
+    static formatDate(s) {
+        const m = /^(\d{4}):(\d{2}):(\d{2}) (\d{2}):(\d{2})/.exec(s);
+        if (!m) {
+            return s;
+        }
+        const d = new Date(+m[1], +m[2] - 1, +m[3]);
+        const days = ['diumenge', 'dilluns', 'dimarts', 'dimecres', 'dijous', 'divendres', 'dissabte'];
+        return days[d.getDay()] + ' ' + m[3] + '/' + m[2] + '/' + m[1] + ', a les ' + m[4] + ':' + m[5];
+    }
+
+}
+
+customElements.define('vf-exif', VFExif);
+
 ;/* ---- components/vf-frame.js ---- */
 class VFFrame extends VFElement {
 
@@ -1959,6 +2780,98 @@ class VFHr extends VFElement {
 }
 
 customElements.define('vf-hr', VFHr);
+
+;/* ---- components/vf-hunt.js ---- */
+// vf-hunt: «caça de dades». Una sèrie d'elements clicables; l'alumne ha de
+// trobar els bons (atribut `ok`). Els bons s'il·luminen amb una explicació;
+// els altres fan un «no» suau. Quan els troba tots, missatge final.
+//
+//   <vf-hunt title="Troba les 4 dades de la radiografia" done="Radiografia completa!">
+//       <vf-item>Color: blau nit</vf-item>
+//       <vf-item ok explain="El cervell del mòbil">Processador: vuit nuclis a 2,4 GHz</vf-item>
+//   </vf-hunt>
+//
+// vf-item NO és un component (només marcatge). Atributs de vf-hunt: title,
+// done (missatge final), styles, classes. De vf-item: ok, explain (text
+// que apareix en trobar-lo), no (text que apareix si no ho és).
+class VFHunt extends VFElement {
+
+    render() {
+        const items = Array.from(this.querySelectorAll('vf-item'));
+        if (!items.length) {
+            console.warn('vf-hunt: no hi ha cap <vf-item>');
+            return;
+        }
+        const title = this.getAttribute('title') || 'Troba les dades';
+        this.removeAttribute('title');
+        const done = this.getAttribute('done') || 'Les has trobat totes!';
+        const total = items.filter((i) => i.hasAttribute('ok')).length;
+        let found = 0;
+
+        const box = document.createElement('div');
+        box.classList.add('vf-hunt');
+        const head = document.createElement('div');
+        head.classList.add('vf-hunt-head');
+        const t = document.createElement('span');
+        t.innerHTML = '<i class="fas fa-search" aria-hidden="true"></i> ';
+        t.appendChild(document.createTextNode(title));
+        const count = document.createElement('span');
+        count.classList.add('vf-hunt-count');
+        head.append(t, count);
+        box.appendChild(head);
+
+        const grid = document.createElement('div');
+        grid.classList.add('vf-hunt-items');
+        const msg = document.createElement('p');
+        msg.classList.add('vf-hunt-msg');
+        msg.setAttribute('aria-live', 'polite');
+
+        const paint = () => {
+            count.textContent = found + ' / ' + total;
+        };
+
+        items.forEach((it) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.classList.add('vf-hunt-item');
+            b.innerHTML = processTextBoldAndLinks(it.innerHTML.trim());
+            const ok = it.hasAttribute('ok');
+            b.addEventListener('click', () => {
+                if (ok) {
+                    if (b.classList.contains('vf-hunt-found')) {
+                        return;
+                    }
+                    b.classList.add('vf-hunt-found');
+                    b.insertAdjacentHTML('afterbegin', '<i class="fas fa-check-circle" aria-hidden="true"></i> ');
+                    b.setAttribute('aria-pressed', 'true');
+                    found++;
+                    paint();
+                    msg.textContent = it.getAttribute('explain') || 'Molt bé!';
+                    if (found === total) {
+                        box.classList.add('vf-hunt-done');
+                        msg.innerHTML = '<i class="fas fa-trophy" aria-hidden="true"></i> ' + processTextBoldAndLinks(done);
+                    }
+                } else {
+                    b.classList.remove('vf-hunt-no');
+                    void b.offsetWidth;
+                    b.classList.add('vf-hunt-no');
+                    msg.textContent = it.getAttribute('no') || 'Aquesta no és. Busca una altra!';
+                }
+            });
+            grid.appendChild(b);
+        });
+        box.append(grid, msg);
+        paint();
+
+        processClasses(box, this.getAttribute('classes'));
+        processStyles(box, this.getAttribute('styles'));
+        this.innerHTML = '';
+        this.appendChild(box);
+    }
+
+}
+
+customElements.define('vf-hunt', VFHunt);
 
 ;/* ---- components/vf-img.js ---- */
 class VFImage extends VFElement {
@@ -2044,6 +2957,113 @@ class VFImage extends VFElement {
 customElements.define('vf-img', VFImage);
 
 
+;/* ---- components/vf-levels.js ---- */
+// vf-levels / vf-level: mapa de progrés d'una unitat com els nivells d'un
+// videojoc. Cada nivell mostra quants segells (vf-stamp) s'han aconseguit
+// en eixe nivell, llegint el mateix localStorage que vf-stamp.
+//
+//   <vf-levels>
+//       <vf-level number="1" icon="fa-microscope" sessions="S1 · S2 · S3"
+//                 stamps="ds-s1,ds-guardia-claus,ds-salvadispositius"
+//                 link="unitats/ordinadors/digitalitzacio-saludable/1-dispositius-digitals.html">
+//           Laboratori de dispositius
+//       </vf-level>
+//   </vf-levels>
+//
+// Atributs de vf-level: number, icon, sessions, stamps (claus de vf-stamp
+// separades per comes), link, desc (frase curta), styles, classes. El text
+// interior és el nom del nivell.
+class VFLevels extends VFElement {
+    render() {
+        this.classList.add('vf-levels');
+        processClasses(this, this.getAttribute('classes'));
+        processStyles(this, this.getAttribute('styles'));
+    }
+}
+
+class VFLevel extends VFElement {
+
+    render() {
+        const number = this.getAttribute('number') || '';
+        const icon = this.getAttribute('icon') || 'fa-gamepad';
+        const sessions = this.getAttribute('sessions') || '';
+        const link = this.getAttribute('link');
+        const desc = this.getAttribute('desc') || '';
+        const stamps = (this.getAttribute('stamps') || '').split(',').map((s) => s.trim()).filter((s) => s);
+        const name = this.textContent.trim();
+
+        const card = document.createElement(link ? 'a' : 'div');
+        card.classList.add('vf-level');
+        if (link) {
+            card.href = link;
+        }
+
+        const node = document.createElement('span');
+        node.classList.add('vf-level-node');
+        node.setAttribute('aria-hidden', 'true');
+        node.innerHTML = '<i class="fas ' + icon + '"></i>';
+
+        const body = document.createElement('span');
+        body.classList.add('vf-level-body');
+        const lab = document.createElement('span');
+        lab.classList.add('vf-level-number');
+        lab.textContent = 'Nivell ' + number;
+        const t = document.createElement('span');
+        t.classList.add('vf-level-name');
+        t.textContent = name;
+        body.append(lab, t);
+        if (desc) {
+            const d = document.createElement('span');
+            d.classList.add('vf-level-desc');
+            d.textContent = desc;
+            body.appendChild(d);
+        }
+        if (sessions) {
+            const s = document.createElement('span');
+            s.classList.add('vf-level-sessions');
+            s.textContent = sessions;
+            body.appendChild(s);
+        }
+
+        const stars = document.createElement('span');
+        stars.classList.add('vf-level-stars');
+        body.appendChild(stars);
+
+        const paint = () => {
+            const data = vfAgenciaGet();
+            const got = stamps.filter((k) => data[k]).length;
+            removeAllChildren(stars);
+            stamps.forEach((k) => {
+                const st = document.createElement('i');
+                st.classList.add(data[k] ? 'fas' : 'far', 'fa-star');
+                st.setAttribute('aria-hidden', 'true');
+                stars.appendChild(st);
+            });
+            if (stamps.length) {
+                const txt = document.createElement('span');
+                txt.classList.add('vf-level-count');
+                txt.textContent = got + '/' + stamps.length;
+                stars.appendChild(txt);
+            }
+            card.classList.toggle('vf-level-done', stamps.length > 0 && got === stamps.length);
+            card.classList.toggle('vf-level-started', got > 0 && got < stamps.length);
+        };
+        document.addEventListener('vf-agencia-change', paint);
+        paint();
+
+        card.append(node, body);
+        processClasses(card, this.getAttribute('classes'));
+        processStyles(card, this.getAttribute('styles'));
+
+        this.innerHTML = '';
+        this.appendChild(card);
+    }
+
+}
+
+customElements.define('vf-levels', VFLevels);
+customElements.define('vf-level', VFLevel);
+
 ;/* ---- components/vf-list.js ---- */
 class VFList extends VFElement {
     render() {
@@ -2091,6 +3111,433 @@ class VFList extends VFElement {
     }
 }
 customElements.define('vf-list', VFList);
+;/* ---- components/vf-mission.js ---- */
+// vf-mission: «Missió del dia» de l'Agència de Ciberagents. Targeta fosca
+// d'estil «expedient secret» amb l'etiqueta de la sessió, un títol i el text
+// de la missió (admet el mini-llenguatge de processTextBoldAndLinks) i un
+// botó per a escoltar-la en veu alta.
+//
+//   <vf-mission session="S1" title="Radiografia del meu dispositiu">
+//       Benvinguts a l'Agència. Pau s'ha comprat un mòbil...
+//   </vf-mission>
+//
+// Atributs: session (text curt de l'etiqueta, p. ex. «S1»), title, label
+// (substituïx «Missió del dia», p. ex. «Briefing»), mute (sense botó
+// d'escoltar), styles, classes.
+class VFMission extends VFElement {
+
+    render() {
+        const session = this.getAttribute('session') || '';
+        const title = this.getAttribute('title') || '';
+        const labelText = this.getAttribute('label') || 'Missió del dia';
+        // L'atribut title faria eixir un tooltip natiu en tota la targeta.
+        this.removeAttribute('title');
+
+        const html = processTextBoldAndLinks(this.innerHTML.trim());
+
+        const card = document.createElement('div');
+        card.classList.add('vf-mission');
+
+        const head = document.createElement('div');
+        head.classList.add('vf-mission-head');
+        head.innerHTML = '<i class="fas fa-user-secret" aria-hidden="true"></i>';
+        const label = document.createElement('span');
+        label.classList.add('vf-mission-label');
+        label.textContent = labelText + (session ? ' · ' + session : '');
+        head.appendChild(label);
+
+        const body = document.createElement('div');
+        body.classList.add('vf-mission-text');
+        body.innerHTML = html;
+
+        const speak = this.hasAttribute('mute') ? null : vfSpeakButton(() => (title ? title + '. ' : '') + body.textContent.trim(), 'Escolta la missió');
+        if (speak) {
+            head.appendChild(speak);
+        }
+
+        card.appendChild(head);
+        if (title) {
+            const t = document.createElement('p');
+            t.classList.add('vf-mission-title');
+            t.textContent = title;
+            card.appendChild(t);
+        }
+        card.appendChild(body);
+
+        processClasses(card, this.getAttribute('classes'));
+        processStyles(card, this.getAttribute('styles'));
+
+        this.innerHTML = '';
+        this.appendChild(card);
+    }
+
+}
+
+customElements.define('vf-mission', VFMission);
+
+;/* ---- components/vf-passcheck.js ---- */
+// vf-passcheck: verificador de contrasenyes «Quant de temps tardaria un
+// atacant a endevinar-la?». Tot es calcula en el navegador: la contrasenya
+// no s'envia enlloc ni es guarda.
+//
+//   <vf-passcheck></vf-passcheck>
+//
+// Estimació senzilla a l'estil de zxcvbn: el text es talla en trossos i
+// cada tros costa uns bits segons siga una paraula de diccionari (comuna o
+// no), un any, una seqüència (1234, qwerty) o caràcters solts. Les
+// majúscules i les substitucions «l33t» (3 per e, 4 per a...) sumen pocs
+// bits: els atacants ja les proven. Velocitat suposada: 10.000 milions
+// d'intents per segon (atac fora de línia amb ordinadors potents).
+// Atributs: styles, classes.
+class VFPasscheck extends VFElement {
+
+    render() {
+        const box = document.createElement('div');
+        box.classList.add('vf-passcheck');
+        box.innerHTML =
+            '<div class="vf-passcheck-head"><i class="fas fa-user-ninja" aria-hidden="true"></i> Verificador de contrasenyes de l\'Agència</div>' +
+            '<label class="vf-passcheck-label">Escriu una contrasenya inventada (mai una que uses de veritat)</label>' +
+            '<div class="vf-passcheck-row">' +
+            '<input type="password" class="vf-passcheck-input form-control" autocomplete="off" spellcheck="false" autocapitalize="off">' +
+            '<button type="button" class="vf-icon-btn vf-passcheck-eye" aria-label="Mostra o amaga la contrasenya"><i class="fas fa-eye" aria-hidden="true"></i></button>' +
+            '</div>' +
+            '<div class="vf-passcheck-bar" aria-hidden="true"><span></span></div>' +
+            '<p class="vf-passcheck-time" aria-live="polite"></p>' +
+            '<ul class="vf-passcheck-checks"></ul>' +
+            '<p class="vf-passcheck-privacy"><i class="fas fa-lock" aria-hidden="true"></i> Res del que escrius ací ix del teu ordinador.</p>';
+
+        const input = box.querySelector('input');
+        const label = box.querySelector('label');
+        const id = 'vf-passcheck-' + Math.random().toString(36).slice(2, 8);
+        input.id = id;
+        label.htmlFor = id;
+
+        box.querySelector('.vf-passcheck-eye').addEventListener('click', (e) => {
+            input.type = input.type === 'password' ? 'text' : 'password';
+            e.currentTarget.innerHTML = input.type === 'password'
+                ? '<i class="fas fa-eye" aria-hidden="true"></i>'
+                : '<i class="fas fa-eye-slash" aria-hidden="true"></i>';
+        });
+
+        const update = () => this.update(box, input.value);
+        input.addEventListener('input', update);
+        update();
+
+        processClasses(box, this.getAttribute('classes'));
+        processStyles(box, this.getAttribute('styles'));
+        this.innerHTML = '';
+        this.appendChild(box);
+    }
+
+    update(box, pw) {
+        const bar = box.querySelector('.vf-passcheck-bar span');
+        const timeEl = box.querySelector('.vf-passcheck-time');
+        const checks = box.querySelector('.vf-passcheck-checks');
+
+        const r = VFPasscheck.estimate(pw);
+        const levels = [
+            { min: 0, cls: 'vf-pc-0', txt: 'Molt feble', emoji: '😱' },
+            { min: 28, cls: 'vf-pc-1', txt: 'Feble', emoji: '😟' },
+            { min: 40, cls: 'vf-pc-2', txt: 'Regular', emoji: '😐' },
+            { min: 56, cls: 'vf-pc-3', txt: 'Forta', emoji: '💪' },
+            { min: 72, cls: 'vf-pc-4', txt: 'Molt forta', emoji: '🛡️' }
+        ];
+        let lv = levels[0];
+        levels.forEach((l) => {
+            if (r.bits >= l.min) {
+                lv = l;
+            }
+        });
+
+        box.classList.remove('vf-pc-0', 'vf-pc-1', 'vf-pc-2', 'vf-pc-3', 'vf-pc-4');
+        if (!pw) {
+            bar.style.width = '0';
+            timeEl.innerHTML = 'Comença a escriure i veuràs quant de temps aguantaria.';
+        } else {
+            box.classList.add(lv.cls);
+            bar.style.width = Math.min(100, Math.max(6, r.bits / 90 * 100)) + '%';
+            timeEl.innerHTML = '<span class="vf-passcheck-emoji" aria-hidden="true">' + lv.emoji + '</span> <strong>' + lv.txt +
+                '</strong> · Un atacant tardaria <strong>' + VFPasscheck.human(r.seconds) + '</strong> a endevinar-la.';
+        }
+
+        const items = [
+            [pw.length >= 12, 'Almenys 12 caràcters (en té ' + pw.length + ')'],
+            [/[A-Z]/.test(pw), 'Majúscules'],
+            [/[a-z]/.test(pw), 'Minúscules'],
+            [/[0-9]/.test(pw), 'Números'],
+            [/[^A-Za-z0-9]/.test(pw), 'Símbols (#, @, %, ., !…)'],
+            [pw.length > 0 && !r.personal, 'Sense noms ni anys que et puguen identificar'],
+            [pw.length > 0 && !r.common, 'No és una contrasenya ni una seqüència típica']
+        ];
+        checks.innerHTML = '';
+        items.forEach((it) => {
+            const li = document.createElement('li');
+            li.classList.add(it[0] ? 'vf-pc-ok' : 'vf-pc-ko');
+            li.innerHTML = '<i class="fas ' + (it[0] ? 'fa-check-circle' : 'fa-times-circle') + '" aria-hidden="true"></i> ';
+            li.appendChild(document.createTextNode(it[1]));
+            li.setAttribute('aria-label', (it[0] ? 'Complit: ' : 'Falta: ') + it[1]);
+            checks.appendChild(li);
+        });
+    }
+
+    static estimate(pw) {
+        if (!pw) {
+            return { bits: 0, seconds: 0, personal: false, common: false };
+        }
+        const D = VFPasscheck.dict();
+        let pool = 0;
+        if (/[a-z]/.test(pw)) { pool += 26; }
+        if (/[A-Z]/.test(pw)) { pool += 26; }
+        if (/[0-9]/.test(pw)) { pool += 10; }
+        if (/[^A-Za-z0-9]/.test(pw)) { pool += 33; }
+        const charBits = Math.log2(Math.max(pool, 10));
+
+        const leet = { '4': 'a', '@': 'a', '3': 'e', '1': 'i', '!': 'i', '0': 'o', '5': 's', '$': 's', '7': 't' };
+        const lower = pw.toLowerCase();
+        const norm = lower.split('').map((c) => leet[c] || c).join('');
+        const n = pw.length;
+        const best = new Array(n + 1).fill(Infinity);
+        best[0] = 0;
+        let personal = false;
+        let common = false;
+        const why = new Array(n + 1).fill(null);
+        const prev = new Array(n + 1).fill(0);
+        for (let i = 1; i <= n; i++) {
+            // Caràcter solt
+            best[i] = best[i - 1] + charBits;
+            why[i] = 'char';
+            prev[i] = i - 1;
+            for (let j = Math.max(0, i - 20); j < i; j++) {
+                const len = i - j;
+                const segN = norm.slice(j, i);
+                const segRaw = lower.slice(j, i);
+                let cost = Infinity;
+                let kind = null;
+                if (len >= 2 && D.top[segN]) {
+                    cost = 7; kind = 'top';
+                } else if (len >= 3 && D.words[segN]) {
+                    cost = 15; kind = 'word';
+                }
+                if (len >= 3 && D.names[segN]) {
+                    cost = Math.min(cost, 11); kind = 'name';
+                }
+                if (len >= 4 && D.pass[segN]) {
+                    cost = 4; kind = 'pass';
+                }
+                if (len === 4 && /^(19[5-9]\d|20[0-3]\d)$/.test(segRaw)) {
+                    cost = 7; kind = 'year';
+                }
+                if (len >= 3 && VFPasscheck.isSequence(segRaw)) {
+                    cost = Math.min(cost, 5); kind = kind || 'seq';
+                }
+                if (len >= 3 && /^(.)\1+$/.test(segRaw)) {
+                    cost = Math.min(cost, 5); kind = kind || 'seq';
+                }
+                if (cost < Infinity) {
+                    // Majúscules i substitucions dins del tros: pocs bits.
+                    const raw = pw.slice(j, i);
+                    const ups = (raw.match(/[A-Z]/g) || []).length;
+                    const subs = segRaw.split('').filter((c) => leet[c]).length;
+                    cost += Math.min(ups, 2) + Math.min(subs, 3);
+                    if (best[j] + cost < best[i]) {
+                        best[i] = best[j] + cost;
+                        why[i] = kind;
+                        prev[i] = j;
+                    }
+                }
+            }
+        }
+        // Recorregut cap arrere pel camí guanyador: quins trossos s'han usat.
+        for (let i = n; i > 0; i = prev[i]) {
+            const k = why[i];
+            if (k === 'name' || k === 'year') { personal = true; }
+            if (k === 'pass' || k === 'seq') { common = true; }
+        }
+        if (D.pass[norm] || D.pass[lower]) {
+            common = true;
+        }
+        const bits = best[n];
+        const seconds = Math.pow(2, bits - 1) / 1e10;
+        return { bits: bits, seconds: seconds, personal: personal, common: common };
+    }
+
+    static isSequence(s) {
+        const rows = ['abcdefghijklmnopqrstuvwxyz', '01234567890', 'qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
+        return rows.some((r) => r.indexOf(s) !== -1 || r.split('').reverse().join('').indexOf(s) !== -1);
+    }
+
+    static human(sec) {
+        if (sec < 1) { return 'menys d\'un segon'; }
+        const units = [
+            [60, 'segon', 'segons'],
+            [60, 'minut', 'minuts'],
+            [24, 'hora', 'hores'],
+            [30.44, 'dia', 'dies'],
+            [12, 'mes', 'mesos'],
+            [100, 'any', 'anys'],
+            [10, 'segle', 'segles']
+        ];
+        let v = sec;
+        for (let i = 0; i < units.length; i++) {
+            if (v < units[i][0] || i === units.length - 1) {
+                if (i === units.length - 1 && v >= 10000) {
+                    return 'més d\'un milió d\'anys';
+                }
+                const r = Math.round(v);
+                return r + ' ' + (r === 1 ? units[i][1] : units[i][2]);
+            }
+            v = v / units[i][0];
+        }
+        return '';
+    }
+
+    static dict() {
+        if (VFPasscheck.cache) {
+            return VFPasscheck.cache;
+        }
+        const set = (s) => {
+            const o = {};
+            s.split(' ').forEach((w) => { o[w] = true; });
+            return o;
+        };
+        VFPasscheck.cache = {
+            // Paraules molt freqüents: un atacant les prova primer.
+            top: set('el la els les un una de del i o a en per amb que es is no si al me te se ma mi tu yo the to of and in my is it on lo los las y del meu meua teu seu gos gat mar sol casa amor love dia pa ok hola adeu'),
+            words: set('perro gato caballo delfin conejo amarillo verde rojo azul violeta nadando corriendo saltando volando durmiendo guitarra bateria trompeta tambor flauta profesor rotulador recreo libreta escuela peluche muneca tractor patinete bloques ' +
+                'gos gossa cavall dofi conill groc vermell roig blau negre blanc rosa taronja lila gris marro nedant corrent saltant volant dormint guitarra flauta tambor professor professora retolador pati llibreta escola institut nino ninot patinet blocs ' +
+                'menja menjar deures pizza futbol basquet joc jocs partida consola mobil movil ordinador portatil tauleta pantalla internet xarxa contrasenya clau secret drac dragon estrella lluna nebulosa galaxia galaxy clash pixel gamer noticies ' +
+                'dimarts dijous dilluns dimecres divendres dissabte diumenge gener febrer marc abril maig juny juliol agost setembre octubre novembre desembre poma pomes platano platan tomaca taronja llimona formatge xocolate ' +
+                'house water fire dragon monkey shadow master super hello welcome summer winter football soccer music happy family friend school pokemon minecraft fortnite roblox mario sonic batman superman princess star moon sun ' +
+                'cotxe moto bici bicicleta avio vaixell tren arbre flor riu muntanya platja cel nuvol pluja neu vent foc aigua terra amic amiga germa germana pare mare iaia iaio cosi bruno luna toby max rocky kira coco'),
+            names: set('pau noa mar laia vega marc ona biel hugo carla yasmin eric nil sira joel aina kai rut didac zoe maria jose juan pablo lucia paula martina sofia alex daniel david sergio ferrer garcia martinez lopez soler vilasol bruno'),
+            pass: set('password contrasenya contrasena qwerty 123456 12345678 123456789 111111 000000 abc123 iloveyou admin letmein welcome monkey dragon football azerty pau2013 noa2013 gamer13')
+        };
+        return VFPasscheck.cache;
+    }
+
+}
+
+customElements.define('vf-passcheck', VFPasscheck);
+
+;/* ---- components/vf-passmemory.js ---- */
+// vf-passmemory: «Recordes la teua contrasenya?». Es fa en dos moments:
+// 1) en crear-la, l'alumne l'escriu i es guarda només una empremta (mai el text);
+// 2) al final de la classe l'escriu de memòria i diu si és la mateixa.
+// Tot es queda en el navegador.
+//
+//   <vf-passmemory key="ds-clau"></vf-passmemory>
+//
+// Atributs: key (nom per a desar l'empremta), styles, classes.
+class VFPassmemory extends VFElement {
+
+    render() {
+        this.storeKey = 'vf-passmemory-' + (this.getAttribute('key') || 'clau');
+        const box = document.createElement('div');
+        box.classList.add('vf-passmemory');
+        processClasses(box, this.getAttribute('classes'));
+        processStyles(box, this.getAttribute('styles'));
+        this.innerHTML = '';
+        this.appendChild(box);
+        this.box = box;
+        this.show();
+    }
+
+    read() {
+        try {
+            return JSON.parse(localStorage.getItem(this.storeKey));
+        } catch (e) {
+            return null;
+        }
+    }
+
+    write(data) {
+        try {
+            if (data) {
+                localStorage.setItem(this.storeKey, JSON.stringify(data));
+            } else {
+                localStorage.removeItem(this.storeKey);
+            }
+        } catch (e) {
+            this.memory = data;
+        }
+    }
+
+    show(message, cls) {
+        const saved = this.read() || this.memory;
+        const step = saved ? 2 : 1;
+        this.box.innerHTML =
+            '<p class="vf-passmemory-head"><i class="fas fa-brain" aria-hidden="true"></i> ' +
+            (step === 1 ? 'Pas 1 (ara): guarda la teua clau' : 'Pas 2 (al final de la classe): escriu-la de memòria') + '</p>' +
+            '<form autocomplete="off">' +
+            '<input type="password" class="form-control" autocomplete="off" spellcheck="false" autocapitalize="off" aria-label="' +
+            (step === 1 ? 'Contrasenya inventada' : 'Contrasenya de memòria') + '">' +
+            '<button type="submit" class="btn btn-primary">' + (step === 1 ? 'Guarda' : 'Comprova') + '</button>' +
+            '</form>' +
+            '<p class="vf-passmemory-msg" aria-live="polite"></p>' +
+            (step === 2 ? '<button type="button" class="btn btn-link vf-passmemory-reset">Comença de nou (altre alumne/a)</button>' : '');
+
+        const msg = this.box.querySelector('.vf-passmemory-msg');
+        msg.textContent = message || (step === 1
+            ? 'No es guarda la contrasenya, només una empremta per a comparar-la. Mai una que uses de veritat.'
+            : 'Clau guardada. No mires cap apunt!');
+        if (cls) {
+            msg.classList.add(cls);
+        }
+
+        const input = this.box.querySelector('input');
+        this.box.querySelector('form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const pw = input.value;
+            if (!pw) {
+                return;
+            }
+            if (step === 1) {
+                const salt = Math.random().toString(36).slice(2);
+                VFPassmemory.hash(salt + pw).then((h) => {
+                    this.write({ salt: salt, hash: h, tries: 0 });
+                    this.show();
+                });
+            } else {
+                VFPassmemory.hash(saved.salt + pw).then((h) => {
+                    saved.tries += 1;
+                    this.write(saved);
+                    const ok = h === saved.hash;
+                    this.show((ok ? '✅ CORRECTA! L\'has recordada' : '❌ No és la mateixa. Revisa majúscules i símbols') +
+                        ' (intent ' + saved.tries + '). ' + (ok ? 'Ensenya-ho al professorat.' : ''),
+                        ok ? 'vf-pm-ok' : 'vf-pm-ko');
+                });
+            }
+        });
+
+        const reset = this.box.querySelector('.vf-passmemory-reset');
+        if (reset) {
+            reset.addEventListener('click', () => {
+                if (window.confirm('S\'esborrarà la clau guardada. Continuem?')) {
+                    this.memory = null;
+                    this.write(null);
+                    this.show();
+                }
+            });
+        }
+    }
+
+    static hash(text) {
+        if (window.crypto && window.crypto.subtle) {
+            return window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))
+                .then((buf) => Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join(''));
+        }
+        // Sense HTTPS no hi ha crypto.subtle: empremta senzilla.
+        let h = 5381;
+        for (let i = 0; i < text.length; i++) {
+            h = (Math.imul(h, 33) ^ text.charCodeAt(i)) >>> 0;
+        }
+        return Promise.resolve('d' + h.toString(16));
+    }
+
+}
+
+customElements.define('vf-passmemory', VFPassmemory);
+
 ;/* ---- components/vf-password.js ---- */
 class VFPassword extends VFElement {
     render() {
@@ -2187,6 +3634,166 @@ class VFPassword extends VFElement {
 }
 
 customElements.define('vf-password', VFPassword);
+
+;/* ---- components/vf-post.js ---- */
+// vf-post: publicació simulada de xarxa social (Píxel Notícies, perfils
+// de l'Institut Píxel, fòrums...). Tot és fictici.
+//
+//   <vf-post author="Píxel Notícies" handle="@pixel_noticies"
+//            avatar="assets/unitats/ordinadors/agencia-ciberagents/pixel-noticies.svg"
+//            time="fa 2 h" likes="2.341" shares="518"
+//            photo="Foto d'un pavelló buit amb una marca d'aigua d'un altre torneig"
+//            comments="Sabia que era així!!|Ho passe al grup 😱">
+//       Text de la publicació (*negreta*, [enllaç](url)...)
+//   </vf-post>
+//
+// Atributs: author (obligatori), handle, avatar (imatge) o initials (si no
+// hi ha imatge), time, likes, shares, photo (descripció d'una imatge que no
+// existeix: es dibuixa un requadre amb la descripció), img (imatge real),
+// location (etiqueta de lloc), comments (separats per «|»; «Nom: text» per
+// a posar autor), network (nom de la xarxa simulada, p. ex. FotoNova),
+// label (etiqueta curta a dalt, p. ex. «P2»), styles, classes.
+class VFPost extends VFElement {
+
+    render() {
+        const author = this.getAttribute('author');
+        if (!author) {
+            console.warn('vf-post: falta el atributo "author"');
+            return;
+        }
+        const html = processTextBoldAndLinks(this.innerHTML.trim());
+        const get = (a) => this.getAttribute(a) || '';
+
+        const card = document.createElement('article');
+        card.classList.add('vf-post');
+
+        if (get('label') || get('network')) {
+            const top = document.createElement('div');
+            top.classList.add('vf-post-top');
+            if (get('label')) {
+                const l = document.createElement('span');
+                l.classList.add('vf-post-label');
+                l.textContent = get('label');
+                top.appendChild(l);
+            }
+            if (get('network')) {
+                const n = document.createElement('span');
+                n.classList.add('vf-post-network');
+                n.textContent = get('network');
+                top.appendChild(n);
+            }
+            card.appendChild(top);
+        }
+
+        const head = document.createElement('header');
+        head.classList.add('vf-post-head');
+        let av;
+        if (get('avatar')) {
+            av = document.createElement('img');
+            av.src = get('avatar');
+            av.alt = '';
+        } else {
+            av = document.createElement('span');
+            av.textContent = get('initials') || author.charAt(0).toUpperCase();
+            av.setAttribute('aria-hidden', 'true');
+        }
+        av.classList.add('vf-post-avatar');
+        const who = document.createElement('div');
+        const a = document.createElement('p');
+        a.classList.add('vf-post-author');
+        a.textContent = author;
+        who.appendChild(a);
+        const meta = [get('handle'), get('time')].filter((x) => x).join(' · ');
+        if (meta) {
+            const m = document.createElement('p');
+            m.classList.add('vf-post-meta');
+            m.textContent = meta;
+            who.appendChild(m);
+        }
+        if (get('location')) {
+            const loc = document.createElement('p');
+            loc.classList.add('vf-post-location');
+            loc.innerHTML = '<i class="fas fa-map-marker-alt" aria-hidden="true"></i> ';
+            loc.appendChild(document.createTextNode(get('location')));
+            who.appendChild(loc);
+        }
+        head.append(av, who);
+        card.appendChild(head);
+
+        if (html) {
+            const body = document.createElement('div');
+            body.classList.add('vf-post-body');
+            body.innerHTML = html;
+            card.appendChild(body);
+        }
+
+        if (get('img')) {
+            const im = document.createElement('img');
+            im.src = get('img');
+            im.alt = get('photo') || '';
+            im.loading = 'lazy';
+            im.classList.add('vf-post-img');
+            card.appendChild(im);
+        } else if (get('photo')) {
+            const ph = document.createElement('div');
+            ph.classList.add('vf-post-photo');
+            ph.innerHTML = '<i class="fas fa-camera" aria-hidden="true"></i>';
+            const t = document.createElement('span');
+            t.textContent = get('photo');
+            ph.appendChild(t);
+            card.appendChild(ph);
+        }
+
+        if (get('likes') || get('shares')) {
+            const bar = document.createElement('div');
+            bar.classList.add('vf-post-bar');
+            if (get('likes')) {
+                bar.insertAdjacentHTML('beforeend', '<span><i class="fas fa-heart" aria-hidden="true"></i> ' + VFPost.esc(get('likes')) + '</span>');
+            }
+            if (get('shares')) {
+                bar.insertAdjacentHTML('beforeend', '<span><i class="fas fa-share" aria-hidden="true"></i> ' + VFPost.esc(get('shares')) + '</span>');
+            }
+            card.appendChild(bar);
+        }
+
+        if (get('comments')) {
+            const list = document.createElement('ul');
+            list.classList.add('vf-post-comments');
+            get('comments').split('|').forEach((c) => {
+                c = c.trim();
+                if (!c) {
+                    return;
+                }
+                const li = document.createElement('li');
+                const m = /^([^:]{1,30}):\s(.*)$/.exec(c);
+                if (m) {
+                    const b = document.createElement('strong');
+                    b.textContent = m[1] + ' ';
+                    li.appendChild(b);
+                    li.appendChild(document.createTextNode(m[2]));
+                } else {
+                    li.textContent = c;
+                }
+                list.appendChild(li);
+            });
+            card.appendChild(list);
+        }
+
+        processClasses(card, this.getAttribute('classes'));
+        processStyles(card, this.getAttribute('styles'));
+        this.innerHTML = '';
+        this.appendChild(card);
+    }
+
+    static esc(s) {
+        const d = document.createElement('div');
+        d.textContent = s;
+        return d.innerHTML;
+    }
+
+}
+
+customElements.define('vf-post', VFPost);
 
 ;/* ---- components/vf-preview.js ---- */
 // Renderitza en viu el codi HTML que se li passa dins, al costat (o davall)
@@ -2427,6 +4034,425 @@ class VFPrompt extends VFElement {
 customElements.define('vf-prompts', VFPrompts);
 customElements.define('vf-prompt', VFPrompt);
 
+;/* ---- components/vf-quiz.js ---- */
+// vf-quiz: qüestionari amb retroacció immediata, una pregunta per pantalla
+// i pantalla final amb la nota per a ensenyar al professorat.
+//
+//   <vf-quiz title="Repara o tira?" scale="10">
+//       <vf-q explain="És una decisió de disseny, no un desgast normal.">
+//           Què és l'obsolescència programada?
+//           <vf-opt>Que un aparell es fa vell perquè l'usem molt</vf-opt>
+//           <vf-opt correct>Dissenyar un producte perquè...</vf-opt>
+//       </vf-q>
+//       ...
+//   </vf-quiz>
+//
+// Tres tipus de pregunta:
+//   - Resposta única (per defecte): un clic i es corregeix.
+//   - Resposta múltiple: <vf-q multi>. Es marquen totes les opcions que
+//     calga (poden ser `correct` diverses) i es prem «Comprova». Només
+//     compta com a encert si la selecció coincideix exactament.
+//   - Classificar: <vf-q groups="Activa|Passiva">. Cada <vf-opt group="Activa">
+//     s'ha d'assignar a un dels grups; encert si totes van al seu lloc.
+//
+// vf-q i vf-opt NO són components: només marcatge que llig vf-quiz.
+// Atributs de vf-quiz: title, scale (nota màxima, per defecte 10; «0» amaga
+// la nota i només mostra els encerts), final (missatge de la pantalla
+// final, per defecte «Ensenya aquesta pantalla al professorat»), styles,
+// classes. Atributs de vf-q: explain (retroacció general que es mostra en
+// respondre, tant si s'encerta com si no; admet el mini-llenguatge),
+// multi, groups. Atributs de vf-opt: correct, group (en preguntes de
+// classificar), explain (per què és o no és correcta aquesta opció; es
+// mostra davall de cada opció després de respondre).
+class VFQuiz extends VFElement {
+
+    render() {
+        const qs = Array.from(this.querySelectorAll('vf-q'));
+        if (qs.length === 0) {
+            console.warn('vf-quiz: no hi ha cap <vf-q>');
+            return;
+        }
+        this.title_ = this.getAttribute('title') || 'Qüestionari';
+        this.removeAttribute('title');
+        const scaleAttr = this.getAttribute('scale');
+        this.scale = scaleAttr === null ? 10 : parseFloat(scaleAttr) || 0;
+        this.finalMsg = this.getAttribute('final') || 'Ensenya aquesta pantalla al professorat.';
+
+        this.questions = qs.map((q) => {
+            const groups = (q.getAttribute('groups') || '').split('|').map((g) => g.trim()).filter((g) => g);
+            const opts = Array.from(q.querySelectorAll('vf-opt')).map((o) => ({
+                html: processTextBoldAndLinks(o.innerHTML.trim()),
+                correct: o.hasAttribute('correct'),
+                group: (o.getAttribute('group') || '').trim(),
+                explain: o.hasAttribute('explain') ? processTextBoldAndLinks(o.getAttribute('explain')) : ''
+            }));
+            const clone = q.cloneNode(true);
+            clone.querySelectorAll('vf-opt').forEach((o) => o.remove());
+            return {
+                html: processTextBoldAndLinks(clone.innerHTML.trim()),
+                explain: q.hasAttribute('explain') ? processTextBoldAndLinks(q.getAttribute('explain')) : '',
+                type: groups.length > 1 ? 'sort' : (q.hasAttribute('multi') ? 'multi' : 'single'),
+                groups: groups,
+                opts: opts
+            };
+        });
+
+        this.box = document.createElement('div');
+        this.box.classList.add('vf-quiz');
+        processClasses(this.box, this.getAttribute('classes'));
+        processStyles(this.box, this.getAttribute('styles'));
+
+        this.innerHTML = '';
+        this.appendChild(this.box);
+        this.start();
+    }
+
+    start() {
+        this.current = 0;
+        this.hits = 0;
+        this.answers = [];
+        this.showQuestion();
+    }
+
+    header() {
+        const head = document.createElement('div');
+        head.classList.add('vf-quiz-head');
+        const t = document.createElement('span');
+        t.classList.add('vf-quiz-title');
+        t.innerHTML = '<i class="fas fa-gamepad" aria-hidden="true"></i> ';
+        t.appendChild(document.createTextNode(this.title_));
+        head.appendChild(t);
+
+        const dots = document.createElement('div');
+        dots.classList.add('vf-quiz-dots');
+        dots.setAttribute('aria-hidden', 'true');
+        this.questions.forEach((q, i) => {
+            const d = document.createElement('span');
+            d.classList.add('vf-quiz-dot');
+            if (i < this.answers.length) {
+                d.classList.add(this.answers[i] ? 'vf-quiz-dot-ok' : 'vf-quiz-dot-ko');
+            } else if (i === this.current) {
+                d.classList.add('vf-quiz-dot-now');
+            }
+            dots.appendChild(d);
+        });
+        head.appendChild(dots);
+        return head;
+    }
+
+    showQuestion() {
+        const q = this.questions[this.current];
+        removeAllChildren(this.box);
+        this.box.appendChild(this.header());
+
+        const counter = document.createElement('p');
+        counter.classList.add('vf-quiz-counter');
+        counter.textContent = 'Pregunta ' + (this.current + 1) + ' de ' + this.questions.length;
+        this.box.appendChild(counter);
+
+        const qRow = document.createElement('div');
+        qRow.classList.add('vf-quiz-question');
+        const qText = document.createElement('div');
+        qText.classList.add('vf-quiz-question-text');
+        qText.innerHTML = q.html;
+        qRow.appendChild(qText);
+        const speak = vfSpeakButton(() => {
+            return qText.textContent + '. ' + q.opts.map((o, i) => 'Opció ' + 'ABCDEFGHIJ'[i] + ': ' + VFQuiz.plain(o.html)).join('. ');
+        }, 'Escolta la pregunta');
+        if (speak) {
+            qRow.appendChild(speak);
+        }
+        this.box.appendChild(qRow);
+
+        if (q.type !== 'single') {
+            const hint = document.createElement('p');
+            hint.classList.add('vf-quiz-hint');
+            hint.innerHTML = q.type === 'multi'
+                ? '<i class="fas fa-check-double" aria-hidden="true"></i> Pot haver-hi més d\'una resposta correcta: marca-les totes i prem «Comprova».'
+                : '<i class="fas fa-random" aria-hidden="true"></i> Tria un grup per a cada element i prem «Comprova».';
+            this.box.appendChild(hint);
+        }
+
+        const list = document.createElement('div');
+        list.classList.add('vf-quiz-options');
+        this.box.appendChild(list);
+
+        this.feedback = document.createElement('div');
+        this.feedback.classList.add('vf-quiz-feedback');
+        this.feedback.setAttribute('aria-live', 'polite');
+
+        if (q.type === 'sort') {
+            this.buildSort(q, list);
+        } else {
+            this.buildChoice(q, list);
+        }
+        this.box.appendChild(this.feedback);
+    }
+
+    // Opcions de resposta única o múltiple.
+    buildChoice(q, list) {
+        const selected = new Set();
+        const rows = q.opts.map((o, i) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.classList.add('vf-quiz-option');
+            const letter = document.createElement('span');
+            letter.classList.add('vf-quiz-letter');
+            letter.textContent = 'ABCDEFGHIJ'[i];
+            const txt = document.createElement('span');
+            txt.classList.add('vf-quiz-option-text');
+            txt.innerHTML = o.html;
+            b.append(letter, txt);
+            if (q.type === 'multi') {
+                b.setAttribute('aria-pressed', 'false');
+                b.addEventListener('click', () => {
+                    if (selected.has(i)) {
+                        selected.delete(i);
+                    } else {
+                        selected.add(i);
+                    }
+                    b.setAttribute('aria-pressed', selected.has(i) ? 'true' : 'false');
+                    b.classList.toggle('vf-quiz-selected', selected.has(i));
+                    check.disabled = selected.size === 0;
+                });
+            } else {
+                b.addEventListener('click', () => {
+                    selected.add(i);
+                    this.correctChoice(q, rows, selected);
+                });
+            }
+            const wrap = document.createElement('div');
+            wrap.classList.add('vf-quiz-option-wrap');
+            wrap.appendChild(b);
+            list.appendChild(wrap);
+            return { wrap: wrap, btn: b };
+        });
+
+        let check = null;
+        if (q.type === 'multi') {
+            check = this.checkButton(() => this.correctChoice(q, rows, selected));
+            check.disabled = true;
+            list.appendChild(check);
+        }
+    }
+
+    correctChoice(q, rows, selected) {
+        let ok = true;
+        q.opts.forEach((o, i) => {
+            if (o.correct !== selected.has(i)) {
+                ok = false;
+            }
+        });
+        rows.forEach((r, i) => {
+            const o = q.opts[i];
+            const sel = selected.has(i);
+            r.btn.disabled = true;
+            if (o.correct && sel) {
+                r.btn.classList.add('vf-quiz-correct');
+                r.btn.insertAdjacentHTML('beforeend', '<i class="fas fa-check vf-quiz-mark" aria-label="correcta"></i>');
+            } else if (o.correct) {
+                // Correcta però no marcada (només en resposta múltiple, o la bona en resposta única)
+                r.btn.classList.add(q.type === 'multi' ? 'vf-quiz-missed' : 'vf-quiz-correct');
+                r.btn.insertAdjacentHTML('beforeend', '<i class="fas fa-check vf-quiz-mark" aria-label="correcta"></i>');
+            } else if (sel) {
+                r.btn.classList.add('vf-quiz-wrong');
+                r.btn.insertAdjacentHTML('beforeend', '<i class="fas fa-times vf-quiz-mark" aria-label="la teua resposta"></i>');
+            }
+            this.optExplain(r.wrap, o);
+        });
+        // L'explicació de cada opció ja es veu davall d'ella; ací només va
+        // l'explicació general de la pregunta (si n'hi ha).
+        this.finish(ok, q.explain);
+    }
+
+    // Preguntes de classificar.
+    buildSort(q, list) {
+        const choice = new Array(q.opts.length).fill(null);
+        let check = null;
+        const rows = q.opts.map((o, i) => {
+            const row = document.createElement('div');
+            row.classList.add('vf-quiz-sort-row');
+            const txt = document.createElement('span');
+            txt.classList.add('vf-quiz-option-text');
+            txt.innerHTML = o.html;
+            const chips = document.createElement('span');
+            chips.classList.add('vf-quiz-sort-chips');
+            chips.setAttribute('role', 'group');
+            chips.setAttribute('aria-label', 'Grup per a: ' + VFQuiz.plain(o.html));
+            const btns = q.groups.map((g, gi) => {
+                const c = document.createElement('button');
+                c.type = 'button';
+                c.classList.add('vf-quiz-chip');
+                c.textContent = g;
+                c.setAttribute('aria-pressed', 'false');
+                c.addEventListener('click', () => {
+                    choice[i] = gi;
+                    btns.forEach((x, xi) => {
+                        x.classList.toggle('vf-quiz-chip-on', xi === gi);
+                        x.setAttribute('aria-pressed', xi === gi ? 'true' : 'false');
+                    });
+                    check.disabled = choice.some((x) => x === null);
+                });
+                chips.appendChild(c);
+                return c;
+            });
+            row.append(txt, chips);
+            const wrap = document.createElement('div');
+            wrap.classList.add('vf-quiz-option-wrap');
+            wrap.appendChild(row);
+            list.appendChild(wrap);
+            return { wrap: wrap, row: row, btns: btns };
+        });
+        check = this.checkButton(() => {
+            let ok = true;
+            rows.forEach((r, i) => {
+                const o = q.opts[i];
+                const right = q.groups[choice[i]] === o.group;
+                if (!right) {
+                    ok = false;
+                }
+                r.btns.forEach((b) => { b.disabled = true; });
+                r.row.classList.add(right ? 'vf-quiz-correct' : 'vf-quiz-wrong');
+                r.row.insertAdjacentHTML('beforeend', right
+                    ? '<i class="fas fa-check vf-quiz-mark" aria-label="correcta"></i>'
+                    : '<i class="fas fa-times vf-quiz-mark" aria-label="incorrecta"></i>');
+                if (!right) {
+                    const p = document.createElement('p');
+                    p.classList.add('vf-quiz-opt-explain');
+                    p.innerHTML = '<strong>Va en: ' + o.group + '.</strong> ' + o.explain;
+                    r.wrap.appendChild(p);
+                } else {
+                    this.optExplain(r.wrap, o);
+                }
+            });
+            this.finish(ok, q.explain);
+        });
+        check.disabled = true;
+        list.appendChild(check);
+    }
+
+    checkButton(fn) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.classList.add('btn', 'btn-primary', 'btn-short', 'vf-quiz-check');
+        b.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i> Comprova';
+        b.addEventListener('click', () => {
+            b.remove();
+            fn();
+        });
+        return b;
+    }
+
+    optExplain(wrap, o) {
+        if (!o.explain) {
+            return;
+        }
+        const p = document.createElement('p');
+        p.classList.add('vf-quiz-opt-explain');
+        p.innerHTML = o.explain;
+        wrap.appendChild(p);
+    }
+
+    finish(ok, explain) {
+        this.answers.push(ok);
+        if (ok) {
+            this.hits++;
+        }
+
+        // Actualitza els punts del marcador superior.
+        const dots = this.box.querySelectorAll('.vf-quiz-dot');
+        if (dots[this.current]) {
+            dots[this.current].classList.remove('vf-quiz-dot-now');
+            dots[this.current].classList.add(ok ? 'vf-quiz-dot-ok' : 'vf-quiz-dot-ko');
+        }
+
+        this.feedback.classList.add(ok ? 'vf-quiz-feedback-ok' : 'vf-quiz-feedback-ko');
+        const msg = document.createElement('p');
+        msg.innerHTML = (ok
+            ? '<i class="fas fa-check-circle" aria-hidden="true"></i> <strong>Correcte!</strong> '
+            : '<i class="fas fa-times-circle" aria-hidden="true"></i> <strong>No és aquesta.</strong> ')
+            + (explain || '');
+        this.feedback.appendChild(msg);
+
+        const next = document.createElement('button');
+        next.type = 'button';
+        next.classList.add('btn', 'btn-primary', 'btn-short');
+        const last = this.current === this.questions.length - 1;
+        next.innerHTML = last
+            ? 'Veure el resultat <i class="fas fa-flag-checkered" aria-hidden="true"></i>'
+            : 'Següent <i class="fas fa-arrow-right" aria-hidden="true"></i>';
+        next.addEventListener('click', () => {
+            if (last) {
+                this.showEnd();
+            } else {
+                this.current++;
+                this.showQuestion();
+            }
+        });
+        this.feedback.appendChild(next);
+        next.focus({ preventScroll: true });
+    }
+
+    showEnd() {
+        removeAllChildren(this.box);
+        this.current = this.questions.length;
+        this.box.appendChild(this.header());
+
+        const n = this.questions.length;
+        const ratio = this.hits / n;
+        const end = document.createElement('div');
+        end.classList.add('vf-quiz-end');
+
+        const trophy = document.createElement('div');
+        trophy.classList.add('vf-quiz-trophy');
+        trophy.innerHTML = ratio >= 0.9 ? '🏆' : ratio >= 0.7 ? '🥇' : ratio >= 0.5 ? '👍' : '💪';
+        trophy.setAttribute('aria-hidden', 'true');
+        end.appendChild(trophy);
+
+        const hits = document.createElement('p');
+        hits.classList.add('vf-quiz-hits');
+        hits.textContent = 'Has encertat ' + this.hits + ' de ' + n;
+        end.appendChild(hits);
+
+        if (this.scale > 0) {
+            const nota = Math.round(this.hits * this.scale / n * 100) / 100;
+            const p = document.createElement('p');
+            p.classList.add('vf-quiz-score');
+            p.textContent = 'Nota: ' + String(nota).replace('.', ',') + ' / ' + this.scale;
+            end.appendChild(p);
+        }
+
+        const stamp = document.createElement('p');
+        stamp.classList.add('vf-quiz-time');
+        const now = new Date();
+        stamp.textContent = this.title_ + ' · ' + now.toLocaleDateString('ca-ES') + ' ' + now.toLocaleTimeString('ca-ES', { hour: '2-digit', minute: '2-digit' });
+        end.appendChild(stamp);
+
+        const msg = document.createElement('p');
+        msg.classList.add('vf-quiz-final');
+        msg.innerHTML = '<i class="fas fa-user-secret" aria-hidden="true"></i> ' + processTextBoldAndLinks(this.finalMsg);
+        end.appendChild(msg);
+
+        const again = document.createElement('button');
+        again.type = 'button';
+        again.classList.add('btn', 'btn-primary', 'btn-primary-inverse', 'btn-short');
+        again.innerHTML = '<i class="fas fa-redo" aria-hidden="true"></i> Torna a començar';
+        again.addEventListener('click', () => this.start());
+        end.appendChild(again);
+
+        this.box.appendChild(end);
+    }
+
+    static plain(html) {
+        const d = document.createElement('div');
+        d.innerHTML = html;
+        return d.textContent;
+    }
+
+}
+
+customElements.define('vf-quiz', VFQuiz);
+
 ;/* ---- components/vf-quote.js ---- */
 class VFQuote extends VFElement {
     render() {
@@ -2456,6 +4482,227 @@ class VFRow extends VFElement {
 }
 
 customElements.define('vf-row', VFRow);
+
+;/* ---- components/vf-semafor.js ---- */
+// vf-semafor: «Semàfor de fonts» interactiu. Per a una font, l'alumne
+// valora 5 aspectes (autor, data, fonts que cita, domini i to) en verd,
+// groc o roig, i el semàfor li diu si se'n pot fiar.
+//
+//   <vf-semafor></vf-semafor>
+//
+// Regla: 4-5 verds, font fiable; 2-3 verds, fiable amb cautela; 0-1, no te'n
+// fies. Atributs: styles, classes.
+class VFSemafor extends VFElement {
+
+    render() {
+        const box = document.createElement('div');
+        box.classList.add('vf-semafor');
+
+        const head = document.createElement('div');
+        head.classList.add('vf-semafor-head');
+        head.innerHTML = '<span class="vf-semafor-lights" aria-hidden="true"><i></i><i></i><i></i></span> Semàfor de fonts';
+        box.appendChild(head);
+
+        const nameLabel = document.createElement('label');
+        nameLabel.classList.add('vf-semafor-name');
+        nameLabel.textContent = 'Font que valores (nom o adreça):';
+        const name = document.createElement('input');
+        name.type = 'text';
+        name.classList.add('form-control');
+        name.placeholder = 'p. ex. web del fabricant del mòbil';
+        nameLabel.appendChild(name);
+        box.appendChild(nameLabel);
+
+        const choices = {};
+        const table = document.createElement('div');
+        table.classList.add('vf-semafor-rows');
+        VFSemafor.ASPECTS.forEach((a, idx) => {
+            const row = document.createElement('div');
+            row.classList.add('vf-semafor-row');
+            const q = document.createElement('p');
+            q.classList.add('vf-semafor-q');
+            q.innerHTML = '<i class="fas ' + a.icon + '" aria-hidden="true"></i> <strong>' + a.name + '</strong> · ' + a.q;
+            row.appendChild(q);
+            const opts = document.createElement('div');
+            opts.classList.add('vf-semafor-opts');
+            opts.setAttribute('role', 'radiogroup');
+            opts.setAttribute('aria-label', a.name);
+            ['verd', 'groc', 'roig'].forEach((c, k) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.classList.add('vf-semafor-opt', 'vf-semafor-' + c);
+                b.setAttribute('role', 'radio');
+                b.setAttribute('aria-checked', 'false');
+                const icons = ['fa-check', 'fa-question', 'fa-times'];
+                b.innerHTML = '<i class="fas ' + icons[k] + '" aria-hidden="true"></i> ' + a.opts[k];
+                b.addEventListener('click', () => {
+                    choices[idx] = c;
+                    opts.querySelectorAll('button').forEach((x) => {
+                        x.classList.toggle('vf-semafor-on', x === b);
+                        x.setAttribute('aria-checked', x === b ? 'true' : 'false');
+                    });
+                    paint();
+                });
+                opts.appendChild(b);
+            });
+            row.appendChild(opts);
+            table.appendChild(row);
+        });
+        box.appendChild(table);
+
+        const result = document.createElement('div');
+        result.classList.add('vf-semafor-result');
+        result.setAttribute('aria-live', 'polite');
+        box.appendChild(result);
+
+        const reset = document.createElement('button');
+        reset.type = 'button';
+        reset.classList.add('btn', 'btn-primary', 'btn-primary-inverse', 'btn-short');
+        reset.innerHTML = '<i class="fas fa-redo" aria-hidden="true"></i> Valora una altra font';
+        reset.addEventListener('click', () => {
+            Object.keys(choices).forEach((k) => delete choices[k]);
+            name.value = '';
+            box.querySelectorAll('.vf-semafor-opt').forEach((x) => {
+                x.classList.remove('vf-semafor-on');
+                x.setAttribute('aria-checked', 'false');
+            });
+            paint();
+        });
+        box.appendChild(reset);
+
+        const paint = () => {
+            const vals = Object.keys(choices).map((k) => choices[k]);
+            const verds = vals.filter((v) => v === 'verd').length;
+            const missing = VFSemafor.ASPECTS.length - vals.length;
+            result.className = 'vf-semafor-result';
+            if (vals.length === 0) {
+                result.innerHTML = 'Valora els 5 aspectes per a encendre el semàfor.';
+                return;
+            }
+            let txt = '<strong>' + verds + ' verds</strong> de 5. ';
+            if (missing > 0) {
+                txt += 'Et falten ' + missing + ' aspectes per valorar.';
+            } else if (verds >= 4) {
+                result.classList.add('vf-semafor-res-verd');
+                txt = '<i class="fas fa-check-circle" aria-hidden="true"></i> ' + txt + '<strong>Font fiable.</strong> Igualment, contrasta-la amb altres fonts.';
+            } else if (verds >= 2) {
+                result.classList.add('vf-semafor-res-groc');
+                txt = '<i class="fas fa-exclamation-circle" aria-hidden="true"></i> ' + txt + '<strong>Fiable amb cautela.</strong> Busca què diuen altres fonts.';
+            } else {
+                result.classList.add('vf-semafor-res-roig');
+                txt = '<i class="fas fa-times-circle" aria-hidden="true"></i> ' + txt + '<strong>No te\'n fies.</strong> Busca una font millor.';
+            }
+            result.innerHTML = txt;
+        };
+        paint();
+
+        processClasses(box, this.getAttribute('classes'));
+        processStyles(box, this.getAttribute('styles'));
+        this.innerHTML = '';
+        this.appendChild(box);
+    }
+
+}
+
+VFSemafor.ASPECTS = [
+    { name: 'Autor', icon: 'fa-user-tie', q: 'Qui ho signa? Té nom i en sap del tema?', opts: ['Expert identificable', 'Signa, però no sé qui és', 'Anònim o àlies'] },
+    { name: 'Data', icon: 'fa-calendar-alt', q: 'Quan es va publicar? Està al dia?', opts: ['Recent o encara vàlida', 'Antiga, però el tema canvia poc', 'Sense data o desfasada'] },
+    { name: 'Fonts que cita', icon: 'fa-link', q: 'D\'on trau les dades?', opts: ['Cita fonts que puc consultar', '«Diuen els experts»', 'No cita res'] },
+    { name: 'Domini', icon: 'fa-globe', q: 'De qui és la web?', opts: ['Organisme, universitat, mitjà o fabricant', 'Blog, fòrum o botiga', 'Web estranya o plena d\'anuncis'] },
+    { name: 'To', icon: 'fa-comment-dots', q: 'Com ho explica?', opts: ['Neutre, amb dades', 'Una mica persuasiu', 'Alarmista: «comparteix ja!»'] }
+];
+
+customElements.define('vf-semafor', VFSemafor);
+
+;/* ---- components/vf-stamp.js ---- */
+// vf-stamp: segell (o casella de missió) de l'Agència de Ciberagents.
+//
+//   <vf-stamp key="ds-guardia-claus" icon="fa-key" session="S2"
+//             condition="Crea una contrasenya forta i la recorda al final de la classe.">
+//       Guardià de claus
+//   </vf-stamp>
+//
+//   <vf-stamp key="ds-s1" kind="missio" session="S1">Missió complida</vf-stamp>
+//
+// L'alumne el marca quan el professorat li l'ha donat; es guarda en el
+// localStorage del navegador (vfAgenciaSet, scripts/utils.js) i el lligen
+// també vf-levels i el carnet digital. Atributs: key (obligatori, únic en
+// tot el lloc: prefixa'l amb la unitat, p. ex. «ds-»), icon (FontAwesome),
+// session, condition, kind («segell» per defecte o «missio»), styles,
+// classes.
+class VFStamp extends VFElement {
+
+    render() {
+        const key = this.getAttribute('key');
+        if (!key) {
+            console.warn('vf-stamp: falta el atributo "key"');
+            return;
+        }
+        const kind = this.getAttribute('kind') === 'missio' ? 'missio' : 'segell';
+        const icon = this.getAttribute('icon') || (kind === 'missio' ? 'fa-check' : 'fa-certificate');
+        const session = this.getAttribute('session') || '';
+        const condition = this.getAttribute('condition') || '';
+        const name = this.textContent.trim() || (kind === 'missio' ? 'Missió complida' : 'Segell');
+
+        const box = document.createElement('div');
+        box.classList.add('vf-stamp', 'vf-stamp-' + kind);
+
+        const badge = document.createElement('div');
+        badge.classList.add('vf-stamp-badge');
+        badge.setAttribute('aria-hidden', 'true');
+        badge.innerHTML = '<i class="fas ' + icon + '"></i>';
+
+        const info = document.createElement('div');
+        info.classList.add('vf-stamp-info');
+        const label = document.createElement('p');
+        label.classList.add('vf-stamp-label');
+        label.textContent = (kind === 'missio' ? 'Casella de missió' : 'Segell') + (session ? ' · ' + session : '');
+        const title = document.createElement('p');
+        title.classList.add('vf-stamp-name');
+        title.textContent = name;
+        info.append(label, title);
+        if (condition) {
+            const c = document.createElement('p');
+            c.classList.add('vf-stamp-condition');
+            c.innerHTML = processTextBoldAndLinks(condition);
+            info.appendChild(c);
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.classList.add('btn', 'btn-short', 'vf-stamp-btn');
+        info.appendChild(btn);
+
+        const paint = () => {
+            const got = !!vfAgenciaGet()[key];
+            box.classList.toggle('vf-stamp-got', got);
+            btn.setAttribute('aria-pressed', got ? 'true' : 'false');
+            btn.innerHTML = got
+                ? '<i class="fas fa-check-circle" aria-hidden="true"></i> Aconseguit! (desmarca)'
+                : '<i class="far fa-circle" aria-hidden="true"></i> El professorat me l\'ha donat';
+        };
+        btn.addEventListener('click', () => {
+            const got = !!vfAgenciaGet()[key];
+            vfAgenciaSet(key, !got);
+            if (!got) {
+                box.classList.add('vf-stamp-pop');
+                setTimeout(() => box.classList.remove('vf-stamp-pop'), 700);
+            }
+        });
+        document.addEventListener('vf-agencia-change', paint);
+        paint();
+
+        box.append(badge, info);
+        processClasses(box, this.getAttribute('classes'));
+        processStyles(box, this.getAttribute('styles'));
+
+        this.innerHTML = '';
+        this.appendChild(box);
+    }
+
+}
+
+customElements.define('vf-stamp', VFStamp);
 
 ;/* ---- components/vf-step.js ---- */
 class VFStep extends VFElement {

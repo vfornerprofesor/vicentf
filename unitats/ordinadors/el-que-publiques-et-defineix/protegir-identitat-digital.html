@@ -40,8 +40,9 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🛡️ Com protegir la teua identitat digital</title>
+    <title>Protegir la identitat digital · El que publiques et defineix</title>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <link rel="stylesheet" href="unitats/ordinadors/agencia-ciberagents/agencia.css">
 
     <div id="header"></div>
     <script>$('#header').load('header.html');</script>
@@ -65,35 +66,98 @@
     <div id="menu"></div>
     <script>$('#menu').load('menu.html');</script>
     <div id="content">
-        <vf-title level="1">
-            🛡️ Com protegir la teua identitat digital
-        </vf-title>
+        <vf-title level="1" subtitle="Tema del vídeo · Protegir la identitat digital">Com protegir la teua identitat digital</vf-title>
 
-             <vf-title level="2">✅ Informació que ha d’aparèixer al vídeo</vf-title>
-        <vf-content>
-            <vf-text>Què és la identitat digital (com et veuen i et representes a internet).</vf-text>
-            <vf-text>Diferència entre identitat digital i petjada digital.</vf-text>
-            <vf-text>Perills de compartir massa informació personal.</vf-text>
-            <vf-text>Com protegir la teua identitat: contrasenyes segures, configuració de privacitat, evitar
-                geolocalització pública, etc.</vf-text>
-            <vf-text>Bons hàbits en xarxes socials.</vf-text>
-        </vf-content>
-        <vf-title level="2">🔍 Tips per buscar informació</vf-title>
-        <vf-content>
-            <vf-text>Buscar "protección identidad digital jóvenes" o "cómo proteger mi identidad en internet".</vf-text>
+        <div class="center">
+            <vf-badge>1r ESO</vf-badge>
+            <vf-badge>Investigació (S3) · Guió (S4)</vf-badge>
+        </div>
 
-            <vf-text>Fonts recomanades:
-                [Pantallas Amigas](https://www.pantallasamigas.net/),
-                [Guies d'INCIBE](https://www.incibe.es/),
-                [INCIBE - Privacidad, identidad digital y reputación](https://www.incibe.es/menores/materiales/privacidad-identidad-digital-y-reputacion)
-            </vf-text>
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/el-que-publiques-et-defineix/index.html"><i class="fas fa-map" aria-hidden="true"></i> Mapa de la unitat</vf-btn>
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/agencia-ciberagents/carnet.html?unitat=eqped"><i class="fas fa-id-card" aria-hidden="true"></i> El meu carnet d'agent</vf-btn>
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/agencia-ciberagents/personatges.html"><i class="fas fa-users" aria-hidden="true"></i> Qui és qui</vf-btn>
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/el-que-publiques-et-defineix/caixa-eines.html"><i class="fas fa-toolbox" aria-hidden="true"></i> Caixa d'eines del cineasta</vf-btn>
+
+        <div id="vf-index" levels="2,3"></div>
+
+        <vf-content>
+            <vf-mission session="S3" title="Algú s'ha fet passar pel Pau">Un compte fals amb les fotos del Pau demana diners als seus amics. Descobriu com ho va aconseguir i tanqueu-li la porta.</vf-mission>
         </vf-content>
 
+        <vf-title level="2">El cas de l'Institut Píxel</vf-title>
+        <vf-content>
+            <vf-text>Algú obri el compte «pau_oficial_pixel» amb les fotos públiques del Pau i escriu als seus amics demanant-los diners. Ho va tindre fàcil: perfil obert i la contrasenya «pau2012».</vf-text>
+            <vf-post author="pau_oficial_pixel" handle="missatge privat" avatar="assets/unitats/ordinadors/agencia-ciberagents/pau.svg" network="FotoNova" label="Cas" time="fa 20 min">Ei! Sóc el Pau, m'han robat el mòbil 😩 Em pots fer un Bizum de 20 € a este número? Demà t'ho torne, de veres!</vf-post>
+        </vf-content>
+
+        <vf-title level="2">Minijoc de comprovació</vf-title>
+        <vf-content>
+            <vf-text>4 preguntes sobre el cas. Després de cada resposta veureu per què cada opció és (o no és) correcta. No compta en la nota: és per a comprovar que ho teniu clar abans d'investigar.</vf-text>
+            <vf-quiz title="Protegir la identitat digital: comprova-ho" scale="0" final="Ja teniu el cas al cap. Ara, a investigar: obriu la fitxa de fonts i busqueu dades per al vostre vídeo.">
+                <vf-q groups="Identitat digital|Petjada digital">A quin concepte correspon cada definició?
+                    <vf-opt group="Identitat digital" explain="És la imatge que construeixes (i que construeixen de tu).">Com et representes i com et veuen en línia.</vf-opt>
+                    <vf-opt group="Petjada digital" explain="Cada acció deixa una marca, la vulgues o no.">El rastre que deixes en tot el que fas en línia.</vf-opt>
+                </vf-q>
+                <vf-q>Quina contrasenya és més segura?
+                    <vf-opt explain="Nom i any: s'endevina en segons.">pau2013</vf-opt>
+                    <vf-opt explain="Massa previsible.">Pau12345!</vf-opt>
+                    <vf-opt correct explain="Llarga, sense dades teues i fàcil de recordar.">GatsBlausMengenPizza#47</vf-opt>
+                </vf-q>
+                <vf-q multi>Què ha de fer el Pau?
+                    <vf-opt correct explain="La plataforma el pot tancar.">Denunciar el compte fals a la plataforma.</vf-opt>
+                    <vf-opt correct explain="Així no cauran en l'engany.">Avisar els seus contactes.</vf-opt>
+                    <vf-opt correct explain="No ho ha de resoldre sol.">Dir-ho a una persona adulta.</vf-opt>
+                    <vf-opt correct explain="Tanca la porta per on han entrat.">Canviar les contrasenyes.</vf-opt>
+                    <vf-opt explain="Això també és suplantar algú i ho empitjora tot.">Fer un altre compte fals per a venjar-se.</vf-opt>
+                </vf-q>
+                <vf-q explain="Necessiten també el codi que arriba al teu mòbil.">Vertader o fals: «Amb la verificació en dos passos, encara que sàpien la meua contrasenya, ho tindran molt més difícil per a entrar».
+                    <vf-opt correct>Vertader</vf-opt>
+                    <vf-opt>Fals</vf-opt>
+                </vf-q>
+
+            </vf-quiz>
+        </vf-content>
+
+        <vf-title level="2">Exemple de guió en 3 línies</vf-title>
+        <vf-content>
+            <vf-text>Este és el punt de partida de la *sessió 4*. El vostre vídeo durarà 2-3 minuts (1 minut ≈ 130 paraules): l'ampliareu amb les vostres dades, amb el vostre estil i amb l'escena obligatòria *«Què diu de tu publicar o compartir això»*.</vf-text>
+            <vf-steps>
+            <vf-step title="Inici"><vf-quote>«Algú ha obert un compte amb les fotos del Pau i demana diners als seus amics.»</vf-quote></vf-step>
+            <vf-step title="Desenvolupament"><vf-quote>«Només li va fer falta una contrasenya fàcil i un perfil obert.»</vf-quote></vf-step>
+            <vf-step title="Tancament"><vf-quote>«Contrasenya llarga, verificació en dos passos i perfil privat: tres cadenats per a la teua identitat.»</vf-quote></vf-step>
+            </vf-steps>
+        </vf-content>
+
+        <vf-title level="2">Informació que ha d'aparéixer al vídeo</vf-title>
+        <vf-content>
+            <vf-list>
+            <li>Què és la identitat digital (com et veuen i et representes a internet).</li>
+            <li>Diferència entre identitat digital i petjada digital.</li>
+            <li>Perills de compartir massa informació personal.</li>
+            <li>Com protegir la teua identitat: contrasenyes segures, configuració de privacitat, evitar la geolocalització pública, etc.</li>
+            <li>Bons hàbits en xarxes socials.</li>
+                <li>Una escena que explique *què diu de tu* publicar o compartir allò del tema (la petjada que deixa).</li>
+            </vf-list>
+        </vf-content>
+
+        <vf-title level="2">Consells de cerca i fonts recomanades</vf-title>
+        <vf-content>
+            <vf-text>Busqueu, per exemple: <code>protección identidad digital jóvenes</code> o <code>cómo proteger mi identidad en internet</code>.</vf-text>
+            <vf-text>Recordeu els trucs de l'Agència: *"cometes"* per a una frase exacta, *site:* per a buscar dins d'una web (per exemple <code>identitat digital site:is4k.es</code>) i el filtre d'eines per *data*.</vf-text>
+            <vf-text>Fonts recomanades:</vf-text>
+            <vf-list>
+            <li>[Pantallas Amigas](https://www.pantallasamigas.net/)</li>
+            <li>[INCIBE: privacitat, identitat digital i reputació](https://www.incibe.es/menores/materiales/privacidad-identidad-digital-y-reputacion)</li>
+            <li>[Internet Segura for Kids (IS4K): identitat digital](https://www.is4k.es/necesitas-saber/identidad-digital)</li>
+            <li>[Guies d'INCIBE](https://www.incibe.es/)</li>
+            </vf-list>
+            <vf-callout type="recorda">Per a cada font apunteu en la *fitxa de fonts*: nom, enllaç, qui l'escriu, data, una dada amb paraules vostres i una segona font que la confirme.</vf-callout>
+            <vf-btn classes="btn-short" link="unitats/ordinadors/el-que-publiques-et-defineix/fase-1-investigacio.html#fitxa-de-fonts"><i class="fas fa-clipboard-list" aria-hidden="true"></i> Fitxa de fonts (sessió 3)</vf-btn>
+            <vf-btn classes="btn-short" inverse link="unitats/ordinadors/el-que-publiques-et-defineix/fase-2-preproduccio.html"><i class="fas fa-pen-nib" aria-hidden="true"></i> Següent: del cas al guió</vf-btn>
+        </vf-content>
     </div>
     <div id="footer"></div>
     <script>$('#footer').load('footer.html');</script>
-    </div>
-
 
 </body>
 

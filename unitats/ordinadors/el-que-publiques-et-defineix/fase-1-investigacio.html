@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <style>
+        /* Pantalla de carrega: evita el flaix de contingut sense estils
+           mentre header.html (que porta tot el CSS/JS propi) encara no ha
+           arribat. Colors en literal, no variables de general.css: eixe
+           fitxer encara no ha carregat en este punt. */
+        #loading {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #6d5fb3;
+            transition: opacity .3s ease;
+        }
+        #loading.vf-loading-hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+        #loading .vf-spinner {
+            width: 48px;
+            height: 48px;
+            border: 5px solid rgba(255, 255, 255, .35);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: vf-spin .8s linear infinite;
+        }
+
+        @keyframes vf-spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+    <base href="../../../">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investigació · El que publiques et defineix</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <link rel="stylesheet" href="unitats/ordinadors/agencia-ciberagents/agencia.css">
+
+    <div id="header"></div>
+    <script>$('#header').load('header.html');</script>
+
+</head>
+
+<body>
+    <div id="loading">
+        <div class="vf-spinner"></div>
+    </div>
+    <script>
+        // Xarxa de seguretat independent de header.html: si per qualsevol
+        // motiu no arriba a carregar (CDN caiguda, error de xarxa...), no
+        // ens quedem amb l'espera infinita.
+        setTimeout(function () {
+            var l = document.getElementById('loading');
+            if (l) { l.style.display = 'none'; }
+        }, 5000);
+    </script>
+
+    <div id="menu"></div>
+    <script>$('#menu').load('menu.html');</script>
+    <div id="content">
+        <vf-title level="1" subtitle="Nivell 1 · Investigació">Investigació</vf-title>
+
+        <div class="center">
+            <vf-badge>1r ESO</vf-badge>
+            <vf-badge>Sessions 1 · 2 · 3</vf-badge>
+        </div>
+
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/el-que-publiques-et-defineix/index.html"><i class="fas fa-map" aria-hidden="true"></i> Mapa de la unitat</vf-btn>
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/agencia-ciberagents/carnet.html?unitat=eqped"><i class="fas fa-id-card" aria-hidden="true"></i> El meu carnet d'agent</vf-btn>
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/agencia-ciberagents/personatges.html"><i class="fas fa-users" aria-hidden="true"></i> Qui és qui</vf-btn>
+
+        <div id="vf-index" levels="2,3"></div>
+
+        <!-- ============================================================ S1 -->
+        <vf-title level="2">Sessió 1 · El repte dels 5 minuts</vf-title>
+        <vf-content>
+            <vf-mission session="S1" title="Nova missió">Ja sou agents. Ara la missió és formar altres adolescents. Primer, comproveu què pot saber qualsevol amb el que publiquem.</vf-mission>
+
+            <vf-title level="3">A1. El repte dels 5 minuts</vf-title>
+        <a class="ag-play" href="unitats/ordinadors/el-que-publiques-et-defineix/perfil-mar.html">
+            <img src="assets/unitats/ordinadors/agencia-ciberagents/mar.svg" alt="">
+            <span>
+                <span class="ag-play-title">El perfil de la Mar</span>
+                <span class="ag-play-desc">La influencer de l'Institut Píxel. 5 minuts per parelles per a esbrinar on viu, a quin institut va i quan està sola a casa.</span>
+                <span class="ag-play-go"><i class="fas fa-stopwatch" aria-hidden="true"></i> Comença el repte</span>
+            </span>
+        </a>
+        <div class="ag-nivells">
+            <div class="ag-nivell ag-nivell-basic"><span class="ag-nivell-tag">Nivell bàsic</span><vf-text>Les tres preguntes amb una pista per a cada una («mira els fons de les fotos»).</vf-text></div>
+            <div class="ag-nivell ag-nivell-estandard"><span class="ag-nivell-tag">Nivell estàndard</span><vf-text>Les tres preguntes sense pistes.</vf-text></div>
+            <div class="ag-nivell ag-nivell-ampliacio"><span class="ag-nivell-tag">Ampliació</span><vf-text>Troba una quarta dada (una rutina) i reescriu una publicació perquè diga el mateix sense exposar-la.</vf-text></div>
+        </div>
+
+            <vf-title level="3">Idees clau</vf-title>
+            <vf-concepts>
+                <vf-concept icon="fa-user-circle" title="Identitat digital">Com et representes i com et veuen en línia: nom o àlies, foto o avatar, el que publiques i el que diuen de tu.</vf-concept>
+                <vf-concept icon="fa-hand-pointer" title="Petjada activa" color="blau">El que deixes tu a propòsit: fotos, comentaris, m'agrada, bio…</vf-concept>
+                <vf-concept icon="fa-satellite-dish" title="Petjada passiva" color="groc">El que es guarda de tu sense que ho notes: ubicació, cerques, pàgines visitades…</vf-concept>
+                <vf-concept icon="fa-id-card" title="Dada personal" color="roig">Tot el que permet identificar-te o trobar-te: nom complet, adreça, centre, horaris, la teua cara…</vf-concept>
+                <vf-concept icon="fa-handshake" title="Consentiment" color="verd">Demanar permís i que l'altra persona diga que sí <em>abans</em> de publicar una foto o una dada seua.</vf-concept>
+            </vf-concepts>
+            <vf-btn classes="btn-short" link="https://www.youtube.com/watch?v=2PnYNAO_9CI"><i class="fab fa-youtube" aria-hidden="true"></i> Vídeo: «Tu identidad digital depende de ti» (IS4K)</vf-btn>
+
+            <vf-title level="3">El repte, el Festival i els grups</vf-title>
+            <vf-text>Grups de tres (parelles si no quadra) amb rols que aniran rotant: *portaveu*, *documentalista* i *editor/a*. Trieu un tema (cap tema més de dues vegades en la classe):</vf-text>
+        <div class="eq-temes">
+            <a class="eq-tema" href="unitats/ordinadors/el-que-publiques-et-defineix/noticies-falses.html"><i class="fas fa-newspaper" aria-hidden="true"></i><span><strong>Notícies falses</strong><small>Com detectar una notícia falsa</small></span></a>
+            <a class="eq-tema" href="unitats/ordinadors/el-que-publiques-et-defineix/protegir-identitat-digital.html"><i class="fas fa-user-lock" aria-hidden="true"></i><span><strong>Protegir la identitat digital</strong><small>Com protegir la teua identitat digital</small></span></a>
+            <a class="eq-tema" href="unitats/ordinadors/el-que-publiques-et-defineix/petjada-digital.html"><i class="fas fa-shoe-prints" aria-hidden="true"></i><span><strong>Petjada digital</strong><small>Què és la petjada digital i per què importa</small></span></a>
+            <a class="eq-tema" href="unitats/ordinadors/el-que-publiques-et-defineix/discursos-odi-internet.html"><i class="fas fa-comment-slash" aria-hidden="true"></i><span><strong>Discursos d'odi</strong><small>Com evitar difondre discursos d'odi a internet</small></span></a>
+            <a class="eq-tema" href="unitats/ordinadors/el-que-publiques-et-defineix/perfil-digital-segur.html"><i class="fas fa-id-badge" aria-hidden="true"></i><span><strong>Perfil digital segur</strong><small>Com crear un perfil digital segur i responsable</small></span></a>
+        </div>
+            <vf-btn classes="btn-short" inverse link="unitats/ordinadors/el-que-publiques-et-defineix/festival.html"><i class="fas fa-star" aria-hidden="true"></i> Bases del Festival</vf-btn>
+
+            <vf-stamp key="eqped-s1" kind="missio" session="S1">Repte dels 5 minuts superat</vf-stamp>
+        </vf-content>
+
+        <!-- ============================================================ S2 -->
+        <vf-title level="2">Sessió 2 · Circuit de cinc estacions</vf-title>
+        <vf-content>
+            <vf-mission session="S2" title="Cinc casos al Píxel">Cinc casos de l'Institut Píxel esperen agents. Resoleu-los estació a estació i guanyeu els cinc segells.</vf-mission>
+
+            <vf-title level="3">A2. Com funciona el circuit</vf-title>
+            <vf-steps>
+                <vf-step title="5 minuts tu sol/a">Llig el cas i contesta les dues preguntes en el teu <strong>carnet d'agent</strong> (blocs A-E).</vf-step>
+                <vf-step title="4 minuts en grup">Poseu en comú les respostes i escriviu-ne una de consensuada en la <strong>fitxa de grup</strong>.</vf-step>
+                <vf-step title="Canvi d'estació">Al senyal, passeu a la següent. 5 estacions de 9 minuts.</vf-step>
+            </vf-steps>
+            <a class="ag-play" href="unitats/ordinadors/el-que-publiques-et-defineix/circuit-estacions.html">
+                <img src="assets/unitats/ordinadors/agencia-ciberagents/pau.svg" alt="">
+                <span>
+                    <span class="ag-play-title">Les cinc estacions</span>
+                    <span class="ag-play-desc">Notícies falses · Discursos d'odi · Petjada digital · Dades personals · Perfil segur.</span>
+                    <span class="ag-play-go"><i class="fas fa-map-signs" aria-hidden="true"></i> Obri les fitxes</span>
+                </span>
+            </a>
+            <vf-btn classes="btn-short" link="unitats/ordinadors/agencia-ciberagents/carnet.html?unitat=eqped"><i class="fas fa-id-card" aria-hidden="true"></i> Carnet d'agent (blocs A-E)</vf-btn>
+        <div class="ag-nivells">
+            <div class="ag-nivell ag-nivell-basic"><span class="ag-nivell-tag">Nivell bàsic</span><vf-text>Preguntes amb pista (desplegable de cada estació).</vf-text></div>
+            <div class="ag-nivell ag-nivell-estandard"><span class="ag-nivell-tag">Nivell estàndard</span><vf-text>Les dues preguntes de cada estació.</vf-text></div>
+            <div class="ag-nivell ag-nivell-ampliacio"><span class="ag-nivell-tag">Ampliació</span><vf-text>Reescriviu el cas perquè siga segur o fiable.</vf-text></div>
+        </div>
+
+            <vf-title level="3">Fitxa de grup del circuit</vf-title>
+            <table class="table table-bordered ag-fitxa">
+                <thead><tr><th>Estació</th><th>Pregunta 1 (5 punts)</th><th>Pregunta 2 (5 punts)</th><th>Nota (0-10)</th></tr></thead>
+                <tbody>
+                    <tr><td>1. Notícies falses</td><td>Tres senyals:</td><td>Explicació per a 6é:</td><td></td></tr>
+                    <tr><td>2. Discursos d'odi</td><td>Comentari d'odi i per què:</td><td>Dany a la persona:</td><td></td></tr>
+                    <tr><td>3. Petjada digital</td><td>Activa / passiva:</td><td>Conseqüència futura:</td><td></td></tr>
+                    <tr><td>4. Dades personals</td><td>Dades que no s'han de publicar:</td><td>Risc d'una d'elles:</td><td></td></tr>
+                    <tr><td>5. Perfil segur</td><td>Tres canvis:</td><td>Per què protegeixen:</td><td></td></tr>
+                </tbody>
+            </table>
+
+            <vf-title level="3">Segells d'estació</vf-title>
+            <vf-stamp key="eqped-antibulos" icon="fa-newspaper" session="S2" condition="Estació 1 · Notícies falses: resposta en el carnet i en la fitxa de grup.">Antibulos</vf-stamp>
+            <vf-stamp key="eqped-veu-respectuosa" icon="fa-comment-slash" session="S2" condition="Estació 2 · Discursos d'odi: resposta en el carnet i en la fitxa de grup.">Veu respectuosa</vf-stamp>
+            <vf-stamp key="eqped-lector-petjades" icon="fa-shoe-prints" session="S2" condition="Estació 3 · Petjada digital: resposta en el carnet i en la fitxa de grup.">Lector/a de petjades</vf-stamp>
+            <vf-stamp key="eqped-guardia-dades" icon="fa-user-lock" session="S2" condition="Estació 4 · Dades personals: resposta en el carnet i en la fitxa de grup.">Guardià/ana de dades</vf-stamp>
+            <vf-stamp key="eqped-arquitecte-perfils" icon="fa-drafting-compass" session="S2" condition="Estació 5 · Perfil segur: resposta en el carnet i en la fitxa de grup.">Arquitecte/a de perfils</vf-stamp>
+
+            <vf-callout type="recorda">Tancament: *quina dada no publicaríeu mai després d'avui?* Escriu-la en la contraportada del carnet.</vf-callout>
+            <vf-stamp key="eqped-s2" kind="missio" session="S2">Circuit completat</vf-stamp>
+        </vf-content>
+
+        <!-- ============================================================ S3 -->
+        <vf-title level="2">Sessió 3 · Recerca i fitxa de fonts</vf-title>
+        <vf-content>
+            <vf-mission session="S3" title="Ningú explica el que no ha comprovat">Cada grup investiga el seu tema. Abans d'ensenyar res a ningú, cal comprovar-ho en dues fonts.</vf-mission>
+
+            <vf-title level="3">Repte flaix: els trucs de cerca de l'Agència</vf-title>
+            <vf-text>Recordeu-los de «Digitalització saludable»? Feu una cerca de prova cadascun amb el vostre tema.</vf-text>
+            <vf-concepts>
+                <vf-concept icon="fa-quote-right" title="Cometes">Busca la frase exacta: <code>"petjada digital"</code></vf-concept>
+                <vf-concept icon="fa-globe" title="site:">Busca dins d'una web: <code>petjada digital site:is4k.es</code></vf-concept>
+                <vf-concept icon="fa-calendar-alt" title="Filtre de data">En el cercador, *Eines → Qualsevol data → Últim any*: només resultats recents.</vf-concept>
+            </vf-concepts>
+
+            <vf-title level="3">A3. El minijoc i la recerca del vostre tema</vf-title>
+            <vf-steps>
+                <vf-step title="Minijoc (10 min)">Obriu la pàgina del vostre tema, llegiu el cas de l'Institut Píxel i supereu el minijoc de 4 preguntes.</vf-step>
+                <vf-step title="Recerca guiada (25 min)">Amb la llista «Informació que ha d'aparéixer al vídeo» i les fonts recomanades, busqueu dades per a cada punt.</vf-step>
+                <vf-step title="Fitxa de fonts (10 min)">Apunteu cada font en la fitxa. Ha d'estar feta per a poder validar el guió.</vf-step>
+            </vf-steps>
+        <div class="eq-temes">
+            <a class="eq-tema" href="unitats/ordinadors/el-que-publiques-et-defineix/noticies-falses.html"><i class="fas fa-newspaper" aria-hidden="true"></i><span><strong>Notícies falses</strong><small>Com detectar una notícia falsa</small></span></a>
+            <a class="eq-tema" href="unitats/ordinadors/el-que-publiques-et-defineix/protegir-identitat-digital.html"><i class="fas fa-user-lock" aria-hidden="true"></i><span><strong>Protegir la identitat digital</strong><small>Com protegir la teua identitat digital</small></span></a>
+            <a class="eq-tema" href="unitats/ordinadors/el-que-publiques-et-defineix/petjada-digital.html"><i class="fas fa-shoe-prints" aria-hidden="true"></i><span><strong>Petjada digital</strong><small>Què és la petjada digital i per què importa</small></span></a>
+            <a class="eq-tema" href="unitats/ordinadors/el-que-publiques-et-defineix/discursos-odi-internet.html"><i class="fas fa-comment-slash" aria-hidden="true"></i><span><strong>Discursos d'odi</strong><small>Com evitar difondre discursos d'odi a internet</small></span></a>
+            <a class="eq-tema" href="unitats/ordinadors/el-que-publiques-et-defineix/perfil-digital-segur.html"><i class="fas fa-id-badge" aria-hidden="true"></i><span><strong>Perfil digital segur</strong><small>Com crear un perfil digital segur i responsable</small></span></a>
+        </div>
+
+            <vf-title level="3">Fitxa de fonts</vf-title>
+            <table class="table table-bordered ag-fitxa">
+                <thead><tr><th>Núm.</th><th>Nom de la font</th><th>Enllaç</th><th>Qui l'escriu</th><th>Data</th><th>Dada (amb paraules pròpies)</th><th>Segona font que la confirma</th></tr></thead>
+                <tbody>
+                    <tr><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>2</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>3</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>4 (ampliació)</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                </tbody>
+            </table>
+            <table class="table table-bordered ag-fitxa">
+                <thead><tr><th>Comprovació (sí/no)</th><th>Font 1</th><th>Font 2</th><th>Font 3</th><th>Font 4</th></tr></thead>
+                <tbody>
+                    <tr><td>Sé qui l'ha escrita i per què?</td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>Té data recent?</td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>Cita les seues fonts o dades?</td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>Concorda amb una altra font fiable?</td><td></td><td></td><td></td><td></td></tr>
+                </tbody>
+            </table>
+            <vf-text>Dada confirmada en dues fonts: __________________ · Dada d'opinió diferent d'un fet (ampliació): __________________</vf-text>
+        <!-- PENDENT: enllaç a la fitxa de fonts en document compartit (S3) -->
+        <vf-btn classes="btn-short ag-pendent"><i class="fas fa-link" aria-hidden="true"></i> Fitxa de fonts (document per a omplir) <small>(enllaç pendent)</small></vf-btn>
+            <vf-details summary="Nivell bàsic: fitxa simplificada">
+                <table class="table table-bordered ag-fitxa">
+                    <thead><tr><th>Nom i enllaç</th><th>Qui l'escriu i data</th><th>Què explica, amb les meues paraules</th></tr></thead>
+                    <tbody><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></tbody>
+                </table>
+            </vf-details>
+        <div class="ag-nivells">
+            <div class="ag-nivell ag-nivell-basic"><span class="ag-nivell-tag">Nivell bàsic</span><vf-text>Fitxa simplificada de tres columnes, 3 fonts.</vf-text></div>
+            <div class="ag-nivell ag-nivell-estandard"><span class="ag-nivell-tag">Nivell estàndard</span><vf-text>Fitxa completa, 3 fonts fiables i una dada contrastada en dues fonts.</vf-text></div>
+            <div class="ag-nivell ag-nivell-ampliacio"><span class="ag-nivell-tag">Ampliació</span><vf-text>4 fonts o més, amb una dada d'opinió distingida d'un fet.</vf-text></div>
+        </div>
+
+            <vf-stamp key="eqped-investigador" icon="fa-search" session="S3" condition="Fitxa de fonts feta: mínim 3 fonts fiables amb enllaç, autoria i data, una dada per font i una dada contrastada en 2 fonts.">Investigador/a</vf-stamp>
+            <vf-stamp key="eqped-s3" kind="missio" session="S3">Recerca feta</vf-stamp>
+
+            <vf-btn classes="btn-short" link="unitats/ordinadors/el-que-publiques-et-defineix/fase-2-preproduccio.html">Següent nivell: Preproducció <i class="fas fa-arrow-right" aria-hidden="true"></i></vf-btn>
+        </vf-content>
+    </div>
+    <div id="footer"></div>
+    <script>$('#footer').load('footer.html');</script>
+
+</body>
+
+</html>

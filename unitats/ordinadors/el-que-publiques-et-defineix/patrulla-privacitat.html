@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <style>
+        /* Pantalla de carrega: evita el flaix de contingut sense estils
+           mentre header.html (que porta tot el CSS/JS propi) encara no ha
+           arribat. Colors en literal, no variables de general.css: eixe
+           fitxer encara no ha carregat en este punt. */
+        #loading {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #6d5fb3;
+            transition: opacity .3s ease;
+        }
+        #loading.vf-loading-hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+        #loading .vf-spinner {
+            width: 48px;
+            height: 48px;
+            border: 5px solid rgba(255, 255, 255, .35);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: vf-spin .8s linear infinite;
+        }
+
+        @keyframes vf-spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+    <base href="../../../">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patrulla de privacitat · El que publiques et defineix</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <link rel="stylesheet" href="unitats/ordinadors/agencia-ciberagents/agencia.css">
+
+    <div id="header"></div>
+    <script>$('#header').load('header.html');</script>
+
+</head>
+
+<body>
+    <div id="loading">
+        <div class="vf-spinner"></div>
+    </div>
+    <script>
+        // Xarxa de seguretat independent de header.html: si per qualsevol
+        // motiu no arriba a carregar (CDN caiguda, error de xarxa...), no
+        // ens quedem amb l'espera infinita.
+        setTimeout(function () {
+            var l = document.getElementById('loading');
+            if (l) { l.style.display = 'none'; }
+        }, 5000);
+    </script>
+
+    <div id="menu"></div>
+    <script>$('#menu').load('menu.html');</script>
+    <div id="content">
+        <vf-title level="1" subtitle="Nivell 5 · Revisió i Festival · Sessió 10">Patrulla de privacitat</vf-title>
+
+        <vf-mission session="S10" title="Hui sou la Patrulla">Revisareu el vídeo i el canal d'un altre grup com si fóra vostre. Després, ells revisaran el vostre.</vf-mission>
+
+        <div class="eq-jurament"><i class="fas fa-user-shield" aria-hidden="true"></i><br>«Revisarem com si el vídeo fóra nostre: amb lupa, amb respecte i amb propostes.»</div>
+
+        <vf-content>
+            <vf-text>Mireu el vídeo i el canal de l'altre grup (20 minuts). Per a cada problema, apunteu el *minut i segon* (per exemple, 1:12). Si no n'hi ha cap, digueu per què n'esteu segurs.</vf-text>
+        </vf-content>
+
+        <div class="eq-patrulla" id="eq-patrulla">
+            <div class="row">
+                <div class="col-md-6"><label class="eq-field"><span class="eq-field-label">Grup patrulla</span><input type="text" class="form-control"></label></div>
+                <div class="col-md-6"><label class="eq-field"><span class="eq-field-label">Vídeo revisat (canal)</span><input type="text" class="form-control" placeholder="@NomDelCanal"></label></div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead><tr><th>Comprovació</th><th>Sí / No</th><th>Minut (si cal)</th></tr></thead>
+                    <tbody>
+                        <tr><td>Dura entre 2 i 3 minuts.</td><td><label><input type="radio" name="pt0" value="si"> Sí</label><label><input type="radio" name="pt0" value="no"> No</label></td><td><input type="text" class="form-control eq-min" placeholder="0:45" aria-label="Minut"></td></tr>
+                        <tr><td>S'entén el missatge.</td><td><label><input type="radio" name="pt1" value="si"> Sí</label><label><input type="radio" name="pt1" value="no"> No</label></td><td><input type="text" class="form-control eq-min" placeholder="0:45" aria-label="Minut"></td></tr>
+                        <tr><td>Hi ha l'escena «què diu de tu publicar això».</td><td><label><input type="radio" name="pt2" value="si"> Sí</label><label><input type="radio" name="pt2" value="no"> No</label></td><td><input type="text" class="form-control eq-min" placeholder="0:45" aria-label="Minut"></td></tr>
+                        <tr><td>Textos en pantalla llegibles i so clar (la música no tapa la veu).</td><td><label><input type="radio" name="pt3" value="si"> Sí</label><label><input type="radio" name="pt3" value="no"> No</label></td><td><input type="text" class="form-control eq-min" placeholder="0:45" aria-label="Minut"></td></tr>
+                        <tr><td>Recursos externs citats en els crèdits.</td><td><label><input type="radio" name="pt4" value="si"> Sí</label><label><input type="radio" name="pt4" value="no"> No</label></td><td><input type="text" class="form-control eq-min" placeholder="0:45" aria-label="Minut"></td></tr>
+                        <tr><td>No es veu cap uniforme, cartell del centre, portal o carrer.</td><td><label><input type="radio" name="pt5" value="si"> Sí</label><label><input type="radio" name="pt5" value="no"> No</label></td><td><input type="text" class="form-control eq-min" placeholder="0:45" aria-label="Minut"></td></tr>
+                        <tr><td>No es veu cap pantalla amb noms, correus o notificacions.</td><td><label><input type="radio" name="pt6" value="si"> Sí</label><label><input type="radio" name="pt6" value="no"> No</label></td><td><input type="text" class="form-control eq-min" placeholder="0:45" aria-label="Minut"></td></tr>
+                        <tr><td>Els crèdits només porten noms de pila o àlies.</td><td><label><input type="radio" name="pt7" value="si"> Sí</label><label><input type="radio" name="pt7" value="no"> No</label></td><td><input type="text" class="form-control eq-min" placeholder="0:45" aria-label="Minut"></td></tr>
+                        <tr><td>Ningú apareix sense haver-ho acceptat.</td><td><label><input type="radio" name="pt8" value="si"> Sí</label><label><input type="radio" name="pt8" value="no"> No</label></td><td><input type="text" class="form-control eq-min" placeholder="0:45" aria-label="Minut"></td></tr>
+                        <tr><td>El canal no mostra cap dada personal.</td><td><label><input type="radio" name="pt9" value="si"> Sí</label><label><input type="radio" name="pt9" value="no"> No</label></td><td><input type="text" class="form-control eq-min" placeholder="0:45" aria-label="Minut"></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <label class="eq-field"><span class="eq-field-label">Dues coses que funcionen</span><textarea class="form-control" rows="2"></textarea></label>
+            <label class="eq-field"><span class="eq-field-label">Una cosa que cal millorar (amb el minut)</span><textarea class="form-control" rows="2"></textarea></label>
+        </div>
+
+        <vf-content>
+            <div class="eq-tools">
+                <button type="button" class="btn btn-primary btn-short" onclick="eqPrint(document.getElementById('eq-patrulla'))"><i class="fas fa-print" aria-hidden="true"></i> Imprimeix la llista</button>
+            </div>
+            <vf-text classes="ag-small">No s'envia ni es guarda res: imprimiu-la o copieu-la abans de tancar la pàgina. També la podeu omplir en paper.</vf-text>
+            <vf-callout type="consell">Després del feedback, teniu *20 minuts* per a corregir el vostre vídeo en Canva, tornar a exportar-lo i lliurar la versió final.</vf-callout>
+            <vf-btn classes="btn-short" inverse link="unitats/ordinadors/el-que-publiques-et-defineix/fase-5-festival.html"><i class="fas fa-arrow-left" aria-hidden="true"></i> Tornar a Revisió i Festival</vf-btn>
+        </vf-content>
+    </div>
+    <div id="footer"></div>
+    <script>$('#footer').load('footer.html');</script>
+    <script src="unitats/ordinadors/el-que-publiques-et-defineix/jocs/comu.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <style>
+        /* Pantalla de carrega: evita el flaix de contingut sense estils
+           mentre header.html (que porta tot el CSS/JS propi) encara no ha
+           arribat. Colors en literal, no variables de general.css: eixe
+           fitxer encara no ha carregat en este punt. */
+        #loading {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #6d5fb3;
+            transition: opacity .3s ease;
+        }
+        #loading.vf-loading-hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+        #loading .vf-spinner {
+            width: 48px;
+            height: 48px;
+            border: 5px solid rgba(255, 255, 255, .35);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: vf-spin .8s linear infinite;
+        }
+
+        @keyframes vf-spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+    <base href="../../../">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muntatge · El que publiques et defineix</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <link rel="stylesheet" href="unitats/ordinadors/agencia-ciberagents/agencia.css">
+
+    <div id="header"></div>
+    <script>$('#header').load('header.html');</script>
+
+</head>
+
+<body>
+    <div id="loading">
+        <div class="vf-spinner"></div>
+    </div>
+    <script>
+        // Xarxa de seguretat independent de header.html: si per qualsevol
+        // motiu no arriba a carregar (CDN caiguda, error de xarxa...), no
+        // ens quedem amb l'espera infinita.
+        setTimeout(function () {
+            var l = document.getElementById('loading');
+            if (l) { l.style.display = 'none'; }
+        }, 5000);
+    </script>
+
+    <div id="menu"></div>
+    <script>$('#menu').load('menu.html');</script>
+    <div id="content">
+        <vf-title level="1" subtitle="Nivell 4 · Muntatge">Muntatge en Canva</vf-title>
+
+        <div class="center">
+            <vf-badge>1r ESO</vf-badge>
+            <vf-badge>Sessions 8 · 9</vf-badge>
+        </div>
+
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/el-que-publiques-et-defineix/index.html"><i class="fas fa-map" aria-hidden="true"></i> Mapa de la unitat</vf-btn>
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/agencia-ciberagents/carnet.html?unitat=eqped"><i class="fas fa-id-card" aria-hidden="true"></i> El meu carnet d'agent</vf-btn>
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/agencia-ciberagents/personatges.html"><i class="fas fa-users" aria-hidden="true"></i> Qui és qui</vf-btn>
+
+        <div id="vf-index" levels="2,3"></div>
+
+        <vf-content>
+        <a class="ag-play" href="unitats/ordinadors/el-que-publiques-et-defineix/caixa-eines.html">
+            <img src="assets/unitats/ordinadors/agencia-ciberagents/agencia.svg" alt="">
+            <span>
+                <span class="ag-play-title">Caixa d'eines del cineasta</span>
+                <span class="ag-play-desc">La guia de Canva vídeo en 8 passos, la checklist de privacitat i els bancs de recursos lliures. Tingueu-la oberta en una pestanya.</span>
+                <span class="ag-play-go"><i class="fas fa-toolbox" aria-hidden="true"></i> Obri la caixa</span>
+            </span>
+        </a>
+            <vf-callout type="atencio">*Canva gratuït*: no uses elements, fotos, músiques ni plantilles amb la *corona* 👑. Són de pagament i, en exportar, Canva et demanaria pagar o eixirien amb marca d'aigua.</vf-callout>
+        </vf-content>
+
+        <!-- ============================================================ S8 -->
+        <vf-title level="2">Sessió 8 · Muntatge</vf-title>
+        <vf-content>
+            <vf-mission session="S8" title="El storyboard és el mapa">Ara toca muntar. Una escena per pàgina i la veu al seu lloc: el storyboard és el vostre mapa.</vf-mission>
+            <vf-steps>
+                <vf-step title="Inici de sessió (5 min)">Entreu a Canva en el navegador amb el compte de «Digitalització saludable».</vf-step>
+                <vf-step title="Demostració (10 min)">Disseny de vídeo, pujar clips, una escena per pàgina, retallar i pujar la veu a <strong>Càrregues</strong>.</vf-step>
+                <vf-step title="Muntatge (35 min)">Escena per escena, seguint el storyboard (passos 1-5 de la guia). A mitja sessió, canvieu qui porta el ratolí. Si teniu clips pendents, graveu-los en els primers 10 minuts.</vf-step>
+                <vf-step title="Durada (5 min)">Mireu el temps total: si passa de 3 minuts, retalleu.</vf-step>
+            </vf-steps>
+            <vf-callout type="atencio">Compartiu el disseny *només* amb el grup i el professorat. Mai un enllaç públic.</vf-callout>
+            <vf-stamp key="eqped-s8" kind="missio" session="S8">Escenes muntades</vf-stamp>
+        </vf-content>
+
+        <!-- ============================================================ S9 -->
+        <vf-title level="2">Sessió 9 · Textos, crèdits, privacitat i exportació</vf-title>
+        <vf-content>
+            <vf-mission session="S9" title="Últims retocs">Textos, música, crèdits… i una passada de patrulla abans d'exportar. Un sol fotograma amb una dada i tot el vídeo l'exposa.</vf-mission>
+            <vf-steps>
+                <vf-step title="Textos en pantalla (part de 25 min)">Escriviu a mà la idea clau de cada escena (podeu copiar-la del guió). Lletra gran, contrast alt, màxim 8-10 paraules.</vf-step>
+                <vf-step title="Música">De la biblioteca de Canva, sense corona, més baixa que la veu.</vf-step>
+                <vf-step title="Crèdits">Recursos externs amb autor, títol, llicència i font; el grup amb nom de pila o àlies.</vf-step>
+                <vf-step title="Autocomprovació de privacitat (10 min)">Reproduïu el vídeo pàgina a pàgina com en els plans prohibits: fons, pantalles, roba, cartells, persones de pas.</vf-step>
+                <vf-step title="Exportació (10 min)">MP4 a la carpeta del grup i checklist de lliurament.</vf-step>
+            </vf-steps>
+            <vf-btn classes="btn-short" link="{U}caixa-eines.html#2-checklist-de-privacitat-abans-d-exportar"><i class="fas fa-user-shield" aria-hidden="true"></i> Checklist de privacitat</vf-btn>
+
+            <vf-title level="3">Checklist de lliurament</vf-title>
+            <vf-list>
+                <li>☐ Dura entre 2 i 3 minuts.</li>
+                <li>☐ Hi ha veu, un text en pantalla per escena i música més baixa que la veu.</li>
+                <li>☐ Hi ha l'escena «Què diu de tu publicar o compartir això».</li>
+                <li>☐ Crèdits amb els recursos externs i el grup amb nom de pila o àlies.</li>
+                <li>☐ Autocomprovació de privacitat feta.</li>
+                <li>☐ Exportat en <strong>MP4</strong> i desat en la carpeta del grup amb el nom del canal (p. ex. <code>PetjadaZero.mp4</code>).</li>
+            </vf-list>
+        <div class="ag-nivells">
+            <div class="ag-nivell ag-nivell-basic"><span class="ag-nivell-tag">Nivell bàsic</span><vf-text>Veu sobre imatges i un text en pantalla per escena.</vf-text></div>
+            <div class="ag-nivell ag-nivell-estandard"><span class="ag-nivell-tag">Nivell estàndard</span><vf-text>Vídeo complet amb veu, textos, música i crèdits.</vf-text></div>
+            <div class="ag-nivell ag-nivell-ampliacio"><span class="ag-nivell-tag">Ampliació</span><vf-text>Entrevistes breus, animació o textos amb la frase completa de la veu en tot el vídeo.</vf-text></div>
+        </div>
+
+            <vf-stamp key="eqped-muntador" icon="fa-film" session="S9" condition="Vídeo exportat en MP4 després de l'autocomprovació de privacitat.">Muntador/a</vf-stamp>
+            <vf-stamp key="eqped-s9" kind="missio" session="S9">Vídeo exportat</vf-stamp>
+
+            <vf-btn classes="btn-short" link="unitats/ordinadors/el-que-publiques-et-defineix/fase-5-festival.html">Següent nivell: Revisió i Festival <i class="fas fa-arrow-right" aria-hidden="true"></i></vf-btn>
+        </vf-content>
+    </div>
+    <div id="footer"></div>
+    <script>$('#footer').load('footer.html');</script>
+
+</body>
+
+</html>

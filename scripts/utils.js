@@ -122,3 +122,77 @@ async function copyToClipboard(text) {
     document.body.removeChild(textarea);
     return ok;
 }
+
+/**
+ * Llig un text en veu alta amb la síntesi de veu del navegador (DUA:
+ * «botó d'escoltar» dels jocs i de les missions). Tria una veu catalana si
+ * n'hi ha; si no, una de castellana; si no, la que done el navegador.
+ * Torna false si el navegador no té síntesi de veu.
+ */
+function vfSpeak(text) {
+    if (!('speechSynthesis' in window) || !text) {
+        return false;
+    }
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ca-ES';
+    const voices = window.speechSynthesis.getVoices();
+    const voice = voices.find((v) => /^ca/i.test(v.lang)) || voices.find((v) => /^es/i.test(v.lang));
+    if (voice) {
+        u.voice = voice;
+    }
+    window.speechSynthesis.speak(u);
+    return true;
+}
+
+/**
+ * Crea un botó-icona d'«Escolta» (classe .vf-icon-btn) que llig en veu alta
+ * el text que torna getText() en el moment del clic. Si el navegador no té
+ * síntesi de veu, no crea res (torna null).
+ */
+function vfSpeakButton(getText, label) {
+    if (!('speechSynthesis' in window)) {
+        return null;
+    }
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.classList.add('vf-icon-btn', 'vf-speak-btn');
+    btn.setAttribute('aria-label', label || 'Escolta el text');
+    btn.title = label || 'Escolta el text';
+    btn.innerHTML = '<i class="fas fa-volume-up" aria-hidden="true"></i>';
+    btn.addEventListener('click', () => {
+        vfSpeak(typeof getText === 'function' ? getText() : getText);
+    });
+    return btn;
+}
+
+/**
+ * Magatzem de segells i missions de l'Agència de Ciberagents (vf-stamp,
+ * vf-levels i el carnet digital de unitats/ordinadors/agencia-ciberagents/).
+ * Es guarda en localStorage del navegador de l'alumne: res ix de l'ordinador.
+ */
+const VF_AGENCIA_KEY = 'vf-agencia-segells';
+
+function vfAgenciaGet() {
+    try {
+        return JSON.parse(localStorage.getItem(VF_AGENCIA_KEY)) || {};
+    } catch (e) {
+        return {};
+    }
+}
+
+function vfAgenciaSet(id, value) {
+    const data = vfAgenciaGet();
+    if (value) {
+        data[id] = true;
+    } else {
+        delete data[id];
+    }
+    try {
+        localStorage.setItem(VF_AGENCIA_KEY, JSON.stringify(data));
+    } catch (e) {
+        // Navegació privada o emmagatzematge ple: el segell es veu en
+        // aquesta pàgina però no es recordarà.
+    }
+    document.dispatchEvent(new CustomEvent('vf-agencia-change', { detail: { id: id, value: value } }));
+}

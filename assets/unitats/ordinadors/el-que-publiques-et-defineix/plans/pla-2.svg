@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Fotograma 2: unes mans ensenyen una app en el mòbil del Pau">
+<rect width="800" height="450" fill="#d9e4ec"/>
+<rect y="300" width="800" height="150" fill="#b48a60"/>
+<path d="M150 450 Q170 330 280 320 L300 450Z" fill="#e0ac69"/>
+<path d="M650 450 Q630 330 520 320 L500 450Z" fill="#e0ac69"/>
+<rect x="260" y="30" width="280" height="420" rx="30" fill="#222"/>
+<rect x="275" y="55" width="250" height="395" rx="14" fill="#2d2756"/>
+<rect x="280" y="75" width="240" height="70" rx="12" fill="#fff"/>
+<circle cx="303" cy="97" r="11" fill="#4f9e6b"/><text x="303" y="102" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">M</text>
+<text x="322" y="99" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="bold" fill="#222">Mama · ara</text>
+<text x="290" y="122" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#222">Pau, hui torne a les 21 h,</text>
+<text x="290" y="138" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#222">sopa sense mi</text>
+<text x="400" y="200" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" fill="#8ef0c4" text-anchor="middle" font-weight="bold">Galaxy Clash</text>
+<polygon points="400,230 440,320 400,300 360,320" fill="#e0a526"/>
+<rect x="320" y="360" width="160" height="40" rx="20" fill="#8ef0c4"/><text x="400" y="386" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" fill="#1f1b3a" text-anchor="middle" font-weight="bold">JUGA</text>
+<path d="M200 450 Q220 360 268 330 L268 450Z" fill="#e0ac69"/><path d="M600 450 Q580 360 532 330 L532 450Z" fill="#e0ac69"/>
+<rect x="0" y="0" width="800" height="450" fill="none" stroke="#1f1b3a" stroke-width="6"/>
+<rect x="14" y="14" width="74" height="30" rx="6" fill="#1f1b3a" opacity=".8"/><circle cx="32" cy="29" r="8" fill="#e0453a"/><text x="46" y="35" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#fff" font-weight="bold">REC</text>
+</svg>

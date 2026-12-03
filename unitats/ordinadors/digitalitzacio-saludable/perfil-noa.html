@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <style>
+        /* Pantalla de carrega: evita el flaix de contingut sense estils
+           mentre header.html (que porta tot el CSS/JS propi) encara no ha
+           arribat. Colors en literal, no variables de general.css: eixe
+           fitxer encara no ha carregat en este punt. */
+        #loading {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #6d5fb3;
+            transition: opacity .3s ease;
+        }
+        #loading.vf-loading-hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+        #loading .vf-spinner {
+            width: 48px;
+            height: 48px;
+            border: 5px solid rgba(255, 255, 255, .35);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: vf-spin .8s linear infinite;
+        }
+
+        @keyframes vf-spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+    <base href="../../../">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remodela el perfil de Noa</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <link rel="stylesheet" href="unitats/ordinadors/agencia-ciberagents/agencia.css">
+
+    <div id="header"></div>
+    <script>$('#header').load('header.html');</script>
+
+</head>
+
+<body>
+    <div id="loading">
+        <div class="vf-spinner"></div>
+    </div>
+    <script>
+        // Xarxa de seguretat independent de header.html: si per qualsevol
+        // motiu no arriba a carregar (CDN caiguda, error de xarxa...), no
+        // ens quedem amb l'espera infinita.
+        setTimeout(function () {
+            var l = document.getElementById('loading');
+            if (l) { l.style.display = 'none'; }
+        }, 5000);
+    </script>
+
+    <div id="menu"></div>
+    <script>$('#menu').load('menu.html');</script>
+    <div id="content">
+        <vf-title level="1" subtitle="Nivell 3 · Operació Noa · Sessió 9">Remodela el perfil de Noa</vf-title>
+
+        <vf-mission session="S9" title="Arregleu-me el perfil!">Noa ha llegit el vostre informe i demana ajuda: «Arregleu-me el perfil!». I compte amb les fotos: parlen.</vf-mission>
+
+        <vf-content>
+            <vf-steps>
+                <vf-step title="Captura d'abans">Abans de tocar res, prem <strong>Captura</strong>: es descarrega una imatge del perfil tal com està.</vf-step>
+                <vf-step title="Mira'l com un desconegut">Prem el botó i fixa't en tot el que veuria algú que no coneix Noa.</vf-step>
+                <vf-step title="Aplica els 5 ajustos">Activa els 5 interruptors de privacitat.</vf-step>
+                <vf-step title="Àlies, bio i avatar">Canvia'ls per uns que no diguen ni el nom, ni l'edat, ni el poble, ni el centre.</vf-step>
+                <vf-step title="Captura de després">Torna a mirar-lo com un desconegut i fes la segona captura. Entrega les dues en Aules.</vf-step>
+            </vf-steps>
+        </vf-content>
+
+        <div id="joc-perfil"></div>
+
+        <vf-content>
+            <vf-details summary="Nivell bàsic: llista de verificació">
+                <vf-list>
+                    <li>☐ Compte privat</li>
+                    <li>☐ Només seguidors aprovats veuen les fotos</li>
+                    <li>☐ Ubicació desactivada</li>
+                    <li>☐ Etiquetatge amb aprovació</li>
+                    <li>☐ Missatges de desconeguts filtrats</li>
+                    <li>☐ Àlies nou, sense nom, edat, lloc ni any</li>
+                    <li>☐ Avatar nou, sense cara, uniforme ni lloc identificable</li>
+                    <li>☐ Captures abans i després</li>
+                </vf-list>
+            </vf-details>
+            <vf-btn classes="btn-short" inverse link="unitats/ordinadors/digitalitzacio-saludable/3-identitat-digital.html"><i class="fas fa-arrow-left" aria-hidden="true"></i> Tornar a l'Operació Noa</vf-btn>
+        </vf-content>
+    </div>
+    <div id="footer"></div>
+    <script>$('#footer').load('footer.html');</script>
+    <script src="unitats/ordinadors/digitalitzacio-saludable/jocs/perfil-noa.js"></script>
+</body>
+
+</html>

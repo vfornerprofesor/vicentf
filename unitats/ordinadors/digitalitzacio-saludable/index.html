@@ -42,6 +42,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Digitalització saludable</title>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <link rel="stylesheet" href="unitats/ordinadors/agencia-ciberagents/agencia.css">
 
     <div id="header"></div>
     <script>$('#header').load('header.html');</script>
@@ -65,39 +66,43 @@
     <div id="menu"></div>
     <script>$('#menu').load('menu.html');</script>
     <div id="content">
-        <vf-title level="1">
-            Digitalització saludable
-        </vf-title>
+        <vf-title level="1" subtitle="Agència de Ciberagents · Institut Píxel">Digitalització saludable</vf-title>
 
-        <vf-btn classes="btn-short" link="unitats/ordinadors/digitalitzacio-saludable/situacio-aprenentatge.html">
-            <i class="fas fa-chalkboard-teacher" aria-hidden="true"></i> Situació d'aprenentatge (professorat)
-        </vf-btn>
+        <div class="center">
+            <vf-btn classes="btn-short" link="unitats/ordinadors/digitalitzacio-saludable/situacio-aprenentatge.html">
+                <i class="fas fa-chalkboard-teacher" aria-hidden="true"></i> Situació d'aprenentatge (professorat)
+            </vf-btn>
+        </div>
 
         <vf-content>
-            <vf-text>Aquesta unitat es divideix en quatre parts, ací podràs accedir a cadascuna d'elles.</vf-text>
-            <vf-btn classes="btn-short" link="unitats/ordinadors/digitalitzacio-saludable/1-dispositius-digitals.html">
-                1 - Ús saludable, segur i sostenible dels dispositius digitals
-            </vf-btn>
-            <br>
-            <vf-btn classes="btn-short" link="unitats/ordinadors/digitalitzacio-saludable/2-recerca-informacio.html">
-                2 - Recerca d'informació de fonts fiables i creació de contingut digital
-            </vf-btn>
-            <br>
-            <vf-btn classes="btn-short" link="unitats/ordinadors/digitalitzacio-saludable/3-identitat-digital.html">
-                3 - Protecció i cuidar la identitat digital
-            </vf-btn>
-            <br>
-            <vf-btn classes="btn-short" link="unitats/ordinadors/digitalitzacio-saludable/4-habits-digitals.html">
-                4 - Hàbits per a les relacions digitals
-            </vf-btn>
+            <vf-mission label="Briefing de l'Agència" title="Benvinguts a l'Agència">A l'Institut Píxel passen coses estranyes: mòbils que ningú entén, bulos que corren pels passadissos, perfils que diuen massa i xats plens de trampes. L'Agència de Ciberagents us necessita. Supereu els 4 nivells, guanyeu segells i graduau-vos com a ciberagents.</vf-mission>
+
+            <vf-title level="2">Mapa de la missió</vf-title>
+            <vf-text>Cada nivell té 3 sessions. Les estreles s'encenen quan el professorat et dona un segell o et marca la missió del dia (es guarden en aquest navegador).</vf-text>
+            <vf-levels>
+                <vf-level number="1" icon="fa-microchip" sessions="S1 · S2 · S3" stamps="ds-s1,ds-guardia-claus,ds-salvadispositius" link="unitats/ordinadors/digitalitzacio-saludable/1-dispositius-digitals.html" desc="Radiografia de dispositius, contrasenyes indestructibles i «Repara o tira?».">Laboratori de dispositius</vf-level>
+                <vf-level number="2" icon="fa-user-secret" sessions="S4 · S5 · S6" stamps="ds-s4,ds-cacabulos,ds-creador-llicencia" link="unitats/ordinadors/digitalitzacio-saludable/2-recerca-informacio.html" desc="Semàfor de fonts, «La fàbrica de bulos» i stories amb llicència.">Unitat Caçabulos</vf-level>
+                <vf-level number="3" icon="fa-fingerprint" sessions="S7 · S8 · S9" stamps="ds-s7,ds-rastrejador,ds-escut-privacitat" link="unitats/ordinadors/digitalitzacio-saludable/3-identitat-digital.html" desc="Escape room «Fort Knox digital», el cas Noa_Gamer i l'escut de privacitat.">Operació Noa</vf-level>
+                <vf-level number="4" icon="fa-hands-helping" sessions="S10 · S11 · S12" stamps="ds-s10,ds-ciberaliat,ds-s12" link="unitats/ordinadors/digitalitzacio-saludable/4-habits-digitals.html" desc="Trampes en Galaxy Clash, el protocol del ciberaliat i la graduació.">Missió Ciberaliats</vf-level>
+            </vf-levels>
         </vf-content>
 
-
+        <vf-title level="2">Material de l'Agència</vf-title>
+        <vf-content>
+            <vf-row centered>
+                <vf-card link="unitats/ordinadors/agencia-ciberagents/carnet.html?unitat=ds" img="assets/unitats/ordinadors/agencia-ciberagents/agencia.svg" alt="Escut de l'Agència de Ciberagents">El meu carnet d'agent</vf-card>
+                <vf-card link="unitats/ordinadors/agencia-ciberagents/personatges.html" img="assets/unitats/ordinadors/agencia-ciberagents/noa.svg" alt="Avatar de Noa">Qui és qui a l'Institut Píxel</vf-card>
+                <vf-card link="unitats/ordinadors/agencia-ciberagents/marcador.html?unitat=ds" img="assets/unitats/ordinadors/agencia-ciberagents/galaxy-clash.svg" alt="Logotip de Galaxy Clash">Marcador de la classe</vf-card>
+            </vf-row>
+            <vf-title level="3" not-show-index>Jocs de la unitat</vf-title>
+            <vf-btn classes="btn-short" inverse link="unitats/ordinadors/digitalitzacio-saludable/fabrica-bulos.html"><i class="fas fa-industry" aria-hidden="true"></i> La fàbrica de bulos</vf-btn>
+            <vf-btn classes="btn-short" inverse link="unitats/ordinadors/digitalitzacio-saludable/fort-knox.html"><i class="fas fa-dungeon" aria-hidden="true"></i> Fort Knox digital</vf-btn>
+            <vf-btn classes="btn-short" inverse link="unitats/ordinadors/digitalitzacio-saludable/perfil-noa.html"><i class="fas fa-shield-alt" aria-hidden="true"></i> Perfil de Noa</vf-btn>
+            <vf-btn classes="btn-short" inverse link="unitats/ordinadors/digitalitzacio-saludable/galaxy-clash.html"><i class="fas fa-rocket" aria-hidden="true"></i> Galaxy Clash</vf-btn>
+        </vf-content>
     </div>
     <div id="footer"></div>
     <script>$('#footer').load('footer.html');</script>
-    </div>
-
 
 </body>
 

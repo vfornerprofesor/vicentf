@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Logotip del Festival de Cinema Ciberagent">
+<circle cx="100" cy="100" r="96" fill="#1f1b3a" stroke="#e0a526" stroke-width="6"/>
+<g transform="translate(100 104)">
+<rect x="-52" y="-12" width="104" height="58" rx="6" fill="#8ef0c4"/>
+<g transform="rotate(-14 -52 -12)"><rect x="-52" y="-34" width="104" height="20" rx="3" fill="#fff"/>
+<g fill="#1f1b3a"><polygon points="-40,-34 -26,-34 -34,-14 -48,-14"/><polygon points="-12,-34 2,-34 -6,-14 -20,-14"/><polygon points="16,-34 30,-34 22,-14 8,-14"/><polygon points="44,-34 52,-34 52,-24 36,-14"/></g></g>
+<path d="M-14 4 L18 17 L-14 30Z" fill="#1f1b3a"/>
+</g>
+<path d="M100 22 l6 13 14 2 -10 10 2 14 -12 -7 -12 7 2 -14 -10 -10 14 -2z" fill="#e0a526"/>
+<text x="100" y="178" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" text-anchor="middle" fill="#e0a526" font-weight="bold" letter-spacing="2">FESTIVAL</text>
+</svg>

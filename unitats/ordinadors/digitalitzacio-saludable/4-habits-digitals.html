@@ -40,8 +40,9 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hàbits per a les relacions digitals</title>
+    <title>Missió Ciberaliats</title>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <link rel="stylesheet" href="unitats/ordinadors/agencia-ciberagents/agencia.css">
 
     <div id="header"></div>
     <script>$('#header').load('header.html');</script>
@@ -65,21 +66,308 @@
     <div id="menu"></div>
     <script>$('#menu').load('menu.html');</script>
     <div id="content">
-        <vf-title level="1">
-            Hàbits per a les relacions digitals
-        </vf-title>
+        <vf-title level="1" subtitle="Nivell 4 · Missió Ciberaliats">Hàbits digitals i convivència en línia</vf-title>
+
+        <div class="center">
+            <vf-badge>1r ESO</vf-badge>
+            <vf-badge>Sessions 10 · 11 · 12</vf-badge>
+        </div>
+
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/digitalitzacio-saludable/index.html"><i class="fas fa-map" aria-hidden="true"></i> Mapa de la unitat</vf-btn>
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/agencia-ciberagents/carnet.html?unitat=ds"><i class="fas fa-id-card" aria-hidden="true"></i> El meu carnet d'agent</vf-btn>
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/agencia-ciberagents/personatges.html"><i class="fas fa-users" aria-hidden="true"></i> Qui és qui</vf-btn>
+
+        <div id="vf-index" levels="2,3"></div>
 
 
+        <!-- ============================================================ S10 -->
+        <vf-title level="2">Sessió 10 · Trampes en Galaxy Clash</vf-title>
         <vf-content>
-           
+            <vf-mission session="S10" title="Primera partida">Vega_Z acaba d'arribar a l'Institut Píxel i juga la seua primera partida de Galaxy Clash. Hi ha trampes amagades en el xat. Trobeu-les abans que hi caiga.</vf-mission>
+            <vf-callout type="recorda">Repte de desconnexió: has apuntat anit el teu temps de pantalla en el [full de registre](unitats/ordinadors/digitalitzacio-saludable/full-registre.html)?</vf-callout>
+
+            <vf-title level="3">Abans de començar: qui juga en línia?</vf-title>
+            <vf-concepts>
+                <vf-concept icon="fa-user-slash" title="Cap nom propi">Parlem de situacions, no de persones de la classe.</vf-concept>
+                <vf-concept icon="fa-balance-scale" title="Sense judicis">Ningú és millor o pitjor per jugar més o menys.</vf-concept>
+                <vf-concept icon="fa-lock" title="Només si vols">Ningú ha de contar res que no vulga.</vf-concept>
+            </vf-concepts>
+
+            <vf-title level="3">Teoria en 1 minut</vf-title>
+            <vf-concepts>
+                <vf-concept icon="fa-volume-mute" title="Silenciar" color="blau">Deixes de veure (o sentir) els missatges d'algú. Ell no ho sap.</vf-concept>
+                <vf-concept icon="fa-ban" title="Bloquejar" color="blau">La persona ja no et pot escriure ni veure el teu perfil.</vf-concept>
+                <vf-concept icon="fa-flag" title="Reportar" color="blau">Avises la moderació perquè ho revise. Abans, fes una captura.</vf-concept>
+                <vf-concept icon="fa-user-secret" title="Mode privat i límit de compres" color="verd">«Només amics» o «Invisible» amaguen el teu nom; un codi i un límit mensual frenen les compres.</vf-concept>
+                <vf-concept icon="fa-exclamation-triangle" title="Senyals de risc" color="roig">Insult o burla · Enllaç amb premi · Desconegut que demana dades · Petició de secret · Pressió per a comprar · Amenaça d'exclusió · Xat de veu obert.</vf-concept>
+            </vf-concepts>
+
+            <vf-title level="3">Activitat 12, part 1: la partida</vf-title>
+            <a class="ag-play" href="unitats/ordinadors/digitalitzacio-saludable/galaxy-clash.html">
+                <img src="assets/unitats/ordinadors/agencia-ciberagents/vega.svg" alt="">
+                <span>
+                    <span class="ag-play-title">Juga com a Vega_Z a Galaxy Clash</span>
+                    <span class="ag-play-desc">Marca amb la bandera cada trampa del xat (missió: almenys 3) i usa el menú de cada jugador per a silenciar, bloquejar o reportar.</span>
+                    <span class="ag-play-go"><i class="fas fa-rocket" aria-hidden="true"></i> Entra a la partida</span>
+                </span>
+            </a>
+
+            <vf-title level="3">Activitat 12, part 2: fitxa de la plataforma</vf-title>
+            <vf-text>En esquadra, amb el *Centre d'ajuda* del joc (botó «?» de la partida, o desplega'l ací davall), contesteu:</vf-text>
+            <table class="table table-bordered ag-fitxa">
+                <thead><tr><th>Pregunta</th><th>Resposta</th></tr></thead>
+                <tbody>
+                    <tr><td>1. Qui pot parlar amb qui?</td><td></td></tr>
+                    <tr><td>2. Hi ha xat de veu? Està activat?</td><td></td></tr>
+                    <tr><td>3. Es pot comprar? Com?</td><td></td></tr>
+                    <tr><td>4. Edat mínima i PEGI</td><td></td></tr>
+                    <tr><td>5. Com es reporta?</td><td></td></tr>
+                    <tr><td>6. Com es bloqueja?</td><td></td></tr>
+                    <tr><td>7. Com es modera?</td><td></td></tr>
+                    <tr><td>8. Com es posa en mode privat?</td><td></td></tr>
+                </tbody>
+            </table>
+            <vf-details summary="Centre d'ajuda de Galaxy Clash">
+                <vf-list>
+                    <li>*Edat mínima*: 12 anys (PEGI 12). Els menors de 14 necessiten autorització familiar per a tindre compte.</li>
+                    <li>*Xat de text*: obert a tots els jugadors de la mateixa partida. Es pot canviar a «Només amics» en Configuració &gt; Xat.</li>
+                    <li>*Xat de veu*: activat per defecte; es pot silenciar un jugador o tot el xat.</li>
+                    <li>*Compres*: amb la targeta vinculada al compte. Es pot activar «Confirmar amb codi» i un límit mensual en Configuració &gt; Compres.</li>
+                    <li>*Reportar*: tocar el nom del jugador &gt; Reportar, triar motiu (insults, estafa, dades personals, comportament sexual o insistent) i adjuntar el xat.</li>
+                    <li>*Bloquejar*: tocar el nom &gt; Bloquejar. La persona no et pot escriure ni veure el teu perfil.</li>
+                    <li>*Moderació*: filtre automàtic de paraules i revisió humana dels reports en un màxim de 48 h.</li>
+                    <li>*Mode privat*: «Invisible» i «Només amics» amaguen el teu nom en les partides públiques.</li>
+                </vf-list>
+            </vf-details>
+            <vf-callout type="exercici">Escriu la *reacció adequada* per a almenys *3 trampes* que hages trobat: quina trampa és i què faries.</vf-callout>
+            <vf-details summary="On són aquests botons en jocs i xarxes de veritat?">
+                <vf-text>Quasi sempre, tocant *el nom o la foto* de l'usuari o en els *tres punts* (⋮ o …) del missatge. Busca-hi «Silencia», «Bloqueja» i «Denuncia» o «Informa». En la configuració del xat pots limitar qui t'escriu.</vf-text>
+            </vf-details>
+            <div class="ag-nivells">
+            <div class="ag-nivell ag-nivell-basic"><span class="ag-nivell-tag">Nivell bàsic</span><vf-text>Escolta cada missatge amb el botó d'altaveu; fitxa amb les preguntes numerades i el Centre d'ajuda al costat.</vf-text></div>
+            <div class="ag-nivell ag-nivell-estandard"><span class="ag-nivell-tag">Nivell estàndard</span><vf-text>Partida, fitxa completa i reacció per a 3 trampes.</vf-text></div>
+            <div class="ag-nivell ag-nivell-ampliacio"><span class="ag-nivell-tag">Ampliació</span><vf-text>Investiga els controls parentals d'una plataforma real.</vf-text></div>
+        </div>
+
+            <vf-stamp key="ds-s10" kind="missio" session="S10">Trampes trobades</vf-stamp>
         </vf-content>
 
+        <!-- ============================================================ S11 -->
+        <vf-title level="2">Sessió 11 · Què faries?</vf-title>
+        <vf-content>
+            <vf-mission session="S11" title="El grup de 1r B">Al grup de 1r B de l'Institut Píxel ha passat alguna cosa amb Laia. Els ciberaliats no miren cap a un altre costat.</vf-mission>
 
+            <vf-title level="3">Teoria en 1 minut: el protocol de l'Agència</vf-title>
+            <div class="ag-protocol">
+                <div class="ag-protocol-step"><i class="fas fa-hand-paper" aria-hidden="true"></i><h4>Para</h4><p>No respongues amb ràbia, no reenvies, respira.</p><em>«No contestaré, ni reenviaré.»</em></div>
+                <div class="ag-protocol-step"><i class="fas fa-ban" aria-hidden="true"></i><h4>Bloqueja</h4><p>Talla el contacte: bloqueja, silencia o ix del grup; reporta.</p><em>«Bloqueje el compte i ho reporte a l'app.»</em></div>
+                <div class="ag-protocol-step"><i class="fas fa-camera" aria-hidden="true"></i><h4>Guarda</h4><p>Fes captures amb data, nom i enllaç. No esborres les proves.</p><em>«Guarde captures amb la data.»</em></div>
+                <div class="ag-protocol-step"><i class="fas fa-comments" aria-hidden="true"></i><h4>Conta</h4><p>Explica-ho a una persona adulta de confiança (família, tutoria, orientació).</p><em>«Ho conte a la meua tutora/mare/pare.»</em></div>
+            </div>
+            <vf-callout type="recorda">Si eres *testimoni*, també pots seguir el protocol: no reenviar, guardar i contar.</vf-callout>
+
+            <vf-title level="3">Activitat 13, part 1: joc de rol</vf-title>
+            <vf-text>Esquadres de 4 amb 4 papers: *víctima*, *agressor/a*, *testimoni* i *mediador/a*. En cada cas canvieu de paper. Si no vols actuar, fes de testimoni (observador/a) o de mediador/a. Per cas: 2 min de lectura, 3 min de representació i 1 min d'anàlisi del testimoni.</vf-text>
+            <vf-details summary="Cas 1 · El grup «Els de 1r B 😂»">
+                <vf-text>*Personatges*: Laia (víctima), Marc (agressor), Ona (testimoni), Biel (delegat, mediador).</vf-text>
+                <vf-text>*Situació*: Marc ha fet un sticker amb una captura d'un vídeo de classe on Laia es confon en llegir en veu alta. El sticker corre pel grup, amb moltes rialles i reenviaments. Laia ho veu a casa.</vf-text>
+                <vf-text>*Frases possibles (nivell bàsic):*</vf-text>
+                <vf-list><li>Marc: «És una broma, no t'enfades.»</li><li>Ona: «Jo no el reenvie, però tampoc dic res.»</li><li>Laia: «No m'agrada, esborra-ho.»</li><li>Biel: «Parem el sticker i parlem amb la tutora.»</li></vf-list>
+                <vf-text>*Què ha d'observar el testimoni*: qui riu o calla; la diferència entre broma i burla (la persona afectada no riu); si algú reenvia; si es guarda la prova en lloc d'esborrar-la; si es conta a un adult.</vf-text>
+            </vf-details>
+            <vf-details summary="Cas 2 · Una foto sense permís">
+                <vf-text>*Personatges*: Hugo (víctima), Carla (qui puja la foto), Yasmin (testimoni, amiga dels dos), Èric (mediador).</vf-text>
+                <vf-text>*Situació*: En l'excursió, Carla fa una foto d'Hugo menjant amb la boca plena i la puja a la seua història, etiquetant-lo. Hi ha comentaris burlescos. Hugo no vol que estiga publicada.</vf-text>
+                <vf-text>*Frases possibles (nivell bàsic):*</vf-text>
+                <vf-list><li>Carla: «Només és una foto, no passa res.»</li><li>Hugo: «No tens permís, lleva-la.»</li><li>Yasmin: «Jo li ho diria a un adult.»</li><li>Èric: «Cal demanar permís abans de publicar.»</li></vf-list>
+                <vf-text>*Què ha d'observar el testimoni*: s'ha demanat permís?; reconeix l'error?; qui comenta i qui calla; si la víctima sap com demanar que la retiren i com reportar.</vf-text>
+            </vf-details>
+            <vf-details summary="Cas 3 · Exclusió d'una partida">
+                <vf-text>*Personatges*: Nil (víctima), Sira (agressora), Joel (testimoni), Aina (capitana, mediadora).</vf-text>
+                <vf-text>*Situació*: En l'equip de Galaxy Clash, Sira vota perquè Nil no entre a les partides perquè «juga fatal». Per veu li diuen «fora, no ens serveixes» i ningú li respon quan escriu. Nil porta una setmana sense poder jugar amb la colla.</vf-text>
+                <vf-text>*Frases possibles (nivell bàsic):*</vf-text>
+                <vf-list><li>Sira: «No juguem amb algú que perd sempre.»</li><li>Nil: «Només vull jugar.»</li><li>Joel: «Aquest equip no m'agrada, però no dic res.»</li><li>Aina: «O juguem tots o hem de parlar.»</li></vf-list>
+                <vf-text>*Què ha d'observar el testimoni*: la diferència entre perdre una partida i excloure algú una vegada i una altra; la veu del testimoni; solucions per a incloure (rotar papers, normes de l'equip).</vf-text>
+            </vf-details>
+            <vf-details summary="Cas de reserva · Comentari d'odi">
+                <vf-text>*Personatges*: Kai (víctima), Rut (qui comenta), Dídac (testimoni), Zoe (mediadora).</vf-text>
+                <vf-text>*Situació*: davall d'un vídeo de Kai sobre la seua cultura familiar, Rut escriu: «Els vostres són tots iguals, aneu-vos-en.» Hi ha m'agrada al comentari.</vf-text>
+                <vf-text>*Què ha d'observar el testimoni*: si es reconeix el discurs d'odi; el paper dels m'agrada i del silenci.</vf-text>
+            </vf-details>
+
+            <vf-title level="4">Pauta d'observació del testimoni</vf-title>
+            <table class="table table-bordered ag-fitxa">
+                <thead><tr><th>Aspecte</th><th>Sí</th><th>No</th><th>Evidència (frase o gest)</th></tr></thead>
+                <tbody>
+                    <tr><td>Es veu qui rep el mal</td><td>☐</td><td>☐</td><td></td></tr>
+                    <tr><td>Es parla amb respecte</td><td>☐</td><td>☐</td><td></td></tr>
+                    <tr><td>Es fa el pas «Para»</td><td>☐</td><td>☐</td><td></td></tr>
+                    <tr><td>Es fa el pas «Bloqueja»</td><td>☐</td><td>☐</td><td></td></tr>
+                    <tr><td>Es fa el pas «Guarda»</td><td>☐</td><td>☐</td><td></td></tr>
+                    <tr><td>Es fa el pas «Conta»</td><td>☐</td><td>☐</td><td></td></tr>
+                    <tr><td>Un testimoni ajuda en lloc de riure</td><td>☐</td><td>☐</td><td></td></tr>
+                    <tr><td>Una cosa que milloraria</td><td colspan="3"></td></tr>
+                </tbody>
+            </table>
+
+            <vf-title level="3">Activitat 13, part 2: línia de decisió</vf-title>
+            <vf-text>Davant de cada afirmació, tens 10 segons per a anar a la zona *ACORD*, *DEPÉN* o *DESACORD* (o alçar la targeta verda, groga o roja des del lloc). Si et toca, explica per què. Pots canviar de lloc si canvies d'opinió.</vf-text>
+            <div class="ag-zones">
+                <span class="ag-zone ag-zone-acord"><i class="fas fa-check" aria-hidden="true"></i> ACORD</span>
+                <span class="ag-zone ag-zone-depen"><i class="fas fa-question" aria-hidden="true"></i> DEPÉN</span>
+                <span class="ag-zone ag-zone-desacord"><i class="fas fa-times" aria-hidden="true"></i> DESACORD</span>
+            </div>
+            <div class="ag-afirmacions">
+                <div class="ag-afirmacio">«Contar-ho a un adult quan em molesten en línia és ser un xivato.»</div>
+                <div class="ag-afirmacio">«Guardar captures és millor que esborrar els missatges que em fan mal.»</div>
+                <div class="ag-afirmacio">«Puc pujar una foto d'un amic si ell hi ix bé.»</div>
+                <div class="ag-afirmacio">«Silenciar o bloquejar algú és de covards.»</div>
+                <div class="ag-afirmacio">«Qui veu una burla i no diu res també forma part del problema.»</div>
+                <div class="ag-afirmacio">«Si un desconegut del joc és simpàtic, li puc donar el meu usuari d'una altra xarxa.»</div>
+            </div>
+
+            <vf-title level="3">Activitat 13, part 3: bitlleta de sortida</vf-title>
+            <vf-text>5 dilemes, sense límit de temps. Quan acabes, ensenya la pantalla final al professorat.</vf-text>
+            <vf-quiz title="Bitlleta de sortida" scale="10">
+                <vf-q explain="Para (no reenviar), Guarda (captura) i Conta (adult). Esborrar sense guardar fa perdre les proves.">El grup de classe es riu d'un sticker on apareix Laia. Tu l'has rebut. Què fas?
+                    <vf-opt>El reenvie, que és graciós</vf-opt>
+                    <vf-opt correct>No el reenvie, guarde captura i ho conte a la tutora</vf-opt>
+                    <vf-opt>Ho esborre tot i no dic res</vf-opt>
+                    <vf-opt>Responc amb un altre sticker per a burlar-me'n</vf-opt>
+                </vf-q>
+                <vf-q explain="Ningú pot publicar una foto teua sense permís. Hi ha mecanismes per a retirar-la.">Un company puja una foto teua menjant amb la boca plena i t'etiqueta. No t'agrada. Què és adequat?
+                    <vf-opt>Pujar-ne una d'ell per a venjar-me</vf-opt>
+                    <vf-opt correct>Demanar-li que la lleve; si no ho fa, llevar l'etiqueta, reportar-la i contar-ho a un adult</vf-opt>
+                    <vf-opt>Callar perquè no es note</vf-opt>
+                    <vf-opt>Comentar-hi insults</vf-opt>
+                </vf-q>
+                <vf-q explain="La petició de secret és un senyal d'alerta clau. Cal contar-ho sempre.">Un desconegut de Galaxy Clash et regala gemmes i et diu: «No ho contes a ningú.» Què fas?
+                    <vf-opt>Accepte el regal</vf-opt>
+                    <vf-opt>Em quede en silenci per no perdre'l</vf-opt>
+                    <vf-opt correct>Bloquege, reporte i ho conte a un adult de confiança</vf-opt>
+                    <vf-opt>Li demane que em passe més</vf-opt>
+                </vf-q>
+                <vf-q explain="L'odi cap a un col·lectiu no és opinió. Els m'agrada i el silenci també hi ajuden.">Reps un meme que ridiculitza un col·lectiu per la seua llengua. Què fas?
+                    <vf-opt>El reenvie si em fa gràcia</vf-opt>
+                    <vf-opt>Pose un m'agrada i me n'oblide</vf-opt>
+                    <vf-opt correct>No el reenvie, el reporte i, si cal, ho comente amb un adult</vf-opt>
+                    <vf-opt>Comente que és veritat</vf-opt>
+                </vf-q>
+                <vf-q explain="Respondre amb ràbia és el contrari de «Para».">Quina d'aquestes accions NO forma part del protocol Para · Bloqueja · Guarda · Conta?
+                    <vf-opt>Bloquejar o reportar el compte</vf-opt>
+                    <vf-opt>Guardar captures amb data</vf-opt>
+                    <vf-opt>Contar-ho a un adult</vf-opt>
+                    <vf-opt correct>Respondre amb ràbia per a defensar-se</vf-opt>
+                </vf-q>
+            </vf-quiz>
+            <div class="ag-nivells">
+            <div class="ag-nivell ag-nivell-basic"><span class="ag-nivell-tag">Nivell bàsic</span><vf-text>Targetes amb les frases que poden dir; en la línia de decisió, targetes de colors des del lloc.</vf-text></div>
+            <div class="ag-nivell ag-nivell-estandard"><span class="ag-nivell-tag">Nivell estàndard</span><vf-text>Joc de rol amb els 4 passos, línia de decisió i bitlleta.</vf-text></div>
+            <div class="ag-nivell ag-nivell-ampliacio"><span class="ag-nivell-tag">Ampliació</span><vf-text>Afig un final alternatiu: què canvia si el testimoni intervé abans? (1 minut de representació).</vf-text></div>
+        </div>
+
+            <vf-title level="3">Activitat 15: comença el cartell positiu</vf-title>
+            <vf-callout type="exercici">Per parelles, creeu en Canva un *cartell o meme positiu* que promoga una pauta de ciberconvivència: respecte, permís abans de publicar, no compartir sense permís, no riure's de ningú, ajudar. L'acabareu en la sessió 12.</vf-callout>
+            <vf-details summary="Banc de frases per al cartell">
+                <vf-list>
+                    <li>«Abans de publicar, pregunta.»</li>
+                    <li>«Un like a una burla també fa mal.»</li>
+                    <li>«No reenvies: para la cadena.»</li>
+                    <li>«Si ho veus, no calles: conta-ho.»</li>
+                    <li>«En el joc, tots juguem.»</li>
+                    <li>«Darrere de cada pantalla hi ha una persona.»</li>
+                </vf-list>
+            </vf-details>
+            <vf-callout type="atencio">*Canva gratuït*: no uses elements, fotos ni plantilles amb la *corona* 👑. Són de pagament i en descarregar el treball eixirien amb marca d'aigua.</vf-callout>
+            <!-- PENDENT: enllaç a la plantilla del cartell/meme en Canva (S11-S12) -->
+        <vf-btn classes="btn-short ag-pendent"><i class="fas fa-link" aria-hidden="true"></i> Plantilla del cartell <small>(enllaç pendent)</small></vf-btn>
+            <div class="ag-nivells">
+            <div class="ag-nivell ag-nivell-basic"><span class="ag-nivell-tag">Nivell bàsic</span><vf-text>Plantilla i banc de frases.</vf-text></div>
+            <div class="ag-nivell ag-nivell-estandard"><span class="ag-nivell-tag">Nivell estàndard</span><vf-text>Cartell propi amb una pauta clara.</vf-text></div>
+            <div class="ag-nivell ag-nivell-ampliacio"><span class="ag-nivell-tag">Ampliació</span><vf-text>Afig un eslògan en dues llengües.</vf-text></div>
+        </div>
+
+            <vf-stamp key="ds-ciberaliat" icon="fa-hands-helping" session="S11" condition="Has aplicat el protocol en el joc de rol (amb qualsevol paper, també el d'observador/a).">Ciberaliat</vf-stamp>
+        </vf-content>
+
+        <!-- ============================================================ S12 -->
+        <vf-title level="2">Sessió 12 · El meu pla i graduació</vf-title>
+        <vf-content>
+            <vf-mission session="S12" title="Graduació">Última missió: demostreu que sabeu cuidar la vostra vida digital… i la dels altres. Hui us gradueu.</vf-mission>
+
+            <vf-title level="3">Activitat 14: les meues dades en gràfic</vf-title>
+            <vf-text>Agafa el teu full de registre. El full de càlcul és *privat*: s'entrega en Aules i no es projecta.</vf-text>
+            <vf-steps>
+                <vf-step title="Escriu els totals">En la columna «Total d'hores», el total de cada dia en hores amb decimals: 1 h 30 min = <code>1,5</code>. En la columna «Com em sent», el número de l'1 al 5.</vf-step>
+                <vf-step title="Mitjana">En una cel·la buida, la funció de mitjana com en la sessió 3: <code>=MITJANA(B2:B6)</code> (en anglés, <code>=AVERAGE(B2:B6)</code>).</vf-step>
+                <vf-step title="Gràfic de columnes">Selecciona «Dia» i «Total d'hores» → <em>Insereix → Diagrama</em> → columnes. Títol: «El meu temps de pantalla».</vf-step>
+                <vf-step title="Ampliació">Afig «Com em sent» en un gràfic de línies: hi ha relació amb el temps d'ús?</vf-step>
+            </vf-steps>
+            <!-- PENDENT: enllaç a la plantilla del full de càlcul del registre (normal i bàsica amb el gràfic ja fet, S12) -->
+        <vf-btn classes="btn-short ag-pendent"><i class="fas fa-link" aria-hidden="true"></i> Plantilla del full de càlcul <small>(enllaç pendent)</small></vf-btn>
+
+            <vf-title level="4">Reflexió</vf-title>
+            <vf-list ordered>
+                <li>Quin dia has usat més els dispositius? A què ho atribueixes?</li>
+                <li>Quan t'has sentit pitjor o millor? Hi ha relació amb el temps d'ús?</li>
+                <li>Què t'ha costat més del repte de 2 hores?</li>
+                <li>Hi ha alguna notificació o hàbit que et lleva temps sense voler?</li>
+            </vf-list>
+
+            <vf-title level="4">El meu pla de 3 mesures</vf-title>
+            <table class="table table-bordered ag-fitxa">
+                <thead><tr><th>Mesura (concreta i realista)</th><th>Quan la faré</th><th>Com sabré si funciona</th></tr></thead>
+                <tbody>
+                    <tr><td>1.</td><td></td><td></td></tr>
+                    <tr><td>2.</td><td></td><td></td></tr>
+                    <tr><td>3.</td><td></td><td></td></tr>
+                </tbody>
+            </table>
+            <vf-details summary="Banc d'idees">
+                <vf-list>
+                    <li>Desactivar les notificacions de les apps que no necessite.</li>
+                    <li>Mode nit i hora límit.</li>
+                    <li>Carregar el mòbil fora de l'habitació.</li>
+                    <li>Temps sense pantalles en els àpats.</li>
+                    <li>Agenda d'estudi sense mòbil.</li>
+                    <li>Fixar un límit diari amb l'app de benestar digital.</li>
+                </vf-list>
+            </vf-details>
+            <div class="ag-nivells">
+            <div class="ag-nivell ag-nivell-basic"><span class="ag-nivell-tag">Nivell bàsic</span><vf-text>Plantilla amb la mitjana ja calculada i el gràfic ja creat (només cal escriure les dades).</vf-text></div>
+            <div class="ag-nivell ag-nivell-estandard"><span class="ag-nivell-tag">Nivell estàndard</span><vf-text>Gràfic, reflexió i 3 mesures relacionades amb el gràfic.</vf-text></div>
+            <div class="ag-nivell ag-nivell-ampliacio"><span class="ag-nivell-tag">Ampliació</span><vf-text>Calcula el total i la mitjana setmanal i compara-ho amb les recomanacions de salut.</vf-text></div>
+        </div>
+
+            <vf-title level="3">Activitat 15: cartell i decàleg de la classe</vf-title>
+            <vf-steps>
+                <vf-step title="Acaba el cartell">Repassa'l: es llig bé? La pauta està clara? Hi ha una crida a l'acció?</vf-step>
+                <vf-step title="Votació del decàleg">La classe vota en directe les 10 pautes del decàleg, que es penjarà a l'aula i al grup de classe.</vf-step>
+                <vf-step title="Galeria i coavaluació">Mira els cartells de les altres parelles i deixa'n <strong>dos aspectes positius</strong> i <strong>un de millora</strong>.</vf-step>
+            </vf-steps>
+            <!-- PENDENT: enllaç a la votació en directe del decàleg (S12) -->
+        <vf-btn classes="btn-short ag-pendent"><i class="fas fa-link" aria-hidden="true"></i> Votació del decàleg <small>(enllaç pendent)</small></vf-btn>
+
+            <vf-title level="3">La meua diana d'agent</vf-title>
+            <vf-text>Puntua't de l'1 al 4 en cada sector. És per a tu: no té nota.</vf-text>
+            <vf-diana axes="Participe|Cuide el que publique|Contraste el que llig|Respecte en línia" max="4"></vf-diana>
+
+            <vf-title level="3">Cerimònia de graduació</vf-title>
+            <vf-steps>
+                <vf-step title="Recompte de segells">Compta els segells del teu carnet i marca el rang: Becari/a (0-1) · Agent (2-3) · Agent especial (4-6) · Cap d'agència (7).</vf-step>
+                <vf-step title="Marcador final">Hem arribat a l'objectiu de la classe? Si és així, triem el premi col·lectiu.</vf-step>
+                <vf-step title="Reconeixements d'esquadra">Més cooperativa · més constant · millor detectiva · més creativa.</vf-step>
+                <vf-step title="Diplomes">Cada agent rep el seu diploma amb el rang. «Ja sou ciberagents. La pròxima missió serà formar altres adolescents.»</vf-step>
+            </vf-steps>
+            <vf-btn classes="btn-short" inverse link="unitats/ordinadors/agencia-ciberagents/carnet.html?unitat=ds"><i class="fas fa-id-card" aria-hidden="true"></i> Carnet d'agent</vf-btn>
+            <vf-btn classes="btn-short" inverse link="unitats/ordinadors/agencia-ciberagents/diploma.html?unitat=ds"><i class="fas fa-award" aria-hidden="true"></i> Diploma</vf-btn>
+            <vf-btn classes="btn-short" inverse link="unitats/ordinadors/agencia-ciberagents/marcador.html?unitat=ds"><i class="fas fa-trophy" aria-hidden="true"></i> Marcador de la classe</vf-btn>
+
+            <vf-stamp key="ds-s12" kind="missio" session="S12">Agent graduat</vf-stamp>
+        </vf-content>
     </div>
     <div id="footer"></div>
     <script>$('#footer').load('footer.html');</script>
-    </div>
-
 
 </body>
 

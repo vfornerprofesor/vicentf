@@ -35,19 +35,12 @@
                 transform: rotate(360deg);
             }
         }
-
-        /* Les taules de cada sessió viuen dins de .vf-step-body (flex):
-           sense min-width:0 empenyen l'amplada i la pàgina desborda en
-           mòbil en lloc de fer scroll dins de .table-responsive. */
-        .vf-step-body {
-            min-width: 0;
-        }
     </style>
     <base href="../../../">
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Situació d'aprenentatge - Digitalització saludable</title>
+    <title>Situació d'aprenentatge</title>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
 
     <div id="header"></div>
@@ -84,1172 +77,1532 @@
 
         <div id="vf-index" levels="2,3"></div>
 
+
         <!-- ============================================================ -->
         <vf-title level="2">Justificació i context</vf-title>
         <vf-content>
-            <vf-text>L'alumnat de 1r ESO ja viu connectat: mòbil, consola, xats de joc, xarxes. Però usa els dispositius sense criteri sobre el seu impacte, cerca i comparteix informació sense contrastar-la, deixa petjada sense saber-ho i té pocs recursos davant situacions de conflicte en línia. La SA recorre les quatre dimensions de la unitat (dispositius, informació, identitat, relacions) amb 3 sessions per part, alternant activitats breus, jocs i un producte per part.</vf-text>
-            <vf-text>Les sessions són de 55&nbsp;min. En cada sessió s'han descomptat 5-8&nbsp;min d'arrencada i inici de sessió.</vf-text>
+                    <vf-text>L'alumnat de 1r ESO ja viu connectat: mòbil, consola, xats de joc, xarxes. Però usa els dispositius sense criteri sobre el seu impacte, cerca i comparteix informació sense contrastar-la, deixa petjada sense saber-ho i té pocs recursos davant situacions de conflicte en línia. La SA recorre les quatre dimensions de la unitat (dispositius, informació, identitat, relacions) amb 3 sessions per part, cadascuna amb un repte curt amb resposta immediata, una ferramenta nova i un producte.</vf-text>
+                    <vf-text>Tots els casos passen en un món inventat, l'<strong>Institut Píxel</strong>, de la població fictícia de Vila-sol. Els personatges tornen sessió rere sessió i també apareixen en la SA «El que publiques et defineix», que ve després:</vf-text>
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th style="min-width: 120px;">Personatge</th>
+                                    <th style="min-width: 120px;">Qui és</th>
+                                    <th style="min-width: 120px;">On apareix en aquesta SA</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Pau</strong></td>
+                                    <td>Alumne de 1r, s'acaba de comprar un mòbil i li han entrat al compte del joc.</td>
+                                    <td>S1 (fitxa del seu mòbil), S2 (contrasenya robada)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Mar</strong></td>
+                                    <td>La <em>influencer</em> de l'institut.</td>
+                                    <td>S6 (vol fer stories amb imatges d'Internet), A10</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Laia</strong></td>
+                                    <td>Alumna de 1r B.</td>
+                                    <td>S11 (cas del grup de missatgeria)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Noa_Gamer</strong></td>
+                                    <td>13 anys, ho comparteix tot.</td>
+                                    <td>S7-S9 (escape room, cas de petjada, perfil)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Galaxy Clash</strong></td>
+                                    <td>El videojoc de moda de l'institut.</td>
+                                    <td>S2, S10, S11</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Píxel Notícies</strong></td>
+                                    <td>Compte de «notícies» de l'institut que publica bulos.</td>
+                                    <td>S4-S6</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <vf-text>Totes les sessions són de 55&nbsp;min i descompten 5&nbsp;min d'arrencada, que coincideixen amb la projecció de la missió del dia. Tots els jocs, fitxes i pàgines es fan en valencià.</vf-text>
         </vf-content>
 
         <!-- ============================================================ -->
         <vf-title level="2">Repte / producte final</vf-title>
         <vf-content>
-            <vf-callout type="exercici">
-                <strong>"Cuida la teua vida digital."</strong> Al final de la unitat cada alumne té el seu pla digital saludable: coneix i cuida els seus dispositius, sap contrastar el que llig, protegeix el que publica i té pautes per a conviure bé en línia.
-            </vf-callout>
-            <vf-text>Productes: pòster de dispositius (Canva), infografia de grup sobre salut i medi ambient, dossier de contrast de fonts, microcontingut verificat, informe del cas de petjada digital i cartell/meme positiu amb decàleg de ciberconvivència. Evidències menors: contrasenya, escape room, ajustos de privacitat, joc de rol, registre de temps de pantalla i qüestionaris.</vf-text>
+                    <vf-callout type="exercici"><strong>"Cuida la teua vida digital."</strong> Al final de la unitat cada alumne té el seu pla digital saludable: coneix i cuida els seus dispositius, sap contrastar el que llig, protegeix el que publica i té pautes per a conviure bé en línia.</vf-callout>
+                    <vf-text>Productes: pòster del dispositiu (Canva), infografia de grup amb les dades reals de la classe, dossier de contrast de fonts, story verificat, informe del cas de petjada, pla personal de 3 mesures amb gràfic del temps de pantalla i cartell/meme del decàleg de ciberconvivència. Evidències menors: radiografia del dispositiu, contrasenya, escape room, ajustos de privacitat, foto neta, fitxa del xat de joc, joc de rol i qüestionaris.</vf-text>
+                    <vf-title level="3">Capa de joc: Agència de Ciberagents</vf-title>
+                    <vf-text>La classe és una agència que forma ciberagents. La capa de joc no canvia ni competències, ni criteris, ni pesos, ni instruments: només el que es veu i es viu.</vf-text>
+                    <vf-list>
+                        <li><strong>Esquadres</strong>: equips heterogenis de 4 (3 si no quadra), fixos tota la SA. Tenen nom d'agència (sense noms reals) i són la base dels agrupaments.</li>
+                        <li><strong>Carnet d'agent</strong>: un per alumne (paper o pàgina web). Té 12 caselles de missió (una per sessió) i 7 segells:</li>
+                    </vf-list>
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th style="min-width: 120px;">Segell</th>
+                                    <th style="min-width: 120px;">Es guanya en</th>
+                                    <th style="min-width: 300px;">Condició (completar, no traure nota)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Guardià de claus</td>
+                                    <td>S2</td>
+                                    <td>Crea una contrasenya forta i la recorda al final de la classe.</td>
+                                </tr>
+                                <tr>
+                                    <td>Salvadispositius</td>
+                                    <td>S3</td>
+                                    <td>Ha participat en «Repara o tira?» i en la infografia amb dades.</td>
+                                </tr>
+                                <tr>
+                                    <td>Caçabulos</td>
+                                    <td>S5</td>
+                                    <td>Ha desbloquejat les 6 tècniques de «La fàbrica de bulos» i ha desmuntat una publicació de Píxel Notícies.</td>
+                                </tr>
+                                <tr>
+                                    <td>Creador amb llicència</td>
+                                    <td>S6</td>
+                                    <td>El story cita l'autoria de totes les imatges.</td>
+                                </tr>
+                                <tr>
+                                    <td>Rastrejador de petjades</td>
+                                    <td>S8</td>
+                                    <td>L'esquadra lliura l'informe del cas Noa.</td>
+                                </tr>
+                                <tr>
+                                    <td>Escut de privacitat</td>
+                                    <td>S9</td>
+                                    <td>Perfil de Noa remodelat i foto neta.</td>
+                                </tr>
+                                <tr>
+                                    <td>Ciberaliat</td>
+                                    <td>S11</td>
+                                    <td>Ha aplicat el protocol en el joc de rol (amb qualsevol paper, també el d'observador/a).</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <vf-list>
+                        <li><strong>Missió del dia</strong>: dues línies projectades a l'inici de cada sessió (ganxo narratiu). Al final, si la missió s'ha complit, es marca la casella del carnet.</li>
+                        <li><strong>Punts d'equip</strong> (no compten en la nota): +3 per repte superat, +2 per ajudar una altra esquadra sense donar-li la solució, +1 per treballar amb torns i rols respectats, +1 per missió del dia complida. El marcador es projecta amb el total de cada esquadra i amb un <strong>comptador de classe</strong>: si la suma de totes arriba a l'objectiu (orientatiu: 150 punts), la classe tria un premi col·lectiu per a la graduació (música, ordre de les presentacions, una sessió de joc lliure de 10&nbsp;min…). Així la cooperació suma tant com la velocitat.</li>
+                        <li><strong>Rangs</strong> (segons els segells): Becari/a (0-1) → Agent (2-3) → Agent especial (4-6) → Cap d'agència (7).</li>
+                        <li><strong>Cerimònia de graduació</strong> en la S12: recompte de segells, diploma d'agent per a tothom i rang de cadascú.</li>
+                    </vf-list>
+                    <vf-text>Els segells es guanyen completant la missió, també amb la versió bàsica de l'activitat: cap alumne queda sense progressar per nivell.</vf-text>
+        </vf-content>
+
+        <!-- ============================================================ -->
+        <vf-title level="2">Fitxa de programació</vf-title>
+        <vf-content>
+                    <vf-list>
+                        <li><strong>Context</strong>: Personal, Educatiu i Social.</li>
+                        <li><strong>Problema</strong>: l'alumnat usa dispositius, cercadors, xarxes i jocs en línia cada dia sense criteris per a cuidar la seua salut, la informació que consumix, les seues dades i les relacions.</li>
+                        <li><strong>Producte intermedi i/o final</strong>: intermedis: pòster del dispositiu, infografia amb dades de la classe, dossier de fonts, story verificat, informe de petjada, perfil remodelat, fitxa del xat de joc. Final: pla digital personal (3 mesures amb gràfic del temps de pantalla), cartell del decàleg de classe i carnet d'agent complet.</li>
+                        <li><strong>Reptes del s. XXI i ODS</strong>:<ul><li>ODS 3 Salut i benestar: son, vista, postura i temps de pantalla.</li><li>ODS 12 Producció i consum responsables: obsolescència, reparació i residus electrònics.</li><li>ODS 16 Pau, justícia i institucions sòlides: lluita contra la desinformació, el discurs d'odi i el ciberassetjament.</li></ul></li>
+                        <li><strong>Competències clau</strong>: CD, CPSAA, CC, CCL, STEM, CP, CCEC.</li>
+                    </vf-list>
         </vf-content>
 
         <!-- ============================================================ -->
         <vf-title level="2">Competència específica</vf-title>
         <vf-content>
-            <vf-text>Es treballen les quatre competències de la matèria, una per part, amb el mateix pes (25&nbsp;% cadascuna).</vf-text>
-            <div class="table-responsive">
-                <table class="table table-bordered">
-                    <thead>
-                        <tr>
-                            <th style="min-width: 80px;">Codi</th>
-                            <th style="min-width: 300px;">Descripció</th>
-                            <th style="min-width: 90px;">Pes en la SA</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>CE1</td>
-                            <td>Utilitzar dispositius digitals d'ús personal en l'entorn domèstic i educatiu de manera saludable, segura i sostenible.</td>
-                            <td>25&nbsp;%</td>
-                        </tr>
-                        <tr>
-                            <td>CE2</td>
-                            <td>Buscar i seleccionar críticament informació digital de diferents fonts, interpretar-la, organitzar-la en l'entorn personal d'aprenentatge i crear continguts digitals.</td>
-                            <td>25&nbsp;%</td>
-                        </tr>
-                        <tr>
-                            <td>CE3</td>
-                            <td>Construir una identitat digital adequada i aplicar estratègies bàsiques per a cuidar-la i protegir-la.</td>
-                            <td>25&nbsp;%</td>
-                        </tr>
-                        <tr>
-                            <td>CE4</td>
-                            <td>Mostrar hàbits bàsics que fomenten el benestar en les relacions a través d'entorns digitals.</td>
-                            <td>25&nbsp;%</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+                    <vf-text>Es treballen les quatre competències de la matèria, una per part, amb el mateix pes (25 % cadascuna).</vf-text>
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th style="min-width: 90px; width: 100px;">Codi</th>
+                                    <th style="min-width: 300px;">Descripció</th>
+                                    <th style="min-width: 120px;">Pes en la SA</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>CE1</td>
+                                    <td>Utilitzar dispositius digitals d'ús personal en l'entorn domèstic i educatiu de manera saludable, segura i sostenible.</td>
+                                    <td>25 %</td>
+                                </tr>
+                                <tr>
+                                    <td>CE2</td>
+                                    <td>Buscar i seleccionar críticament informació digital de diferents fonts, interpretar-la, organitzar-la en l'entorn personal d'aprenentatge i crear continguts digitals.</td>
+                                    <td>25 %</td>
+                                </tr>
+                                <tr>
+                                    <td>CE3</td>
+                                    <td>Construir una identitat digital adequada i aplicar estratègies bàsiques per a cuidar-la i protegir-la.</td>
+                                    <td>25 %</td>
+                                </tr>
+                                <tr>
+                                    <td>CE4</td>
+                                    <td>Mostrar hàbits bàsics que fomenten el benestar en les relacions a través d'entorns digitals.</td>
+                                    <td>25 %</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
         </vf-content>
 
         <!-- ============================================================ -->
         <vf-title level="2">Criteris d'avaluació</vf-title>
         <vf-content>
-            <div class="table-responsive">
-                <table class="table table-bordered">
-                    <thead>
-                        <tr>
-                            <th style="min-width: 80px;">Criteri</th>
-                            <th style="min-width: 260px;">Descripció</th>
-                            <th style="min-width: 70px;">Pes %</th>
-                            <th style="min-width: 220px;">Justificació del pes</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>CE1.1</td>
-                            <td>Identificar característiques bàsiques dels dispositius digitals d'ús personal en l'entorn domèstic i educatiu.</td>
-                            <td>8&nbsp;%</td>
-                            <td>Coneixement de base, dificultat baixa.</td>
-                        </tr>
-                        <tr>
-                            <td>CE1.4</td>
-                            <td>Reconéixer les implicacions de l'ús i consum de tecnologia sobre la salut i el medi ambient.</td>
-                            <td>9&nbsp;%</td>
-                            <td>Exigeix investigar, argumentar i debatre.</td>
-                        </tr>
-                        <tr>
-                            <td>CE1.5</td>
-                            <td>Mostrar hàbits bàsics de seguretat per a protegir els dispositius.</td>
-                            <td>8&nbsp;%</td>
-                            <td>Destresa concreta i observable.</td>
-                        </tr>
-                        <tr>
-                            <td>CE2.1</td>
-                            <td>Buscar, seleccionar i interpretar informació d'acord amb les necessitats a partir de diverses fonts amb sentit crític, contrastant-ne la veracitat.</td>
-                            <td>10&nbsp;%</td>
-                            <td>Nucli de la part 2: integra cerca, selecció i contrast.</td>
-                        </tr>
-                        <tr>
-                            <td>CE2.2</td>
-                            <td>Reconéixer la importància de les notícies falses en la desinformació de la societat.</td>
-                            <td>7&nbsp;%</td>
-                            <td>Conceptual; es comprova amb joc i anàlisi breu.</td>
-                        </tr>
-                        <tr>
-                            <td>CE2.6</td>
-                            <td>Crear, integrar i editar continguts digitals amb sentit estètic de manera creativa i respectant els drets d'autoria.</td>
-                            <td>8&nbsp;%</td>
-                            <td>Producte creatiu amb eina nova i criteris estètics i legals.</td>
-                        </tr>
-                        <tr>
-                            <td>CE3.1</td>
-                            <td>Identificar i valorar diferents maneres de representar la identitat en Internet i la petjada digital que deixen.</td>
-                            <td>7&nbsp;%</td>
-                            <td>Anàlisi de cas; base de la part 3.</td>
-                        </tr>
-                        <tr>
-                            <td>CE3.3</td>
-                            <td>Reconéixer les implicacions de la publicació de dades personals en la xarxa.</td>
-                            <td>8&nbsp;%</td>
-                            <td>Qüestió clau de seguretat; exigeix vincular dada i risc.</td>
-                        </tr>
-                        <tr>
-                            <td>CE3.4</td>
-                            <td>Adoptar conductes bàsiques que protegisquen la identitat digital i les dades personals.</td>
-                            <td>10&nbsp;%</td>
-                            <td>És el nucli actitudinal: allò que de veres canvia el comportament.</td>
-                        </tr>
-                        <tr>
-                            <td>CE4.1</td>
-                            <td>Analitzar el funcionament de plataformes d'interacció social i joc en xarxa.</td>
-                            <td>6&nbsp;%</td>
-                            <td>Anàlisi guiada de baixa-mitjana dificultat.</td>
-                        </tr>
-                        <tr>
-                            <td>CE4.2</td>
-                            <td>Adoptar conductes bàsiques que fomenten relacions personals respectuoses i enriquidores.</td>
-                            <td>5&nbsp;%</td>
-                            <td>Producte col·lectiu; també es treballa en tota la part.</td>
-                        </tr>
-                        <tr>
-                            <td>CE4.4</td>
-                            <td>Identificar i saber reaccionar de manera bàsica davant situacions que representen comportaments abusius o amenaces a través de dispositius digitals tot valorant el benestar personal i col·lectiu.</td>
-                            <td>8&nbsp;%</td>
-                            <td>Màxima rellevància: saber actuar davant del ciberassetjament.</td>
-                        </tr>
-                        <tr>
-                            <td>CE4.5</td>
-                            <td>Prendre mesures bàsiques de prevenció davant l'ús continuat de dispositius digitals.</td>
-                            <td>6&nbsp;%</td>
-                            <td>Hàbit personal verificable amb registre.</td>
-                        </tr>
-                        <tr>
-                            <td></td>
-                            <td><strong>Total</strong></td>
-                            <td><strong>100&nbsp;%</strong></td>
-                            <td>CE1 25&nbsp;% · CE2 25&nbsp;% · CE3 25&nbsp;% · CE4 25&nbsp;%</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th style="min-width: 90px; white-space: nowrap;">Criteri</th>
+                                    <th style="min-width: 300px;">Descripció</th>
+                                    <th style="min-width: 120px;">Pes %</th>
+                                    <th style="min-width: 300px;">Justificació del pes</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="white-space: nowrap;">CE1.1</td>
+                                    <td>Identificar característiques bàsiques dels dispositius digitals d'ús personal en l'entorn domèstic i educatiu.</td>
+                                    <td>8 %</td>
+                                    <td>Coneixement de base, dificultat baixa.</td>
+                                </tr>
+                                <tr>
+                                    <td style="white-space: nowrap;">CE1.4</td>
+                                    <td>Reconéixer les implicacions de l'ús i consum de tecnologia sobre la salut i el medi ambient.</td>
+                                    <td>9 %</td>
+                                    <td>Exigix recollir dades, interpretar-les i argumentar.</td>
+                                </tr>
+                                <tr>
+                                    <td style="white-space: nowrap;">CE1.5</td>
+                                    <td>Mostrar hàbits bàsics de seguretat per a protegir els dispositius.</td>
+                                    <td>8 %</td>
+                                    <td>Destresa concreta i observable.</td>
+                                </tr>
+                                <tr>
+                                    <td style="white-space: nowrap;">CE2.1</td>
+                                    <td>Buscar, seleccionar i interpretar informació d'acord amb les necessitats a partir de diverses fonts amb sentit crític, contrastant-ne la veracitat.</td>
+                                    <td>10 %</td>
+                                    <td>Nucli de la part 2: integra cerca, selecció i contrast.</td>
+                                </tr>
+                                <tr>
+                                    <td style="white-space: nowrap;">CE2.2</td>
+                                    <td>Reconéixer la importància de les notícies falses en la desinformació de la societat.</td>
+                                    <td>7 %</td>
+                                    <td>Conceptual; es comprova amb joc i anàlisi breu.</td>
+                                </tr>
+                                <tr>
+                                    <td style="white-space: nowrap;">CE2.6</td>
+                                    <td>Crear, integrar i editar continguts digitals amb sentit estètic de manera creativa i respectant els drets d'autoria.</td>
+                                    <td>8 %</td>
+                                    <td>Producte creatiu amb eina nova i criteris estètics i legals.</td>
+                                </tr>
+                                <tr>
+                                    <td style="white-space: nowrap;">CE3.1</td>
+                                    <td>Identificar i valorar diferents maneres de representar la identitat en Internet i la petjada digital que deixen.</td>
+                                    <td>7 %</td>
+                                    <td>Anàlisi de cas; base de la part 3.</td>
+                                </tr>
+                                <tr>
+                                    <td style="white-space: nowrap;">CE3.3</td>
+                                    <td>Reconéixer les implicacions de la publicació de dades personals en la xarxa.</td>
+                                    <td>8 %</td>
+                                    <td>Qüestió clau de seguretat; exigix vincular dada i risc.</td>
+                                </tr>
+                                <tr>
+                                    <td style="white-space: nowrap;">CE3.4</td>
+                                    <td>Adoptar conductes bàsiques que protegisquen la identitat digital i les dades personals.</td>
+                                    <td>10 %</td>
+                                    <td>Nucli actitudinal: allò que de veres canvia el comportament.</td>
+                                </tr>
+                                <tr>
+                                    <td style="white-space: nowrap;">CE4.1</td>
+                                    <td>Analitzar el funcionament de plataformes d'interacció social i joc en xarxa.</td>
+                                    <td>6 %</td>
+                                    <td>Anàlisi guiada de dificultat baixa-mitjana.</td>
+                                </tr>
+                                <tr>
+                                    <td style="white-space: nowrap;">CE4.2</td>
+                                    <td>Adoptar conductes bàsiques que fomenten relacions personals respectuoses i enriquidores.</td>
+                                    <td>5 %</td>
+                                    <td>Producte col·lectiu; també es treballa en tota la part.</td>
+                                </tr>
+                                <tr>
+                                    <td style="white-space: nowrap;">CE4.4</td>
+                                    <td>Identificar i saber reaccionar de manera bàsica davant situacions que representen comportaments abusius o amenaces a través de dispositius digitals tot valorant el benestar personal i col·lectiu.</td>
+                                    <td>8 %</td>
+                                    <td>Màxima rellevància: saber actuar davant del ciberassetjament.</td>
+                                </tr>
+                                <tr>
+                                    <td style="white-space: nowrap;">CE4.5</td>
+                                    <td>Prendre mesures bàsiques de prevenció davant l'ús continuat de dispositius digitals.</td>
+                                    <td>6 %</td>
+                                    <td>Hàbit personal verificable amb dades reals.</td>
+                                </tr>
+                                <tr>
+                                    <td style="white-space: nowrap;"></td>
+                                    <td><strong>Total</strong></td>
+                                    <td><strong>100 %</strong></td>
+                                    <td>CE1 25 % · CE2 25 % · CE3 25 % · CE4 25 %</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
         </vf-content>
 
         <!-- ============================================================ -->
         <vf-title level="2">Sabers bàsics</vf-title>
         <vf-content>
-            <vf-list>
-                <li><strong>Bloc 1:</strong> dispositius digitals d'ús domèstic i educatiu i les seues característiques; hàbits bàsics de seguretat per a protegir-los; implicacions per a la salut, la sostenibilitat i el medi ambient; obsolescència.</li>
-                <li><strong>Bloc 2:</strong> buscadors i filtres; selecció d'informació contrastant la veracitat; detecció de notícies falses i bulos; propietat intel·lectual i drets d'autoria; creació bàsica de continguts amb eines digitals; estètica i llenguatge audiovisual.</li>
-                <li><strong>Bloc 3:</strong> identitat personal a Internet, àlies i avatars; autoconcepte i percepció externa; exposició personal i petjada digital; conductes per a cuidar la identitat; privacitat i protecció de dades personals.</li>
-                <li><strong>Bloc 4:</strong> entorns digitals d'intercanvi social i jocs en línia; ciberconvivència i etiqueta digital; ciberassetjament i fraus; tecnoaddicció i nomofòbia.</li>
-            </vf-list>
+                    <vf-list>
+                        <li><strong>Bloc 1:</strong> dispositius digitals d'ús domèstic i educatiu i les seues característiques; hàbits bàsics de seguretat per a protegir-los; implicacions per a la salut, la sostenibilitat i el medi ambient; obsolescència.</li>
+                        <li><strong>Bloc 2:</strong> buscadors i filtres; selecció d'informació contrastant la veracitat; detecció de notícies falses i bulos; propietat intel·lectual i drets d'autoria; creació bàsica de continguts amb eines digitals; estètica i llenguatge audiovisual.</li>
+                        <li><strong>Bloc 3:</strong> identitat personal a Internet, àlies i avatars; autoconcepte i percepció externa; exposició personal i petjada digital; conductes per a cuidar la identitat; privacitat i protecció de dades personals.</li>
+                        <li><strong>Bloc 4:</strong> entorns digitals d'intercanvi social i jocs en línia; ciberconvivència i etiqueta digital; ciberassetjament i fraus; tecnoaddicció i nomofòbia.</li>
+                    </vf-list>
         </vf-content>
 
         <!-- ============================================================ -->
         <vf-title level="2">Descriptors del perfil d'eixida</vf-title>
         <vf-content>
-            <div class="table-responsive">
-                <table class="table table-bordered">
-                    <thead>
-                        <tr>
-                            <th style="min-width: 120px;">Competència clau</th>
-                            <th style="min-width: 320px;">Relació amb la SA</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>STEM</td>
-                            <td>Característiques tècniques dels dispositius; impacte ambiental i obsolescència.</td>
-                        </tr>
-                        <tr>
-                            <td>CD</td>
-                            <td>Cerca i contrast, creació de contingut, protecció de dispositius i dades, interacció en entorns digitals.</td>
-                        </tr>
-                        <tr>
-                            <td>CCL</td>
-                            <td>Interpretació de textos digitals i explicació per escrit i oralment dels resultats.</td>
-                        </tr>
-                        <tr>
-                            <td>CP</td>
-                            <td>Lectura de fonts en diverses llengües i comunicació d'un missatge propi.</td>
-                        </tr>
-                        <tr>
-                            <td>CPSAA</td>
-                            <td>Cura de la salut digital, autoconcepte en línia, empatia i treball cooperatiu.</td>
-                        </tr>
-                        <tr>
-                            <td>CC</td>
-                            <td>Ciberconvivència respectuosa, rebuig dels discursos d'odi i actuació davant de l'abús.</td>
-                        </tr>
-                        <tr>
-                            <td>CCEC</td>
-                            <td>Estètica i creativitat en el contingut digital.</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th style="min-width: 120px;">Competència clau</th>
+                                    <th style="min-width: 300px;">Relació amb la SA</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>STEM</td>
+                                    <td>Característiques tècniques dels dispositius; dades de l'enquesta (mitjana i gràfic); impacte ambiental i obsolescència.</td>
+                                </tr>
+                                <tr>
+                                    <td>CD</td>
+                                    <td>Cerca avançada i cerca inversa, creació de contingut, protecció de dispositius i dades, metadades, interacció en entorns digitals.</td>
+                                </tr>
+                                <tr>
+                                    <td>CCL</td>
+                                    <td>Interpretació de textos digitals i explicació per escrit i oralment dels resultats.</td>
+                                </tr>
+                                <tr>
+                                    <td>CP</td>
+                                    <td>Lectura de fonts en diverses llengües i comunicació d'un missatge propi.</td>
+                                </tr>
+                                <tr>
+                                    <td>CPSAA</td>
+                                    <td>Cura de la salut digital, autoconcepte en línia, empatia i treball cooperatiu.</td>
+                                </tr>
+                                <tr>
+                                    <td>CC</td>
+                                    <td>Ciberconvivència respectuosa, rebuig dels discursos d'odi i actuació davant de l'abús.</td>
+                                </tr>
+                                <tr>
+                                    <td>CCEC</td>
+                                    <td>Estètica i creativitat en el contingut digital.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
         </vf-content>
 
         <!-- ============================================================ -->
         <vf-title level="2">Seqüència de sessions</vf-title>
         <vf-content>
-            <vf-steps>
-                <vf-step>
-                    <vf-title level="3" styles="margin-top:0">Sessió 1 — Els meus dispositius (55&nbsp;min)</vf-title>
-                    <div><vf-badge>Part 1 · Dispositius digitals</vf-badge></div>
-                    <vf-text><strong>Objectiu</strong>: identificar els dispositius i les característiques bàsiques<br>
-<strong>Agrupament</strong>: gran grup i individual<br>
-<strong>Material</strong>: projector, Canva, mòbil o notes de casa.</vf-text>
                     <div class="table-responsive">
                         <table class="table table-bordered">
                             <thead>
                                 <tr>
-                                    <th style="min-width: 100px; width: 100px;">Temps</th>
-                                    <th style="min-width: 320px;">Activitat</th>
+                                    <th style="min-width: 90px; width: 100px;">Sessió</th>
+                                    <th style="min-width: 120px;">Part</th>
+                                    <th style="min-width: 120px;">Ferramenta que s'aprén</th>
+                                    <th style="min-width: 120px;">Segell</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td>8&nbsp;min</td>
-                                    <td>Arrencada i inici de sessió.</td>
+                                    <td>S1</td>
+                                    <td>1. Laboratori de dispositius</td>
+                                    <td>Configuració del sistema; Canva (plantilla d'infografia, icones, gràfics)</td>
+                                    <td>Casella de missió</td>
                                 </tr>
                                 <tr>
-                                    <td>12&nbsp;min</td>
-                                    <td>Explicació interactiva: dispositius digitals i IoT (exemples dels propis alumnes). Com mirar processador i RAM en un ordinador i un mòbil.</td>
+                                    <td>S2</td>
+                                    <td>1</td>
+                                    <td>Verificador de contrasenyes; gestor de contrasenyes (demostració)</td>
+                                    <td>Guardià de claus</td>
                                 </tr>
                                 <tr>
-                                    <td>35&nbsp;min</td>
-                                    <td><strong>A1. Pòster de dispositius</strong> en Canva.</td>
+                                    <td>S3</td>
+                                    <td>1</td>
+                                    <td>Eina web de dades (mitjana, gràfics)</td>
+                                    <td>Salvadispositius</td>
+                                </tr>
+                                <tr>
+                                    <td>S4</td>
+                                    <td>2. Unitat Caçabulos</td>
+                                    <td>Cometes, <code>site:</code>, filtre de data; cerca inversa d'imatges</td>
+                                    <td>Casella de missió</td>
+                                </tr>
+                                <tr>
+                                    <td>S5</td>
+                                    <td>2</td>
+                                    <td>«La fàbrica de bulos»</td>
+                                    <td>Caçabulos</td>
+                                </tr>
+                                <tr>
+                                    <td>S6</td>
+                                    <td>2</td>
+                                    <td>Canva (animació, QR); bancs d'imatges lliures; Padlet</td>
+                                    <td>Creador amb llicència</td>
+                                </tr>
+                                <tr>
+                                    <td>S7</td>
+                                    <td>3. Operació Noa</td>
+                                    <td>Visor de metadades; mapa</td>
+                                    <td>Casella de missió</td>
+                                </tr>
+                                <tr>
+                                    <td>S8</td>
+                                    <td>3</td>
+                                    <td>Tauler col·laboratiu (Padlet)</td>
+                                    <td>Rastrejador de petjades</td>
+                                </tr>
+                                <tr>
+                                    <td>S9</td>
+                                    <td>3</td>
+                                    <td>Propietats del fitxer: llevar metadades</td>
+                                    <td>Escut de privacitat</td>
+                                </tr>
+                                <tr>
+                                    <td>S10</td>
+                                    <td>4. Missió Ciberaliats</td>
+                                    <td>Funcions de seguretat d'un joc (silenciar, bloquejar, reportar)</td>
+                                    <td>Casella de missió</td>
+                                </tr>
+                                <tr>
+                                    <td>S11</td>
+                                    <td>4</td>
+                                    <td>—</td>
+                                    <td>Ciberaliat</td>
+                                </tr>
+                                <tr>
+                                    <td>S12</td>
+                                    <td>4</td>
+                                    <td>Benestar digital / Temps d'ús; full de càlcul; votació en línia</td>
+                                    <td>Graduació</td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
-                </vf-step>
-
-                <vf-step>
-                    <vf-title level="3" styles="margin-top:0">Sessió 2 — Obsolescència i contrasenyes (55&nbsp;min)</vf-title>
-                    <div><vf-badge>Part 1 · Dispositius digitals</vf-badge></div>
-                    <vf-text><strong>Objectiu</strong>: reconéixer l'obsolescència programada i protegir els dispositius amb contrasenyes fortes<br>
-<strong>Agrupament</strong>: individual<br>
-<strong>Material</strong>: vídeo, qüestionari en línia, verificador de contrasenyes, Aules.</vf-text>
-                    <div class="table-responsive">
-                        <table class="table table-bordered">
-                            <thead>
-                                <tr>
-                                    <th style="min-width: 100px; width: 100px;">Temps</th>
-                                    <th style="min-width: 320px;">Activitat</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>8&nbsp;min</td>
-                                    <td>Arrencada. Cinc minuts per a acabar l'A1 (entrega en Aules).</td>
-                                </tr>
-                                <tr>
-                                    <td>20&nbsp;min</td>
-                                    <td><strong>A2. Vídeo i qüestionari</strong> d'obsolescència.</td>
-                                </tr>
-                                <tr>
-                                    <td>22&nbsp;min</td>
-                                    <td><strong>A3. Contrasenya segura</strong>, amb els dos mètodes.</td>
-                                </tr>
-                                <tr>
-                                    <td>5&nbsp;min</td>
-                                    <td>Entrega en Aules i preguntes flash.</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </vf-step>
-
-                <vf-step>
-                    <vf-title level="3" styles="margin-top:0">Sessió 3 — Tecnologia, salut i planeta (55&nbsp;min)</vf-title>
-                    <div><vf-badge>Part 1 · Dispositius digitals</vf-badge></div>
-                    <vf-text><strong>Objectiu</strong>: argumentar l'impacte de la tecnologia en la salut i el medi ambient<br>
-<strong>Agrupament</strong>: individual, grups de 5 i grups de 10<br>
-<strong>Material</strong>: dispositius amb accés a Internet, Canva.</vf-text>
-                    <div class="table-responsive">
-                        <table class="table table-bordered">
-                            <thead>
-                                <tr>
-                                    <th style="min-width: 100px; width: 100px;">Temps</th>
-                                    <th style="min-width: 320px;">Activitat</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>5&nbsp;min</td>
-                                    <td>Arrencada.</td>
-                                </tr>
-                                <tr>
-                                    <td>8&nbsp;min</td>
-                                    <td><strong>A4</strong>, pas 1: recerca individual i notes.</td>
-                                </tr>
-                                <tr>
-                                    <td>10&nbsp;min</td>
-                                    <td><strong>A4</strong>, pas 2: grups de 5 posen en comú.</td>
-                                </tr>
-                                <tr>
-                                    <td>7&nbsp;min</td>
-                                    <td><strong>A4</strong>, pas 3: grups de 10 (intercalats).</td>
-                                </tr>
-                                <tr>
-                                    <td>25&nbsp;min</td>
-                                    <td><strong>A4</strong>, pas 4: infografia de grup en Canva.</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </vf-step>
-
-                <vf-step>
-                    <vf-title level="3" styles="margin-top:0">Sessió 4 — Detectius de fonts (55&nbsp;min)</vf-title>
-                    <div><vf-badge>Part 2 · Recerca d'informació i creació de contingut</vf-badge></div>
-                    <vf-text><strong>Objectiu</strong>: cercar i contrastar informació amb sentit crític<br>
-<strong>Agrupament</strong>: equips de 3<br>
-<strong>Material</strong>: dispositius, plantilla del dossier, fitxa "semàfor de fonts".</vf-text>
-                    <div class="table-responsive">
-                        <table class="table table-bordered">
-                            <thead>
-                                <tr>
-                                    <th style="min-width: 100px; width: 100px;">Temps</th>
-                                    <th style="min-width: 320px;">Activitat</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>7&nbsp;min</td>
-                                    <td>Arrencada.</td>
-                                </tr>
-                                <tr>
-                                    <td>10&nbsp;min</td>
-                                    <td>Mini-lliçó: filtres del buscador, operadors bàsics i el semàfor de fonts (autor, data, fonts que cita, domini, to).</td>
-                                </tr>
-                                <tr>
-                                    <td>35&nbsp;min</td>
-                                    <td><strong>A5. Detectius de fonts</strong>.</td>
-                                </tr>
-                                <tr>
-                                    <td>3&nbsp;min</td>
-                                    <td>Tancament: cada equip diu quina afirmació és falsa, quina és enganyosa i quina depén, amb una raó.</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </vf-step>
-
-                <vf-step>
-                    <vf-title level="3" styles="margin-top:0">Sessió 5 — Bulos, a la paperera (55&nbsp;min)</vf-title>
-                    <div><vf-badge>Part 2 · Recerca d'informació i creació de contingut</vf-badge></div>
-                    <vf-text><strong>Objectiu</strong>: reconéixer notícies falses i les estratègies de difusió<br>
-<strong>Agrupament</strong>: gran grup i parelles<br>
-<strong>Material</strong>: Kahoot, fitxes de bulos, Canva.</vf-text>
-                    <div class="table-responsive">
-                        <table class="table table-bordered">
-                            <thead>
-                                <tr>
-                                    <th style="min-width: 100px; width: 100px;">Temps</th>
-                                    <th style="min-width: 320px;">Activitat</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>5&nbsp;min</td>
-                                    <td>Arrencada.</td>
-                                </tr>
-                                <tr>
-                                    <td>15&nbsp;min</td>
-                                    <td><strong>A6</strong>, part 1: Kahoot "Bulo o veritat?".</td>
-                                </tr>
-                                <tr>
-                                    <td>15&nbsp;min</td>
-                                    <td><strong>A6</strong>, part 2: cada parella desmunta un bulo assignat.</td>
-                                </tr>
-                                <tr>
-                                    <td>20&nbsp;min</td>
-                                    <td><strong>A7. Microcontingut verificat</strong>: planificació (guió, imatges amb llicència) i primera versió.</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </vf-step>
-
-                <vf-step>
-                    <vf-title level="3" styles="margin-top:0">Sessió 6 — Creem i compartim (55&nbsp;min)</vf-title>
-                    <div><vf-badge>Part 2 · Recerca d'informació i creació de contingut</vf-badge></div>
-                    <vf-text><strong>Objectiu</strong>: editar un contingut digital amb criteri estètic i respectant l'autoria<br>
-<strong>Agrupament</strong>: individual, galeria final per parelles<br>
-<strong>Material</strong>: Canva, bancs d'imatges amb llicència lliure.</vf-text>
-                    <div class="table-responsive">
-                        <table class="table table-bordered">
-                            <thead>
-                                <tr>
-                                    <th style="min-width: 100px; width: 100px;">Temps</th>
-                                    <th style="min-width: 320px;">Activitat</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>5&nbsp;min</td>
-                                    <td>Arrencada.</td>
-                                </tr>
-                                <tr>
-                                    <td>30&nbsp;min</td>
-                                    <td><strong>A7</strong>: edició, revisió d'estètica i citació de l'autoria.</td>
-                                </tr>
-                                <tr>
-                                    <td>15&nbsp;min</td>
-                                    <td>Galeria de la classe: cada alumne comenta dos continguts amb la fitxa de coavaluació.</td>
-                                </tr>
-                                <tr>
-                                    <td>5&nbsp;min</td>
-                                    <td>Entrega en Aules.</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </vf-step>
-
-                <vf-step>
-                    <vf-title level="3" styles="margin-top:0">Sessió 7 — Escape room "Fort Knox digital" (55&nbsp;min)</vf-title>
-                    <div><vf-badge>Part 3 · Identitat digital</vf-badge></div>
-                    <vf-text><strong>Objectiu</strong>: aplicar conductes que protegisquen les dades<br>
-<strong>Agrupament</strong>: equips de 4<br>
-<strong>Material</strong>: formulari amb seccions bloquejades per codi (o sobres amb candau de codi), dispositius.</vf-text>
-                    <div class="table-responsive">
-                        <table class="table table-bordered">
-                            <thead>
-                                <tr>
-                                    <th style="min-width: 100px; width: 100px;">Temps</th>
-                                    <th style="min-width: 320px;">Activitat</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>7&nbsp;min</td>
-                                    <td>Arrencada i història: "El Fort Knox digital s'ha tancat; teniu 35 minuts per a eixir".</td>
-                                </tr>
-                                <tr>
-                                    <td>35&nbsp;min</td>
-                                    <td><strong>A8. Escape room</strong> (4 reptes).</td>
-                                </tr>
-                                <tr>
-                                    <td>13&nbsp;min</td>
-                                    <td>Debriefing: què ha fallat i per què; "una cosa que canviaré en els meus comptes".</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </vf-step>
-
-                <vf-step>
-                    <vf-title level="3" styles="margin-top:0">Sessió 8 — Detectius de petjada (55&nbsp;min)</vf-title>
-                    <div><vf-badge>Part 3 · Identitat digital</vf-badge></div>
-                    <vf-text><strong>Objectiu</strong>: reconstruir una identitat a partir de les seues pistes en línia<br>
-<strong>Agrupament</strong>: equips de 4<br>
-<strong>Material</strong>: dossier del cas "Noa_Gamer" (pistes impreses o en carpeta compartida), plantilla d'informe.</vf-text>
-                    <div class="table-responsive">
-                        <table class="table table-bordered">
-                            <thead>
-                                <tr>
-                                    <th style="min-width: 100px; width: 100px;">Temps</th>
-                                    <th style="min-width: 320px;">Activitat</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>5&nbsp;min</td>
-                                    <td>Arrencada.</td>
-                                </tr>
-                                <tr>
-                                    <td>8&nbsp;min</td>
-                                    <td>Presentació del cas i dels rols (cap d'equip, arxivista, analista, portaveu).</td>
-                                </tr>
-                                <tr>
-                                    <td>30&nbsp;min</td>
-                                    <td><strong>A9. Detectius de petjada</strong>.</td>
-                                </tr>
-                                <tr>
-                                    <td>12&nbsp;min</td>
-                                    <td>Posada en comú: quins equips han trobat més dades i quines són les més perilloses.</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </vf-step>
-
-                <vf-step>
-                    <vf-title level="3" styles="margin-top:0">Sessió 9 — Remodela el perfil (55&nbsp;min)</vf-title>
-                    <div><vf-badge>Part 3 · Identitat digital</vf-badge></div>
-                    <vf-text><strong>Objectiu</strong>: protegir un perfil i reconéixer què no es publica<br>
-<strong>Agrupament</strong>: individual i gran grup<br>
-<strong>Material</strong>: perfil simulat de Noa, Kahoot, full del repte de desconnexió.</vf-text>
-                    <div class="table-responsive">
-                        <table class="table table-bordered">
-                            <thead>
-                                <tr>
-                                    <th style="min-width: 100px; width: 100px;">Temps</th>
-                                    <th style="min-width: 320px;">Activitat</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>5&nbsp;min</td>
-                                    <td>Arrencada.</td>
-                                </tr>
-                                <tr>
-                                    <td>15&nbsp;min</td>
-                                    <td><strong>A10. Kahoot de privacitat</strong>.</td>
-                                </tr>
-                                <tr>
-                                    <td>25&nbsp;min</td>
-                                    <td><strong>A11. Remodela el perfil de Noa</strong>.</td>
-                                </tr>
-                                <tr>
-                                    <td>10&nbsp;min</td>
-                                    <td>Es presenta l'<strong>A14. Repte de desconnexió</strong>: comença el registre de 5 dies.</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </vf-step>
-
-                <vf-step>
-                    <vf-title level="3" styles="margin-top:0">Sessió 10 — Dins del xat de joc (55&nbsp;min)</vf-title>
-                    <div><vf-badge>Part 4 · Hàbits per a les relacions digitals</vf-badge></div>
-                    <vf-text><strong>Objectiu</strong>: analitzar una plataforma de joc en xarxa i detectar senyals de risc<br>
-<strong>Agrupament</strong>: equips de 4<br>
-<strong>Material</strong>: simulació impresa o digital del xat de "Galaxy Clash", fitxa d'anàlisi.</vf-text>
-                    <div class="table-responsive">
-                        <table class="table table-bordered">
-                            <thead>
-                                <tr>
-                                    <th style="min-width: 100px; width: 100px;">Temps</th>
-                                    <th style="min-width: 320px;">Activitat</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>5&nbsp;min</td>
-                                    <td>Arrencada. Recordatori del registre de l'A14.</td>
-                                </tr>
-                                <tr>
-                                    <td>10&nbsp;min</td>
-                                    <td>Debat inicial: "Qui juga en línia? Amb qui? Què us ha passat alguna vegada?". Normes del debat (cap nom propi, sense judicis).</td>
-                                </tr>
-                                <tr>
-                                    <td>35&nbsp;min</td>
-                                    <td><strong>A12. Dins del xat de joc</strong>.</td>
-                                </tr>
-                                <tr>
-                                    <td>5&nbsp;min</td>
-                                    <td>Resum de les funcions clau (reportar, bloquejar, mode privat, control de compres).</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </vf-step>
-
-                <vf-step>
-                    <vf-title level="3" styles="margin-top:0">Sessió 11 — Què faries? (55&nbsp;min)</vf-title>
-                    <div><vf-badge>Part 4 · Hàbits per a les relacions digitals</vf-badge></div>
-                    <vf-text><strong>Objectiu</strong>: reaccionar davant d'abusos en línia i fomentar la ciberconvivència respectuosa<br>
-<strong>Agrupament</strong>: equips de 4 i gran grup<br>
-<strong>Material</strong>: targetes de cas, targetes de protocol, Kahoot, Canva.</vf-text>
-                    <div class="table-responsive">
-                        <table class="table table-bordered">
-                            <thead>
-                                <tr>
-                                    <th style="min-width: 100px; width: 100px;">Temps</th>
-                                    <th style="min-width: 320px;">Activitat</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>5&nbsp;min</td>
-                                    <td>Arrencada.</td>
-                                </tr>
-                                <tr>
-                                    <td>8&nbsp;min</td>
-                                    <td>Presentació del protocol <strong>Para · Bloqueja · Guarda · Conta</strong>.</td>
-                                </tr>
-                                <tr>
-                                    <td>20&nbsp;min</td>
-                                    <td><strong>A13</strong>, part 1: joc de rol "Què faries?" (3 casos per equip, rotant papers).</td>
-                                </tr>
-                                <tr>
-                                    <td>12&nbsp;min</td>
-                                    <td><strong>A13</strong>, part 2: Kahoot de dilemes.</td>
-                                </tr>
-                                <tr>
-                                    <td>10&nbsp;min</td>
-                                    <td><strong>A15</strong>: inici del decàleg i del cartell/meme positiu.</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </vf-step>
-
-                <vf-step>
-                    <vf-title level="3" styles="margin-top:0">Sessió 12 — El meu pla i el nostre decàleg (55&nbsp;min)</vf-title>
-                    <div><vf-badge>Part 4 · Hàbits per a les relacions digitals</vf-badge></div>
-                    <vf-text><strong>Objectiu</strong>: prendre mesures personals de prevenció i fixar pautes col·lectives<br>
-<strong>Agrupament</strong>: individual i grup classe<br>
-<strong>Material</strong>: registre de l'A14, Canva, diana d'autoavaluació.</vf-text>
-                    <div class="table-responsive">
-                        <table class="table table-bordered">
-                            <thead>
-                                <tr>
-                                    <th style="min-width: 100px; width: 100px;">Temps</th>
-                                    <th style="min-width: 320px;">Activitat</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>5&nbsp;min</td>
-                                    <td>Arrencada.</td>
-                                </tr>
-                                <tr>
-                                    <td>20&nbsp;min</td>
-                                    <td><strong>A14</strong>: anàlisi del registre i pla personal de 3 mesures.</td>
-                                </tr>
-                                <tr>
-                                    <td>15&nbsp;min</td>
-                                    <td><strong>A15</strong>: finalització del cartell/meme i votació del decàleg de la classe.</td>
-                                </tr>
-                                <tr>
-                                    <td>10&nbsp;min</td>
-                                    <td>Galeria i coavaluació del cartell.</td>
-                                </tr>
-                                <tr>
-                                    <td>5&nbsp;min</td>
-                                    <td>Autoavaluació amb la diana final.</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </vf-step>
-            </vf-steps>
+                    <vf-steps>
+                        <vf-step>
+                            <vf-title level="3" styles="margin-top:0">Sessió 1 — Radiografia del meu dispositiu (55&nbsp;min)</vf-title>
+                            <div><vf-badge>Part 1 · Laboratori de dispositius</vf-badge></div>
+                            <vf-quote><strong>Missió del dia</strong>: <em>«Benvinguts a l'Agència. Pau s'ha comprat un mòbil i l'institut té ordinadors nous, però ningú sap què porten dins. Feu-los una radiografia.»</em></vf-quote>
+                            <vf-text><strong>Objectiu</strong>: identificar els dispositius i les característiques bàsiques.<br>
+        <strong>Agrupament</strong>: gran grup, esquadres i individual.<br>
+        <strong>Material</strong>: projector, carnets d'agent, fitxa del mòbil de Pau, plantilla d'infografia de Canva.</vf-text>
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th style="min-width: 90px; width: 100px;">Temps</th>
+                                            <th style="min-width: 300px;">Activitat</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>5&nbsp;min</td>
+                                            <td>Arrencada i missió del dia.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>5&nbsp;min</td>
+                                            <td>Presentació de l'Agència: carnet, segells, rangs, punts i formació de les esquadres.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>10&nbsp;min</td>
+                                            <td><strong>A1, part 1. Radiografia</strong>: caça del tresor en l'ordinador de l'aula (processador, RAM, emmagatzematge, sistema operatiu) i en la fitxa del mòbil de Pau.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>8&nbsp;min</td>
+                                            <td>Explicació interactiva: dispositius digitals i IoT amb exemples de l'alumnat; què vol dir cada dada de la radiografia.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>25&nbsp;min</td>
+                                            <td><strong>A1, part 2. Pòster del dispositiu</strong> en Canva a partir de la plantilla d'infografia.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2&nbsp;min</td>
+                                            <td>Casella de missió i punts. L'A1 s'entrega a l'inici de la S2.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </vf-step>
+                        <vf-step>
+                            <vf-title level="3" styles="margin-top:0">Sessió 2 — Guardians de claus (55&nbsp;min)</vf-title>
+                            <div><vf-badge>Part 1 · Laboratori de dispositius</vf-badge></div>
+                            <vf-quote><strong>Missió del dia</strong>: <em>«Algú ha entrat al compte de Galaxy Clash de Pau. La seua contrasenya era «pau2013». Creeu la clau més forta de l'Agència… i recordeu-la.»</em></vf-quote>
+                            <vf-text><strong>Objectiu</strong>: protegir els dispositius amb contrasenyes fortes i reconéixer l'obsolescència.<br>
+        <strong>Agrupament</strong>: esquadres i individual.<br>
+        <strong>Material</strong>: verificador de contrasenyes de la pàgina de la unitat, 3 objectes reals per al debat, qüestionari en línia, Aules.</vf-text>
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th style="min-width: 90px; width: 100px;">Temps</th>
+                                            <th style="min-width: 300px;">Activitat</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>5&nbsp;min</td>
+                                            <td>Arrencada, missió del dia i entrega de l'A1 en Aules.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>23&nbsp;min</td>
+                                            <td><strong>A3. Contrasenyes en mode joc</strong>: els dos mètodes (4&nbsp;min), demostració d'un gestor de contrasenyes (2&nbsp;min), competició per esquadres amb el verificador (12&nbsp;min) i entrega en Aules (5&nbsp;min).</td>
+                                        </tr>
+                                        <tr>
+                                            <td>12&nbsp;min</td>
+                                            <td><strong>A2, part 1. Repara o tira?</strong> amb 3 objectes reals.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>8&nbsp;min</td>
+                                            <td><strong>A2, part 2. Qüestionari</strong> en Codocente d'obsolescència, salut i medi ambient.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>5&nbsp;min</td>
+                                            <td><strong>A3, prova de memòria</strong>: cada agent escriu de memòria la seua contrasenya i es comprova.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2&nbsp;min</td>
+                                            <td>Segell <em>Guardià de claus</em> i punts.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </vf-step>
+                        <vf-step>
+                            <vf-title level="3" styles="margin-top:0">Sessió 3 — Dades de veritat (55&nbsp;min)</vf-title>
+                            <div><vf-badge>Part 1 · Laboratori de dispositius</vf-badge></div>
+                            <vf-quote><strong>Missió del dia</strong>: <em>«La direcció de l'Institut Píxel diu que «els de 1r dormen poc per culpa del mòbil». És veritat en la nostra classe? Demostreu-ho amb dades.»</em></vf-quote>
+                            <vf-text><strong>Objectiu</strong>: argumentar amb dades l'impacte de la tecnologia en la salut i el medi ambient.<br>
+        <strong>Agrupament</strong>: individual i esquadres.<br>
+        <strong>Material</strong>: paperets anònims, eina web de dades de la pàgina, Canva.</vf-text>
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th style="min-width: 90px; width: 100px;">Temps</th>
+                                            <th style="min-width: 300px;">Activitat</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>5&nbsp;min</td>
+                                            <td>Arrencada i missió del dia.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>4&nbsp;min</td>
+                                            <td><strong>A4, pas 1. Fitxa anònima</strong> en paper (3 preguntes).</td>
+                                        </tr>
+                                        <tr>
+                                            <td>14&nbsp;min</td>
+                                            <td><strong>A4, pas 2. Dades i gràfics</strong>: cada esquadra introdueix les fitxes en l'eina de la pàgina, descarrega els gràfics i els interpreta.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>8&nbsp;min</td>
+                                            <td><strong>A4, pas 3. Recerca en esquadra</strong>: cada membre un tema (son, vista i postura, residus electrònics, minerals i energia).</td>
+                                        </tr>
+                                        <tr>
+                                            <td>22&nbsp;min</td>
+                                            <td><strong>A4, pas 4. Infografia</strong> de l'esquadra en Canva amb el gràfic i els efectes.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2&nbsp;min</td>
+                                            <td>Segell <em>Salvadispositius</em> i punts.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </vf-step>
+                        <vf-step>
+                            <vf-title level="3" styles="margin-top:0">Sessió 4 — Detectius de fonts (55&nbsp;min)</vf-title>
+                            <div><vf-badge>Part 2 · Unitat Caçabulos</vf-badge></div>
+                            <vf-quote><strong>Missió del dia</strong>: <em>«Píxel Notícies ha publicat tres «veritats» sobre mòbils i tot l'institut les comparteix. Investigueu-les abans que se les crega tothom.»</em></vf-quote>
+                            <vf-text><strong>Objectiu</strong>: cercar i contrastar informació amb sentit crític.<br>
+        <strong>Agrupament</strong>: esquadres.<br>
+        <strong>Material</strong>: fitxa «semàfor de fonts», plantilla del dossier, una foto real reutilitzada fora de context (triada pel professorat).</vf-text>
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th style="min-width: 90px; width: 100px;">Temps</th>
+                                            <th style="min-width: 300px;">Activitat</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>5&nbsp;min</td>
+                                            <td>Arrencada i missió del dia.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>12&nbsp;min</td>
+                                            <td>Mini-lliçó: semàfor de fonts, 3 trucs de cerca (cometes, <code>site:</code>, filtre de data) i cerca inversa d'imatges (demostració).</td>
+                                        </tr>
+                                        <tr>
+                                            <td>33&nbsp;min</td>
+                                            <td><strong>A5. Detectius de fonts</strong> (inclou el repte «D'on ix aquesta foto?»).</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3&nbsp;min</td>
+                                            <td>Tancament: cada esquadra diu quina afirmació és falsa, quina és enganyosa i quina depén, amb una raó.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2&nbsp;min</td>
+                                            <td>Casella de missió i punts (un per truc usat en el dossier).</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </vf-step>
+                        <vf-step>
+                            <vf-title level="3" styles="margin-top:0">Sessió 5 — La fàbrica de bulos (55&nbsp;min)</vf-title>
+                            <div><vf-badge>Part 2 · Unitat Caçabulos</vf-badge></div>
+                            <vf-quote><strong>Missió del dia</strong>: <em>«Infiltració: Píxel Notícies busca col·laboradors. Entreu-hi d'incògnit, apreneu els seus trucs… i després desmunteu-los.»</em></vf-quote>
+                            <vf-text><strong>Objectiu</strong>: reconéixer les tècniques de les notícies falses i com es difonen.<br>
+        <strong>Agrupament</strong>: individual o parelles, gran grup.<br>
+        <strong>Material</strong>: joc «La fàbrica de bulos» (pàgina de la unitat), qüestionari en Codocente, publicacions de Píxel Notícies.</vf-text>
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th style="min-width: 90px; width: 100px;">Temps</th>
+                                            <th style="min-width: 300px;">Activitat</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>5&nbsp;min</td>
+                                            <td>Arrencada i missió del dia.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>17&nbsp;min</td>
+                                            <td><strong>A6, part 1. La fàbrica de bulos</strong>: l'alumnat fa de creador de bulos i desbloqueja 6 tècniques.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>10&nbsp;min</td>
+                                            <td><strong>A6, part 2. Qüestionari «Bulo o veritat?» en Codocente</strong>.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>15&nbsp;min</td>
+                                            <td><strong>A6, part 3. Desmunta Píxel Notícies</strong>: cada parella analitza una publicació.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>6&nbsp;min</td>
+                                            <td><strong>A7, guió</strong>: tria de l'afirmació i guió del story en paper (una frase per pantalla).</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2&nbsp;min</td>
+                                            <td>Segell <em>Caçabulos</em> i punts.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </vf-step>
+                        <vf-step>
+                            <vf-title level="3" styles="margin-top:0">Sessió 6 — Creadors amb llicència (55&nbsp;min)</vf-title>
+                            <div><vf-badge>Part 2 · Unitat Caçabulos</vf-badge></div>
+                            <vf-quote><strong>Missió del dia</strong>: <em>«Mar vol fer stories amb imatges que troba en Internet, però no sap si pot. Demostreu-li com es crea un story que diu la veritat i respecta els autors.»</em></vf-quote>
+                            <vf-text><strong>Objectiu</strong>: editar un contingut digital amb criteri estètic i respectant l'autoria.<br>
+        <strong>Agrupament</strong>: individual i gran grup.<br>
+        <strong>Material</strong>: Canva, Openverse i Wikimedia Commons, mur de Padlet de la classe.</vf-text>
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th style="min-width: 90px; width: 100px;">Temps</th>
+                                            <th style="min-width: 300px;">Activitat</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>5&nbsp;min</td>
+                                            <td>Arrencada i missió del dia.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>5&nbsp;min</td>
+                                            <td>Demostració: buscar una imatge lliure i copiar-ne l'atribució, crear un QR i una animació de pàgina en Canva.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>30&nbsp;min</td>
+                                            <td><strong>A7. Story verificat</strong>: edició, revisió d'estètica i citació de l'autoria.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>12&nbsp;min</td>
+                                            <td>Galeria en Padlet: cada alumne deixa 2 <em>m'agrada</em> raonats en stories d'altres.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3&nbsp;min</td>
+                                            <td>Entrega en Aules, segell <em>Creador amb llicència</em> i punts.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </vf-step>
+                        <vf-step>
+                            <vf-title level="3" styles="margin-top:0">Sessió 7 — Escape room «Fort Knox digital» (55&nbsp;min)</vf-title>
+                            <div><vf-badge>Part 3 · Operació Noa</vf-badge></div>
+                            <vf-quote><strong>Missió del dia</strong>: <em>«Alerta: algú intenta entrar en els comptes de Noa_Gamer. Tanqueu les cinc portes del Fort Knox digital en 40 minuts.»</em></vf-quote>
+                            <vf-text><strong>Objectiu</strong>: aplicar conductes que protegisquen les dades.<br>
+        <strong>Agrupament</strong>: esquadres.<br>
+        <strong>Material</strong>: escape room de la pàgina de la unitat, foto «La foto que parla», visor de metadades, mapa en línia.</vf-text>
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th style="min-width: 90px; width: 100px;">Temps</th>
+                                            <th style="min-width: 300px;">Activitat</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>5&nbsp;min</td>
+                                            <td>Arrencada i missió del dia.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2&nbsp;min</td>
+                                            <td>Normes: un dispositiu per a escriure els codis, rols de l'esquadra, 2 pistes per esquadra.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>40&nbsp;min</td>
+                                            <td><strong>A8. Escape room</strong> (5 reptes).</td>
+                                        </tr>
+                                        <tr>
+                                            <td>6&nbsp;min</td>
+                                            <td>Debriefing: quin repte ha costat més; què diu una foto sense que ho sapiem; cada agent escriu en el carnet «una cosa que canviaré en els meus comptes».</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2&nbsp;min</td>
+                                            <td>Casella de missió i punts.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </vf-step>
+                        <vf-step>
+                            <vf-title level="3" styles="margin-top:0">Sessió 8 — Detectius de petjada (55&nbsp;min)</vf-title>
+                            <div><vf-badge>Part 3 · Operació Noa</vf-badge></div>
+                            <vf-quote><strong>Missió del dia</strong>: <em>«Noa no sap tot el que Internet diu d'ella. Reconstruïu-ho abans que ho faça un desconegut.»</em></vf-quote>
+                            <vf-text><strong>Objectiu</strong>: reconstruir una identitat a partir de les seues pistes en línia.<br>
+        <strong>Agrupament</strong>: esquadres amb rols (cap d'equip, arxivista, analista, portaveu).<br>
+        <strong>Material</strong>: dossier del cas Noa_Gamer, un tauler de Padlet per esquadra, plantilla d'informe.</vf-text>
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th style="min-width: 90px; width: 100px;">Temps</th>
+                                            <th style="min-width: 300px;">Activitat</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>5&nbsp;min</td>
+                                            <td>Arrencada i missió del dia.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>5&nbsp;min</td>
+                                            <td>Presentació del cas, dels rols i del tauler.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>18&nbsp;min</td>
+                                            <td><strong>A9, part 1. Tauler de pistes</strong>: l'esquadra penja les pistes i les connecta.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>15&nbsp;min</td>
+                                            <td><strong>A9, part 2. Informe d'investigació</strong>.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>10&nbsp;min</td>
+                                            <td>Posada en comú: quines dades són les més perilloses i quines combinacions.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2&nbsp;min</td>
+                                            <td>Segell <em>Rastrejador de petjades</em> i punts.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </vf-step>
+                        <vf-step>
+                            <vf-title level="3" styles="margin-top:0">Sessió 9 — Escut de privacitat (55&nbsp;min)</vf-title>
+                            <div><vf-badge>Part 3 · Operació Noa</vf-badge></div>
+                            <vf-quote><strong>Missió del dia</strong>: <em>«Noa ha llegit el vostre informe i demana ajuda: «Arregleu-me el perfil!». I compte amb les fotos: parlen.»</em></vf-quote>
+                            <vf-text><strong>Objectiu</strong>: protegir un perfil, llevar les metadades d'una foto i reconéixer què no es publica.<br>
+        <strong>Agrupament</strong>: individual i gran grup.<br>
+        <strong>Material</strong>: qüestionari en Codocente, perfil simulat de Noa, «La foto que parla», full del repte de desconnexió.</vf-text>
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th style="min-width: 90px; width: 100px;">Temps</th>
+                                            <th style="min-width: 300px;">Activitat</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>5&nbsp;min</td>
+                                            <td>Arrencada i missió del dia.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>12&nbsp;min</td>
+                                            <td><strong>A10. Qüestionari de privacitat en Codocente</strong>.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>18&nbsp;min</td>
+                                            <td><strong>A11, part 1. Remodela el perfil de Noa</strong>.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>10&nbsp;min</td>
+                                            <td><strong>A11, part 2. Foto neta</strong>: comprovar les metadades, llevar-les i tornar a comprovar-ho; desactivar la ubicació de la càmera.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>8&nbsp;min</td>
+                                            <td>Es presenta l'<strong>A14. Repte de desconnexió</strong>: com es consulta Benestar digital / Temps d'ús; comença el registre de 5 dies.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2&nbsp;min</td>
+                                            <td>Segell <em>Escut de privacitat</em> i punts.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </vf-step>
+                        <vf-step>
+                            <vf-title level="3" styles="margin-top:0">Sessió 10 — Trampes en Galaxy Clash (55&nbsp;min)</vf-title>
+                            <div><vf-badge>Part 4 · Missió Ciberaliats</vf-badge></div>
+                            <vf-quote><strong>Missió del dia</strong>: <em>«Vega_Z acaba d'arribar a l'Institut Píxel i juga la seua primera partida de Galaxy Clash. Hi ha trampes amagades en el xat. Trobeu-les abans que hi caiga.»</em></vf-quote>
+                            <vf-text><strong>Objectiu</strong>: analitzar una plataforma de joc en xarxa i detectar senyals de risc.<br>
+        <strong>Agrupament</strong>: gran grup i esquadres.<br>
+        <strong>Material</strong>: xat simulat de Galaxy Clash i Centre d'ajuda (pàgina de la unitat), fitxa de la plataforma.</vf-text>
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th style="min-width: 90px; width: 100px;">Temps</th>
+                                            <th style="min-width: 300px;">Activitat</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>5&nbsp;min</td>
+                                            <td>Arrencada, missió del dia i recordatori del registre de l'A14.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>8&nbsp;min</td>
+                                            <td>Debat inicial: «Qui juga en línia? Amb qui?». Normes: cap nom propi, sense judicis, ningú ha de contar res que no vulga.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>30&nbsp;min</td>
+                                            <td><strong>A12. Trampes en Galaxy Clash</strong>: xat simulat (15&nbsp;min) i fitxa de la plataforma (15&nbsp;min).</td>
+                                        </tr>
+                                        <tr>
+                                            <td>10&nbsp;min</td>
+                                            <td>Posada en comú de les trampes i de les funcions clau (silenciar, bloquejar, reportar, mode privat, límit de compres).</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2&nbsp;min</td>
+                                            <td>Casella de missió i punts.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </vf-step>
+                        <vf-step>
+                            <vf-title level="3" styles="margin-top:0">Sessió 11 — Què faries? (55&nbsp;min)</vf-title>
+                            <div><vf-badge>Part 4 · Missió Ciberaliats</vf-badge></div>
+                            <vf-quote><strong>Missió del dia</strong>: <em>«Al grup de 1r B de l'Institut Píxel ha passat alguna cosa amb Laia. Els ciberaliats no miren cap a un altre costat.»</em></vf-quote>
+                            <vf-text><strong>Objectiu</strong>: reaccionar davant d'abusos en línia i fomentar la ciberconvivència respectuosa.<br>
+        <strong>Agrupament</strong>: esquadres i gran grup.<br>
+        <strong>Material</strong>: targetes de cas i de protocol, cartells ACORD / DEPÉN / DESACORD, bitlleta de sortida en línia, Canva.</vf-text>
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th style="min-width: 90px; width: 100px;">Temps</th>
+                                            <th style="min-width: 300px;">Activitat</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>5&nbsp;min</td>
+                                            <td>Arrencada i missió del dia.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>6&nbsp;min</td>
+                                            <td>Presentació del protocol <strong>Para · Bloqueja · Guarda · Conta</strong>.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>18&nbsp;min</td>
+                                            <td><strong>A13, part 1. Joc de rol «Què faries?»</strong> (3 casos per esquadra, rotant papers).</td>
+                                        </tr>
+                                        <tr>
+                                            <td>10&nbsp;min</td>
+                                            <td><strong>A13, part 2. Línia de decisió</strong>: l'alumnat es mou per l'aula davant de 6 afirmacions.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>5&nbsp;min</td>
+                                            <td><strong>A13, part 3. Bitlleta de sortida</strong>: 5 dilemes individuals.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>9&nbsp;min</td>
+                                            <td><strong>A15</strong>: inici del cartell/meme positiu.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2&nbsp;min</td>
+                                            <td>Segell <em>Ciberaliat</em> i punts.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </vf-step>
+                        <vf-step>
+                            <vf-title level="3" styles="margin-top:0">Sessió 12 — El meu pla i graduació (55&nbsp;min)</vf-title>
+                            <div><vf-badge>Part 4 · Missió Ciberaliats</vf-badge></div>
+                            <vf-quote><strong>Missió del dia</strong>: <em>«Última missió: demostreu que sabeu cuidar la vostra vida digital… i la dels altres. Hui us gradueu.»</em></vf-quote>
+                            <vf-text><strong>Objectiu</strong>: prendre mesures personals de prevenció, fixar pautes col·lectives i tancar la SA.<br>
+        <strong>Agrupament</strong>: individual i grup classe.<br>
+        <strong>Material</strong>: dades de Benestar digital / Temps d'ús, plantilla del full de càlcul, Canva, votació en línia, diana d'autoavaluació, diplomes.</vf-text>
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th style="min-width: 90px; width: 100px;">Temps</th>
+                                            <th style="min-width: 300px;">Activitat</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>5&nbsp;min</td>
+                                            <td>Arrencada i missió del dia.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>17&nbsp;min</td>
+                                            <td><strong>A14</strong>: dades del registre al full de càlcul, gràfic i pla personal de 3 mesures.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>12&nbsp;min</td>
+                                            <td><strong>A15</strong>: final del cartell/meme i votació en directe del decàleg de la classe.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>6&nbsp;min</td>
+                                            <td>Galeria i coavaluació dels cartells.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>5&nbsp;min</td>
+                                            <td>Autoavaluació amb la diana final.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>10&nbsp;min</td>
+                                            <td><strong>Cerimònia de graduació d'agents</strong>: recompte de segells i rangs, comptador de classe, premi col·lectiu i diplomes.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </vf-step>
+                    </vf-steps>
         </vf-content>
 
         <!-- ============================================================ -->
         <vf-title level="2">Activitats</vf-title>
         <vf-content>
-            <vf-title level="3">A1. Pòster de dispositius (S1)</vf-title>
-            <vf-text>Crea en Canva un pòster/diagrama amb: llistat de dispositius digitals de casa; classificació per ús (entreteniment, relacionar-se, jugar, classes, personal…); temps mitjà diari d'ús; top 3 amb característiques tècniques (processador, RAM, emmagatzematge); i una breu explicació de per què són importants per a tu.</vf-text>
-            <vf-list>
-                <li><strong>Bàsic</strong>: llistat, classificació i temps; top 3 només amb el nom i una característica. Pòster d'exemple a la pàgina.</li>
-                <li><strong>Estàndard</strong>: l'enunciat complet.</li>
-                <li><strong>Ampliació</strong>: afig una comparativa entre dos dispositius (quin és millor per a què) i un dispositiu IoT.</li>
-            </vf-list>
-            <vf-title level="3">A2. Obsolescència programada (S2)</vf-title>
-            <vf-text>Mira el vídeo i respon el qüestionari de 10 preguntes amb l'assistent d'IA. Avisa el professor quan tingues la qualificació.</vf-text>
-            <vf-list>
-                <li><strong>Bàsic</strong>: pots tornar a veure el vídeo amb subtítols i demanar ajuda a l'amic digital.</li>
-                <li><strong>Ampliació</strong>: busca un cas real d'obsolescència programada i descriu-lo en 3 línies.</li>
-            </vf-list>
-            <vf-title level="3">A3. Contrasenya segura (S2)</vf-title>
-            <vf-text>Crea una contrasenya amb el mètode "Mix de paraules" i una altra amb el mètode "Frase". Comprova en cada pas la seua fortalesa amb el verificador. Escriu en la tasca <em>Contrasenya Segura</em> de les Aules la contrasenya final i una frase que explique per què és forta.</vf-text>
-            <vf-list>
-                <li><strong>Bàsic</strong>: només un mètode, guiat pel professor.</li>
-                <li><strong>Estàndard</strong>: els dos mètodes i la justificació.</li>
-                <li><strong>Ampliació</strong>: explica per què no s'ha de reutilitzar una contrasenya i proposa un truc per recordar-la sense escriure-la.</li>
-            </vf-list>
-            <vf-title level="3">A4. Debat sobre tecnologia, salut i medi ambient (S3)</vf-title>
-            <vf-text>Individual (recerca i notes), grups de 5 i grups de 10 per a posar en comú, i infografia de grup en Canva amb els punts acordats (salut: son, vista, postura, ansietat; medi: residus electrònics, mines, energia).</vf-text>
-            <vf-list>
-                <li><strong>Bàsic</strong>: llista de recerca preparada amb 3 enllaços ja seleccionats.</li>
-                <li><strong>Ampliació</strong>: afig 3 mesures que pot prendre la classe (reciclar, ampliar vida útil, reparar).</li>
-            </vf-list>
-            <vf-title level="3">A5. Detectius de fonts (S4)</vf-title>
-            <vf-text>Cada equip rep <strong>3 afirmacions virals</strong> (p. ex. "Cal carregar el mòbil només fins al 80&nbsp;%", "Els mòbils escolten les converses per a mostrar anuncis", "Les apps de netejar la RAM acceleren el mòbil"). Per a cadascuna: cerca amb almenys dos buscadors diferents, troba <strong>3 fonts</strong>, valora cada font amb el semàfor (autor, data, fonts que cita, domini, to) i decideix: <strong>cert / fals / enganyosa / depén</strong>. Entrega un dossier (document compartit) amb URL, data de consulta i conclusió.</vf-text>
-            <vf-list>
-                <li><strong>Bàsic</strong>: una sola afirmació, amb una cerca guiada pas a pas.</li>
-                <li><strong>Estàndard</strong>: les tres afirmacions.</li>
-                <li><strong>Ampliació</strong>: afig una afirmació pròpia i fes la cerca en una altra llengua.</li>
-            </vf-list>
-            <vf-title level="3">A6. Bulos, a la paperera (S5)</vf-title>
-            <vf-text>(1) participa al Kahoot "Bulo o veritat?" (titulars, captures, imatges manipulades). (2) En parelles, rep un bulo i anota <strong>2 senyals de falsedat</strong> (urgència, to emocional, falta de font, imatge reutilitzada…), la <strong>estratègia</strong> que fa que es difonga i, si cal, si inclou algun missatge d'odi cap a un col·lectiu.</vf-text>
-            <vf-list>
-                <li><strong>Bàsic</strong>: llista de senyals per a marcar.</li>
-                <li><strong>Ampliació</strong>: busca el desmentit en un verificador (Maldita, Newtral…) i compara.</li>
-            </vf-list>
-            <vf-title level="3">A7. Microcontingut verificat (S5-S6)</vf-title>
-            <vf-text>Tria una de les afirmacions de l'A5 i crea en Canva un <strong>story de 3-5 pantalles</strong> (format vertical, no vídeo) que explique la veritat. Requisits: títol clar, paleta de colors coherent, ≤ 30 paraules per pantalla, imatges amb llicència lliure i <strong>citació de l'autoria</strong> en l'última pantalla.</vf-text>
-            <vf-list>
-                <li><strong>Bàsic</strong>: plantilla de Canva prèvia amb l'estructura.</li>
-                <li><strong>Ampliació</strong>: afig un codi QR cap a la font principal i adapta-ho a un altre format.</li>
-            </vf-list>
-            <vf-title level="3">A8. Escape room "Fort Knox digital" (S7)</vf-title>
-            <vf-text>Els equips han de superar 4 reptes (cada un dona un codi per al següent):</vf-text>
-            <vf-list ordered>
-                <li><strong>Phishing</strong>: 5 missatges, marca els 3 falsos i justifica per què.</li>
-                <li><strong>Públic o privat?</strong>: classifica 12 dades personals (nom, telèfon, foto amb uniforme, ubicació en directe, malnom de joc…).</li>
-                <li><strong>Detecta l'engany</strong>: un perfil de "amic" que demana dades; indica què no faries.</li>
-                <li><strong>Configura</strong>: ordena els passos d'ajust de privacitat d'un compte.</li>
-            </vf-list>
-            <vf-list>
-                <li><strong>Bàsic</strong>: pistes extra per a un equip (el professor pot donar 2 pistes).</li>
-                <li><strong>Ampliació</strong>: dissenya un cinqué repte per a un altre equip.</li>
-            </vf-list>
-            <vf-title level="3">A9. Detectius de petjada: el cas de Noa_Gamer (S8)</vf-title>
-            <vf-text>Noa és un personatge fictici de 13 anys. El dossier conté pistes: captura del seu perfil de xarxa, comentaris en un fòrum de joc, una foto amb la camiseta de l'institut, un vídeo antic i el seu àlies. Reconstruïx en l'<strong>informe d'investigació</strong>: (1) formes d'identitat que usa (àlies, avatar, nom real); (2) la petjada que deixa (activa i passiva); (3) les dades personals que es poden deduir (nom, centre, rutines, ubicació); (4) riscos concrets; (5) la imatge que dona de si mateixa i com la veuria un desconegut o un futur empresari.</vf-text>
-            <vf-list>
-                <li><strong>Bàsic</strong>: informe amb una taula prefixada.</li>
-                <li><strong>Ampliació</strong>: calcula quanta informació trobaria algú en 10 minuts de cerca i què faria amb ella.</li>
-            </vf-list>
-            <vf-title level="3">A10. Kahoot de privacitat (S9)</vf-title>
-            <vf-text>Kahoot individual de 15 preguntes sobre dades personals, consentiment, petjada i fraus. La nota és la del propi Kahoot (0-10).</vf-text>
-            <vf-title level="3">A11. Remodela el perfil de Noa (S9)</vf-title>
-            <vf-text>Amb un perfil simulat, aplica <strong>5 ajustos de privacitat</strong> (compte privat, qui veu les fotos, desactivar ubicació, etiquetatge, filtre de missatges de desconeguts), canvia l'àlies i l'avatar per uns més segurs i fes captures abans i després.</vf-text>
-            <vf-list>
-                <li><strong>Bàsic</strong>: una llista de verificació dels ajustos.</li>
-                <li><strong>Ampliació</strong>: repeteix els ajustos al teu propi compte (si en tens) i comenta'ls amb la família.</li>
-            </vf-list>
-            <vf-title level="3">A12. Dins del xat de joc (S10)</vf-title>
-            <vf-text>Llig la transcripció del xat de la partida de "Galaxy Clash" (jugadors, un insult, una oferta de "skins gratis" amb enllaç, un desconegut que demana el telèfon, una compra en l'aplicació). Per equips: (1) completa la fitxa de la plataforma (qui pot parlar amb qui, xat de veu, compres, edat mínima/PEGI, com reportar i bloquejar, moderació); (2) marca <strong>almenys 3 senyals de risc</strong> del xat; (3) escriu què faries en cada cas.</vf-text>
-            <vf-list>
-                <li><strong>Bàsic</strong>: la fitxa ja té les preguntes numerades i els senyals en colors a retallar.</li>
-                <li><strong>Ampliació</strong>: investiga els controls parentals d'una plataforma real.</li>
-            </vf-list>
-            <vf-title level="3">A13. Què faries? (S11)</vf-title>
-            <vf-text>Part 1, <strong>joc de rol</strong> en equips de 4 (víctima, agressor/a, testimoni, mediador/a) amb 3 casos: grup de WhatsApp que es burla d'una persona, foto compartida sense permís, exclusió d'una partida. Cada equip representa el cas i apliquen el protocol <strong>Para · Bloqueja · Guarda · Conta</strong>. Els testimonis analitzen amb una pauta d'observació. Part 2: Kahoot de dilemes (nota única 0-10).</vf-text>
-            <vf-list>
-                <li><strong>Bàsic</strong>: targetes amb les frases que poden dir.</li>
-                <li><strong>Ampliació</strong>: afig un final alternatiu: què canvia si el testimoni intervé?</li>
-            </vf-list>
-            <vf-title level="3">A14. Repte de desconnexió (S9-S12)</vf-title>
-            <vf-text>Durant 5 dies registra en una taula (full impres o Canva) el temps d'ús del mòbil/consola i com et sents; un dia (a triar) fes un repte de 2 h sense pantalles. En l'S12 analitza el teu registre i escriu <strong>3 mesures personals</strong> (horaris, notificacions, mode nit, no dormir amb el mòbil...).</vf-text>
-            <vf-list>
-                <li><strong>Bàsic</strong>: taula amb franges ja preparades.</li>
-                <li><strong>Ampliació</strong>: calcula el teu total setmanal i compara-ho amb les recomanacions de salut.</li>
-            </vf-list>
-            <vf-title level="3">A15. Decàleg i cartell positiu (S11-S12)</vf-title>
-            <vf-text>Per parelles, creeu en Canva un <strong>cartell o meme positiu</strong> que promoga una pauta de ciberconvivència (respecte, consentiment, no compartir sense permís, no riure's de ningú, ajudar). La classe vota les 10 pautes que formaran el decàleg i es penja a l'aula i al grup de classe.</vf-text>
-            <vf-list>
-                <li><strong>Bàsic</strong>: plantilla i banc de frases.</li>
-                <li><strong>Ampliació</strong>: afig un eslògan en dues llengües.</li>
-            </vf-list>
+                    <vf-title level="3">A1. Radiografia i pòster del dispositiu (S1)</vf-title>
+                    <vf-text><strong>Enunciat</strong>: (1) <strong>Radiografia</strong>: troba en l'ordinador de l'aula el processador, la RAM, l'emmagatzematge i el sistema operatiu, i les mateixes dades en la fitxa del mòbil de Pau. Apunta-les en la fitxa de radiografia. (2) <strong>Pòster</strong>: amb la plantilla d'infografia de Canva, fes el pòster dels dispositius de casa: llistat; classificació per ús (entreteniment, relacionar-se, jugar, classes, personal…); temps mitjà diari d'ús; top 3 amb característiques tècniques (processador, RAM, emmagatzematge); i per què són importants per a tu. Usa almenys un <em>element de gràfic</em> de Canva per al temps d'ús.</vf-text>
+                    <vf-list>
+                        <li><strong>Bàsic</strong>: radiografia amb captures que indiquen on mirar; pòster amb llistat, classificació i temps, i top 3 amb el nom i una característica. Pòster d'exemple a la pàgina.</li>
+                        <li><strong>Estàndard</strong>: l'enunciat complet.</li>
+                        <li><strong>Ampliació</strong>: compara dos dispositius (quin és millor per a què) i afig un dispositiu IoT.</li>
+                    </vf-list>
+                    <vf-title level="3">A2. Repara o tira? (S2)</vf-title>
+                    <vf-text><strong>Enunciat</strong>: (1) L'esquadra examina un dels 3 objectes que porta el professorat i decidix: <strong>repara</strong>, <strong>reutilitza o dona</strong> o <strong>recicla al punt net</strong>, amb una raó i amb una paraula clau (obsolescència programada, obsolescència percebuda, residu electrònic, dret a reparar). El portaveu ho explica en 30 segons. (2) Qüestionari individual de 10 preguntes en Codocente; la nota de l’activitat és la del qüestionari.</vf-text>
+                    <vf-list>
+                    </vf-list>
+                    <vf-title level="3">A3. Contrasenyes en mode joc (S2)</vf-title>
+                    <vf-text><strong>Enunciat</strong>: inventa una contrasenya amb el mètode «Mix de paraules» i una altra amb el mètode «Frase» (mai una que uses de veritat). Comprova en cada pas, amb el verificador de la pàgina, quant de temps tardaria un atacant a endevinar-la. L'esquadra presenta la millor de cada membre a la competició. Escriu en la tasca <em>Contrasenya segura</em> d'Aules la contrasenya final i una frase que explique per què és forta i per què no s'ha de reutilitzar. Al final de la classe, sense mirar, l'has d'escriure de memòria: si no la recordes, no puntua en la competició.</vf-text>
+                    <vf-list>
+                        <li><strong>Bàsic</strong>: un sol mètode, guiat pel professorat, amb el quadre de paraules.</li>
+                        <li><strong>Estàndard</strong>: els dos mètodes i la justificació.</li>
+                        <li><strong>Ampliació</strong>: explica què fa un gestor de contrasenyes i proposa un truc per recordar una contrasenya sense escriure-la.</li>
+                    </vf-list>
+                    <vf-title level="3">A4. Dades de veritat: salut i medi ambient (S3)</vf-title>
+                    <vf-text><strong>Enunciat</strong>: (1) Contesta la fitxa anònima: hores de son, hores de pantalla fora de classe i mòbil a l'habitació. (2) Amb l'esquadra, introduïu les fitxes en l'eina de la pàgina, que calcula les mitjanes i fa els gràfics; trieu-ne un i interpreteu-lo. (3) Cada membre investiga un tema (son, vista i postura, residus electrònics, minerals i energia) amb la llista d'enllaços. (4) L'esquadra fa una infografia en Canva amb el gràfic, una frase que l'interprete i els efectes trobats en salut i medi ambient.</vf-text>
+                    <vf-list>
+                        <li><strong>Bàsic</strong>: introdueix les fitxes amb ajuda, tria un gràfic i completa la frase model; un sol enllaç del seu tema.</li>
+                        <li><strong>Ampliació</strong>: compara la mitjana de son de la classe amb la recomanació de salut per a la vostra edat i afig 3 mesures que pot prendre la classe (reciclar, allargar la vida útil, reparar).</li>
+                    </vf-list>
+                    <vf-title level="3">A5. Detectius de fonts (S4)</vf-title>
+                    <vf-text><strong>Enunciat</strong>: cada esquadra rep les <strong>3 afirmacions virals</strong> de Píxel Notícies. Per a cadascuna: cerca amb almenys dos buscadors, usa almenys un truc de cerca (cometes, <code>site:</code> o filtre de data), troba <strong>3 fonts</strong>, valora cada font amb el semàfor (autor, data, fonts que cita, domini, to) i decidix: <strong>cert / fals / enganyosa / depén</strong>. Entrega un dossier (document compartit) amb URL, data de consulta, truc usat i conclusió. <strong>Repte «D'on ix aquesta foto?»</strong>: amb la cerca inversa d'imatges, troba on i quan es va publicar per primera vegada la foto que acompanya una de les publicacions.</vf-text>
+                    <vf-list>
+                        <li><strong>Bàsic</strong>: una sola afirmació, amb una cerca guiada pas a pas.</li>
+                        <li><strong>Estàndard</strong>: les tres afirmacions i el repte de la foto.</li>
+                        <li><strong>Ampliació</strong>: afig una afirmació pròpia i fes la cerca en una altra llengua.</li>
+                    </vf-list>
+                    <vf-title level="3">A6. La fàbrica de bulos (S5)</vf-title>
+                    <vf-text><strong>Enunciat</strong>: (1) Juga a <strong>«La fàbrica de bulos»</strong>: fas de col·laborador encobert de Píxel Notícies i, escena a escena, tries com fabricar un bulo. Cada escena desbloqueja una tècnica (to emocional, urgència, falsa autoritat, imatge fora de context, suplantació, nosaltres contra ells). Ensenya al professorat la pantalla final amb les 6 tècniques. (2) Participa en el qüestionari «Bulo o veritat?» en Codocente. (3) En parelles, desmunta una publicació de Píxel Notícies: anota <strong>2 senyals de falsedat</strong>, quines <strong>tècniques</strong> de la fàbrica usa, per què es difon i si conté missatges d'odi cap a un col·lectiu.</vf-text>
+                    <vf-list>
+                        <li><strong>Bàsic</strong>: joc en parella; llista de senyals i de tècniques per a marcar.</li>
+                        <li><strong>Ampliació</strong>: busca el desmentit d'un bulo real en un verificador i compara'l amb la publicació de Píxel Notícies.</li>
+                    </vf-list>
+                    <vf-title level="3">A7. Story verificat (S5-S6)</vf-title>
+                    <vf-text><strong>Enunciat</strong>: tria una de les afirmacions de l'A5 i crea en Canva un <strong>story de 3-5 pantalles</strong> (format vertical, no vídeo) que explique la veritat. Requisits: títol clar, paleta de colors coherent, ≤ 30 paraules per pantalla, imatges amb llicència lliure (Openverse, Wikimedia Commons), <strong>una animació de pàgina</strong>, <strong>un codi QR</strong> cap a la font principal i <strong>atribució</strong> de totes les imatges en l'última pantalla. Penja'l en el Padlet de la classe i deixa 2 <em>m'agrada</em> raonats («M'agrada perquè… / Milloraria…»).</vf-text>
+                    <vf-list>
+                        <li><strong>Bàsic</strong>: plantilla de Canva amb l'estructura; model d'atribució per a copiar.</li>
+                        <li><strong>Ampliació</strong>: adapta'l a un altre format (cartell o publicació quadrada).</li>
+                    </vf-list>
+                    <vf-title level="3">A8. Escape room «Fort Knox digital» (S7)</vf-title>
+                    <vf-text><strong>Enunciat</strong>: l'esquadra ha de superar 5 reptes en la pàgina de la unitat; cada repte dona el codi que obri el següent:</vf-text>
+                    <vf-list ordered>
+                        <li><strong>Phishing</strong>: 5 missatges, marca els 3 falsos i justifica per què.</li>
+                        <li><strong>Públic o privat?</strong>: classifica 12 dades personals.</li>
+                        <li><strong>La foto que parla</strong>: descarrega la foto que Noa va publicar amb el text «Passejant el Bruno», obri-la amb el visor de metadades i descobrix qui la va fer, quan, amb quin mòbil i on (amb el mapa).</li>
+                        <li><strong>Detecta l'engany</strong>: un perfil d'«amic» que demana dades; indica què no faries.</li>
+                        <li><strong>Configura</strong>: ordena els passos d'ajust de privacitat d'un compte.</li>
+                        <li><strong>Bàsic</strong>: el professorat pot donar 2 pistes més a l'esquadra.</li>
+                        <li><strong>Ampliació</strong>: dissenya un sisé repte per a una altra esquadra.</li>
+                    </vf-list>
+                    <vf-title level="3">A9. Detectius de petjada: el cas de Noa_Gamer (S8)</vf-title>
+                    <vf-text><strong>Enunciat</strong>: Noa és un personatge fictici de 13 anys de l'Institut Píxel. (1) <strong>Tauler de pistes</strong>: pengeu en el Padlet de l'esquadra les pistes del dossier (perfil, fòrum de Galaxy Clash, foto amb la samarreta de l'institut, vídeo antic, resultats de buscar l'àlies) i connecteu amb fletxes les que, juntes, donen una dada nova. (2) <strong>Informe d'investigació</strong>: (a) formes d'identitat que usa (àlies, avatar, nom real); (b) petjada que deixa (activa i passiva); (c) dades personals que es poden deduir (nom, centre, rutines, ubicació); (d) riscos concrets; (e) la imatge que dona de si mateixa i com la veuria un desconegut o un futur empresari.</vf-text>
+                    <vf-list>
+                        <li><strong>Bàsic</strong>: informe amb una taula prefixada.</li>
+                        <li><strong>Ampliació</strong>: calculeu quanta informació trobaria algú en 10 minuts de cerca i què en faria.</li>
+                    </vf-list>
+                    <vf-title level="3">A10. Qüestionari de privacitat en Codocente (S9)</vf-title>
+                    <vf-text><strong>Enunciat</strong>: Qüestionari individual en Codocente de 15 preguntes sobre dades personals, consentiment, petjada i fraus. La nota és la del qüestionari (0-10).</vf-text>
+                    <vf-title level="3">A11. Escut de privacitat: perfil i foto neta (S9)</vf-title>
+                    <vf-text><strong>Enunciat</strong>: (1) Amb el perfil simulat de Noa, aplica <strong>5 ajustos de privacitat</strong> (compte privat, qui veu les fotos, desactivar ubicació, etiquetatge amb aprovació, filtre de missatges de desconeguts), canvia l'àlies i l'avatar per uns més segurs i fes captures abans i després. (2) <strong>Foto neta</strong>: obri «La foto que parla» amb el visor de metadades, lleva-li les metadades (eina «Neteja la foto» de la pàgina, propietats del fitxer o una captura de pantalla) i comprova amb el visor que ja no hi ha ni autor ni ubicació. Escriu en una línia com evitaràs que les teues fotos porten la ubicació.</vf-text>
+                    <vf-list>
+                        <li><strong>Bàsic</strong>: llista de verificació dels ajustos i dels passos de la foto.</li>
+                        <li><strong>Ampliació</strong>: revisa amb la família els ajustos i la ubicació de la càmera del teu mòbil (si en tens).</li>
+                    </vf-list>
+                    <vf-title level="3">A12. Trampes en Galaxy Clash (S10)</vf-title>
+                    <vf-text><strong>Enunciat</strong>: (1) Entra en la partida simulada de Galaxy Clash com a Vega_Z. Els missatges van apareixent: marca amb la bandera cada <strong>trampa</strong> que veges i, si cal, usa les accions del joc (silenciar, bloquejar, reportar). En acabar, el joc et mostra les trampes trobades i et pregunta què faries en cadascuna. (2) En esquadra, amb el Centre d'ajuda del joc, completa la fitxa de la plataforma (qui pot parlar amb qui, xat de veu, compres, edat mínima/PEGI, com reportar i bloquejar, moderació, mode privat) i escriu la reacció adequada per a <strong>almenys 3 trampes</strong>.</vf-text>
+                    <vf-list>
+                        <li><strong>Bàsic</strong>: missatges amb lectura en veu alta i fitxa amb les preguntes numerades i les respostes per a triar.</li>
+                        <li><strong>Ampliació</strong>: investiga els controls parentals d'una plataforma real.</li>
+                    </vf-list>
+                    <vf-title level="3">A13. Què faries? (S11)</vf-title>
+                    <vf-text><strong>Enunciat</strong>: (1) <strong>Joc de rol</strong> en esquadres (víctima, agressor/a, testimoni, mediador/a) amb 3 casos: el grup de missatgeria que es burla de Laia, una foto compartida sense permís i l'exclusió d'una partida de Galaxy Clash. Cada esquadra representa el cas i aplica el protocol <strong>Para · Bloqueja · Guarda · Conta</strong>; qui fa de testimoni ho analitza amb la pauta d'observació. (2) <strong>Línia de decisió</strong>: davant de cada afirmació, col·loca't a la zona ACORD, DEPÉN o DESACORD i, si et toca, explica per què. (3) <strong>Bitlleta de sortida</strong>: respon 5 dilemes individuals en línia.</vf-text>
+                    <vf-list>
+                        <li><strong>Bàsic</strong>: targetes amb les frases que poden dir; en la línia, targetes de colors des del lloc.</li>
+                        <li><strong>Ampliació</strong>: afig un final alternatiu: què canvia si el testimoni intervé abans?</li>
+                    </vf-list>
+                    <vf-title level="3">A14. Repte de desconnexió (S9-S12)</vf-title>
+                    <vf-text><strong>Enunciat</strong>: durant 5 dies, cada nit consulta el temps de pantalla en <strong>Benestar digital</strong> (Android) o <strong>Temps d'ús</strong> (iPhone) o, si no en tens, apunta-ho tu, i registra'l en el full amb com et sents (1-5). Un dia (a triar) fes un repte de 2&nbsp;h sense pantalles. En la S12 passa les dades a la plantilla del full de càlcul, fes un gràfic de columnes dels 5 dies i escriu <strong>3 mesures personals</strong> (horaris, notificacions, mode nit, límit d'app, no dormir amb el mòbil…) relacionades amb el que mostra el gràfic.</vf-text>
+                    <vf-list>
+                        <li><strong>Bàsic</strong>: full amb franges ja preparades i plantilla amb el gràfic a mig fer.</li>
+                        <li><strong>Ampliació</strong>: calcula el total i la mitjana setmanal i compara-ho amb les recomanacions de salut.</li>
+                    </vf-list>
+                    <vf-title level="3">A15. Decàleg i cartell positiu (S11-S12)</vf-title>
+                    <vf-text><strong>Enunciat</strong>: per parelles, creeu en Canva un <strong>cartell o meme positiu</strong> que promoga una pauta de ciberconvivència (respecte, consentiment, no compartir sense permís, no riure's de ningú, ajudar). La classe vota en directe les 10 pautes del decàleg, que es penja a l'aula i al grup de classe.</vf-text>
+                    <vf-list>
+                        <li><strong>Bàsic</strong>: plantilla i banc de frases.</li>
+                        <li><strong>Ampliació</strong>: afig un eslògan en dues llengües.</li>
+                    </vf-list>
         </vf-content>
 
         <!-- ============================================================ -->
         <vf-title level="2">Atenció a la diversitat (DUA)</vf-title>
         <vf-content>
-            <vf-list>
-                <li><strong>Representació</strong>: instruccions en pantalla i en paper amb pictogrames; vídeo amb subtítols; glossari visual (petjada, bulo, phishing); Kahoot amb temps ampliat.</li>
-                <li><strong>Acció i expressió</strong>: es pot respondre per escrit, en Canva, en àudio o dibuixant; el rol del joc de rol es tria (qui no vol actuar pot ser observador/a o mediador/a).</li>
-                <li><strong>Implicació</strong>: elecció de l'afirmació de l'A5 i del tema del cartell; casos propers i sense noms reals; es respecta qui no vol compartir la seua experiència (cap cas real de l'aula).</li>
-                <li><strong>Suports</strong>: equips heterogenis amb rols fixos; versió bàsica de cada activitat; pistes graduades; temps addicional; alumnat amb poca competència lingüística: plantilles amb frases model i traductor.</li>
-                <li><strong>Gestió emocional</strong>: ciberassetjament i identitat poden remoure experiències; acordar normes del debat, tindre preparat el contacte d'orientació, i que el professor puga atendre en privat.</li>
-            </vf-list>
+                    <vf-text><strong>Mesures de resposta I-II (metodologia, agrupament i recursos)</strong></vf-text>
+                    <vf-list>
+                        <li><strong>Representació</strong>: cada part té la missió del dia projectada i en la pàgina; teoria curta en targetes amb icona; vídeo amb subtítols; glossari visual (petjada, bulo, phishing, metadades); els jocs web amb text gran i botó d'escoltar; els missatges del xat simulat es poden avançar al ritme de cadascú.</li>
+                        <li><strong>Acció i expressió</strong>: es pot respondre per escrit, en Canva, en àudio o dibuixant; el paper del joc de rol es tria (qui no vol actuar fa d'observador/a o mediador/a); en la línia de decisió es pot respondre amb targetes de colors des del lloc.</li>
+                        <li><strong>Implicació</strong>: casos de l'Institut Píxel, propers i sense noms reals; tria de l'afirmació de l'A7 i del tema del cartell; segells per completar, no per traure nota; el marcador premia també la cooperació i hi ha un objectiu comú de classe.</li>
+                        <li><strong>Agrupament</strong>: esquadres heterogènies i fixes amb rols; versió bàsica de cada activitat; pistes graduades en l'escape room; temps addicional en els qüestionaris i qüestionaris amb temps ampliat.</li>
+                    </vf-list>
+                    <vf-text><strong>Mesures de resposta III-IV (Decret 104/2018)</strong></vf-text>
+                    <vf-list>
+                        <li>Alumnat amb necessitats específiques de suport educatiu: adaptació d'accés (lector de pantalla, zoom, ratolí adaptat), instruccions amb pictogrames, una sola tasca per pantalla, avaluació amb la versió bàsica i suport de la persona especialista quan coincidisca en l'aula.</li>
+                        <li>Alumnat d'incorporació tardana o amb poca competència lingüística: plantilles amb frases model, glossari visual en dues llengües i traductor en la recerca.</li>
+                        <li>Alumnat amb altes capacitats: activitats d'ampliació i paper de «mentor d'agència» en l'escape room i en l'eina de dades.</li>
+                    </vf-list>
+                    <vf-text><strong>Accessibilitat</strong></vf-text>
+                    <vf-list>
+                        <li><strong>Física</strong>: la línia de decisió es pot fer des del lloc; espai lliure entre taules en el joc de rol.</li>
+                        <li><strong>Sensorial</strong>: els jocs no depenen només del color (icones i text en les trampes i en el semàfor); subtítols en els vídeos; contrast alt en les pàgines.</li>
+                        <li><strong>Cognitiva</strong>: consignes curtes i visuals, passos numerats, una missió per sessió i temps visible en pantalla.</li>
+                        <li><strong>Emocional</strong>: ciberassetjament, identitat i temps de pantalla poden remoure experiències; normes del debat al principi, cap cas real de l'aula, l'enquesta i el registre són anònims o privats, el marcador mai mostra rànquings individuals, i el professorat té preparat el contacte d'orientació i pot atendre en privat.</li>
+                    </vf-list>
         </vf-content>
 
         <!-- ============================================================ -->
         <vf-title level="2">Instruments d'avaluació</vf-title>
         <vf-content>
-            <div class="table-responsive">
-                <table class="table table-bordered">
-                    <thead>
-                        <tr>
-                            <th style="min-width: 180px;">Instrument</th>
-                            <th style="min-width: 100px;">Moment</th>
-                            <th style="min-width: 170px;">Qui avalua</th>
-                            <th style="min-width: 160px;">Activitat on s'aplica</th>
-                            <th style="min-width: 180px;">Tipus de qualificació</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong>I1. Rúbrica de productes</strong></td>
-                            <td>Entrega dels productes</td>
-                            <td>Hetero (coavaluació formativa en A7 i A15)</td>
-                            <td>A1, A4, A5, A7, A9, A15</td>
-                            <td>Rúbrica de 4 nivells</td>
-                        </tr>
-                        <tr>
-                            <td><strong>I2. Llista de control</strong></td>
-                            <td>Durant i en acabar l'activitat</td>
-                            <td>Hetero (observació i revisió)</td>
-                            <td>A3, A5, A6, A7, A8, A11, A12, A13, A14</td>
-                            <td>Fet / no fet (10/0)</td>
-                        </tr>
-                        <tr>
-                            <td><strong>I3. Qüestionaris en línia</strong></td>
-                            <td>Final de cada activitat</td>
-                            <td>Automàtica i hetero</td>
-                            <td>A2, A6, A10, A13</td>
-                            <td>Nota única 0-10</td>
-                        </tr>
-                        <tr>
-                            <td><strong>I4. Diana d'autoavaluació i coavaluació</strong></td>
-                            <td>S6, S12</td>
-                            <td>Auto i co</td>
-                            <td>Tota la SA</td>
-                            <td>Formativa, no qualifica</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th style="min-width: 120px;">Instrument</th>
+                                    <th style="min-width: 120px;">Moment</th>
+                                    <th style="min-width: 120px;">Qui avalua</th>
+                                    <th style="min-width: 120px;">Activitat on s'aplica</th>
+                                    <th style="min-width: 120px;">Tipus de qualificació</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>I1. Rúbrica de productes</strong></td>
+                                    <td>Entrega dels productes</td>
+                                    <td>Hetero (coavaluació formativa en A7 i A15)</td>
+                                    <td>A1, A4, A5, A7, A9, A15</td>
+                                    <td>Rúbrica de 4 nivells</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>I2. Llista de control</strong></td>
+                                    <td>Durant i en acabar l'activitat</td>
+                                    <td>Hetero (observació i revisió)</td>
+                                    <td>A1, A3, A5, A6, A7, A8, A11, A12, A13, A14</td>
+                                    <td>Fet / no fet (10/0)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>I3. Qüestionaris en línia</strong></td>
+                                    <td>Final de l'activitat</td>
+                                    <td>Automàtica i hetero</td>
+                                    <td>A2, A6, A10, A13</td>
+                                    <td>Nota única 0-10</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>I4. Diana d'autoavaluació i coavaluació</strong></td>
+                                    <td>S6, S12</td>
+                                    <td>Auto i co</td>
+                                    <td>Tota la SA</td>
+                                    <td>Formativa, no qualifica</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
         </vf-content>
 
         <!-- ============================================================ -->
         <vf-title level="2">Indicadors d'èxit</vf-title>
         <vf-content>
-            <vf-title level="3">I1. Rúbrica de productes</vf-title>
-            <vf-text><strong>Tipus de qualificació</strong>: rúbrica de 4 nivells: Insuficient (1-4) · Suficient-Bé (5-6) · Notable (7-8) · Excel·lent (9-10).</vf-text>
-            <div class="table-responsive">
-                <table class="table table-bordered">
-                    <thead>
-                        <tr>
-                            <th style="min-width: 170px;">Indicador</th>
-                            <th style="min-width: 80px;">Criteri</th>
-                            <th style="min-width: 70px;">Pes</th>
-                            <th style="min-width: 190px;">Insuficient (1-4)</th>
-                            <th style="min-width: 190px;">Suficient-Bé (5-6)</th>
-                            <th style="min-width: 190px;">Notable (7-8)</th>
-                            <th style="min-width: 190px;">Excel·lent (9-10)</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>R1. Pòster de dispositius (A1)</td>
-                            <td>CE1.1</td>
-                            <td>100&nbsp;%</td>
-                            <td>Llista incompleta o sense característiques.</td>
-                            <td>Llista i classificació, amb característiques d'un sol dispositiu del top 3.</td>
-                            <td>Llista, classificació, temps i característiques tècniques correctes dels 3 dispositius.</td>
-                            <td>A més, explica amb precisió per què els necessita i compara característiques.</td>
-                        </tr>
-                        <tr>
-                            <td>R2. Infografia de grup (A4)</td>
-                            <td>CE1.4</td>
-                            <td>60&nbsp;%</td>
-                            <td>Menciona un efecte sense explicar-lo.</td>
-                            <td>Recull almenys 2 efectes (salut i medi) amb una explicació breu.</td>
-                            <td>Recull 3 o més efectes de salut i medi ambient amb causa i conseqüència.</td>
-                            <td>A més, inclou mesures concretes i dades procedents de fonts citades.</td>
-                        </tr>
-                        <tr>
-                            <td>R3. Dossier de contrast (A5)</td>
-                            <td>CE2.1</td>
-                            <td>70&nbsp;%</td>
-                            <td>Cerca amb una sola font o sense valorar-la.</td>
-                            <td>Per a cada afirmació usa 2 fonts i les valora amb el semàfor.</td>
-                            <td>Per a cada afirmació usa 3 fonts diferents, justifica la valoració i conclou.</td>
-                            <td>A més, discrimina entre fonts primàries i secundàries i matisa les conclusions.</td>
-                        </tr>
-                        <tr>
-                            <td>R4. Microcontingut (A7)</td>
-                            <td>CE2.6</td>
-                            <td>75&nbsp;%</td>
-                            <td>Desordenat, text excessiu o imatges poc llegibles.</td>
-                            <td>Estructura clara però estètica poc cuidada.</td>
-                            <td>Estructura, paleta i tipografia coherents; missatge clar en ≤ 30 paraules per pantalla.</td>
-                            <td>A més, original i creatiu, i adaptat al públic de 12-13 anys.</td>
-                        </tr>
-                        <tr>
-                            <td>R5. Informe de petjada (A9)</td>
-                            <td>CE3.1</td>
-                            <td>100&nbsp;%</td>
-                            <td>Descriu una forma d'identitat o una pista.</td>
-                            <td>Identifica identitat i petjada en part, amb alguna pista.</td>
-                            <td>Distingix petjada activa i passiva, i la imatge que dona el personatge.</td>
-                            <td>A més, valora la imatge des de diversos punts de vista (amic, desconegut, futur empresari).</td>
-                        </tr>
-                        <tr>
-                            <td>R6. Informe de petjada (A9)</td>
-                            <td>CE3.3</td>
-                            <td>50&nbsp;%</td>
-                            <td>Cita dades sense explicar-ne el risc.</td>
-                            <td>Identifica 3 dades personals i un risc.</td>
-                            <td>Identifica 5 o més dades (directes i deduïdes) i els riscos associats.</td>
-                            <td>A més, ordena les dades per perillositat i explica com es pot combinar la informació.</td>
-                        </tr>
-                        <tr>
-                            <td>R7. Cartell / meme positiu (A15)</td>
-                            <td>CE4.2</td>
-                            <td>100&nbsp;%</td>
-                            <td>Missatge poc clar o poc respectuós.</td>
-                            <td>Missatge entenedor, amb disseny bàsic.</td>
-                            <td>Missatge clar, respectuós i enriquidor, amb disseny cuidat.</td>
-                            <td>A més, original, inclusiu i amb una crida a l'acció concreta.</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-            <vf-title level="3">I2. Llista de control</vf-title>
-            <vf-text><strong>Tipus de qualificació</strong>: fet/no fet (10/0).</vf-text>
-            <div class="table-responsive">
-                <table class="table table-bordered">
-                    <thead>
-                        <tr>
-                            <th style="min-width: 190px;">Indicador</th>
-                            <th style="min-width: 80px;">Criteri</th>
-                            <th style="min-width: 70px;">Pes</th>
-                            <th style="min-width: 300px;">Compta com "fet" (10)</th>
-                            <th style="min-width: 200px;">No fet (0)</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>F1. Contrasenya segura (A3)</td>
-                            <td>CE1.5</td>
-                            <td>60&nbsp;%</td>
-                            <td>≥ 12 caràcters, majúscules, minúscules, números i símbols, sense dades personals i verificada.</td>
-                            <td>No arriba a algun requisit.</td>
-                        </tr>
-                        <tr>
-                            <td>F2. Justificació de la contrasenya (A3)</td>
-                            <td>CE1.5</td>
-                            <td>40&nbsp;%</td>
-                            <td>Explica en una frase què la fa forta i per què no s'ha de reutilitzar.</td>
-                            <td>No ho explica o és incorrecte.</td>
-                        </tr>
-                        <tr>
-                            <td>F3. Tres fonts citades (A5)</td>
-                            <td>CE2.1</td>
-                            <td>30&nbsp;%</td>
-                            <td>Cada afirmació té 3 fonts amb URL i data de consulta.</td>
-                            <td>Falten fonts o dades de cita.</td>
-                        </tr>
-                        <tr>
-                            <td>F4. Senyals de falsedat (A6)</td>
-                            <td>CE2.2</td>
-                            <td>50&nbsp;%</td>
-                            <td>Identifica 2 senyals de falsedat i l'estratègia de difusió del bulo.</td>
-                            <td>Menys de 2 o sense estratègia.</td>
-                        </tr>
-                        <tr>
-                            <td>F5. Autoria i llicència (A7)</td>
-                            <td>CE2.6</td>
-                            <td>25&nbsp;%</td>
-                            <td>Cita l'autor i la font de totes les imatges i usa llicències lliures.</td>
-                            <td>Falta alguna citació o usa imatges sense permís.</td>
-                        </tr>
-                        <tr>
-                            <td>F6. Escape room (A8)</td>
-                            <td>CE3.4</td>
-                            <td>40&nbsp;%</td>
-                            <td>L'equip supera ≥ 3 dels 4 reptes i el membre participa en la resolució.</td>
-                            <td>Menys de 3 reptes o no participa.</td>
-                        </tr>
-                        <tr>
-                            <td>F7. Ajustos de privacitat (A11)</td>
-                            <td>CE3.4</td>
-                            <td>60&nbsp;%</td>
-                            <td>Aplica 5 ajustos, aporta captures abans/després i canvia àlies i avatar.</td>
-                            <td>Menys de 5 ajustos o sense captures.</td>
-                        </tr>
-                        <tr>
-                            <td>F8. Fitxa del xat de joc (A12)</td>
-                            <td>CE4.1</td>
-                            <td>100&nbsp;%</td>
-                            <td>Completa la fitxa de la plataforma i marca ≥ 3 senyals de risc amb la reacció adequada.</td>
-                            <td>Fitxa incompleta o menys de 3 senyals.</td>
-                        </tr>
-                        <tr>
-                            <td>F9. Protocol en el joc de rol (A13)</td>
-                            <td>CE4.4</td>
-                            <td>50&nbsp;%</td>
-                            <td>En l'únic cas d'avaluació assignat a l'equip (un dels 3 del joc de rol) aplica els 4 passos del protocol amb arguments.</td>
-                            <td>Omet algun pas clau.</td>
-                        </tr>
-                        <tr>
-                            <td>F10. Registre de 5 dies (A14)</td>
-                            <td>CE4.5</td>
-                            <td>50&nbsp;%</td>
-                            <td>Registre complet (5 dies) i reflexió sobre com se sent.</td>
-                            <td>Registre incomplet.</td>
-                        </tr>
-                        <tr>
-                            <td>F11. Pla de 3 mesures (A14)</td>
-                            <td>CE4.5</td>
-                            <td>50&nbsp;%</td>
-                            <td>Escriu 3 mesures concretes, realistes i relacionades amb el registre.</td>
-                            <td>Menys de 3 o genèriques.</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-            <vf-title level="3">I3. Qüestionaris en línia</vf-title>
-            <vf-text><strong>Tipus de qualificació</strong>: nota única 0-10 (la que dona cada qüestionari o Kahoot, ajustada a escala 0-10).</vf-text>
-            <div class="table-responsive">
-                <table class="table table-bordered">
-                    <thead>
-                        <tr>
-                            <th style="min-width: 230px;">Indicador</th>
-                            <th style="min-width: 80px;">Criteri</th>
-                            <th style="min-width: 70px;">Pes</th>
-                            <th style="min-width: 280px;">Com es posa la nota</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Q1. Qüestionari d'obsolescència (A2)</td>
-                            <td>CE1.4</td>
-                            <td>40&nbsp;%</td>
-                            <td>Nota del qüestionari de 10 preguntes (1 punt per pregunta).</td>
-                        </tr>
-                        <tr>
-                            <td>Q2. Kahoot "Bulo o veritat?" (A6)</td>
-                            <td>CE2.2</td>
-                            <td>50&nbsp;%</td>
-                            <td>Percentatge d'encerts sobre 10.</td>
-                        </tr>
-                        <tr>
-                            <td>Q3. Kahoot de privacitat (A10)</td>
-                            <td>CE3.3</td>
-                            <td>50&nbsp;%</td>
-                            <td>Percentatge d'encerts sobre 15 (nota = encerts × 10 / 15).</td>
-                        </tr>
-                        <tr>
-                            <td>Q4. Kahoot de dilemes (A13)</td>
-                            <td>CE4.4</td>
-                            <td>50&nbsp;%</td>
-                            <td>Percentatge d'encerts sobre 10.</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-            <vf-title level="3">I4. Diana d'autoavaluació i coavaluació</vf-title>
-            <vf-text>Formativa, sense qualificació: diana de 4 sectors (Participe, Cuide el que publique, Contraste el que llig, Respecte en línia) i fitxa de coavaluació amb dos aspectes positius i un de millora.</vf-text>
+                    <vf-title level="3">I1. Rúbrica de productes</vf-title>
+                    <vf-text><strong>Tipus de qualificació</strong>: rúbrica de 4 nivells.</vf-text>
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th style="min-width: 120px;">Categoria</th>
+                                    <th style="min-width: 120px;">Valor</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Baix (0)</td>
+                                    <td>0</td>
+                                </tr>
+                                <tr>
+                                    <td>Mitjà-baix (1)</td>
+                                    <td>3,33</td>
+                                </tr>
+                                <tr>
+                                    <td>Mitjà-alt (2)</td>
+                                    <td>6,67</td>
+                                </tr>
+                                <tr>
+                                    <td>Alt (3)</td>
+                                    <td>10</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th style="min-width: 150px;">Indicador</th>
+                                    <th style="min-width: 90px; white-space: nowrap;">Criteri</th>
+                                    <th style="min-width: 120px;">Pes</th>
+                                    <th style="min-width: 180px;">Baix (0)</th>
+                                    <th style="min-width: 180px;">Mitjà-baix (1)</th>
+                                    <th style="min-width: 180px;">Mitjà-alt (2)</th>
+                                    <th style="min-width: 180px;">Alt (3)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>R1. Pòster del dispositiu (A1)</td>
+                                    <td style="white-space: nowrap;">CE1.1</td>
+                                    <td>3 · avançat</td>
+                                    <td>No hi ha pòster o no hi ha característiques de cap dispositiu.</td>
+                                    <td>Llista de dispositius, però sense classificació per ús o amb característiques de menys de 2 dispositius del top 3.</td>
+                                    <td>Llista, classificació, temps d'ús i característiques (processador, RAM, emmagatzematge) d'almenys 2 dispositius del top 3, encara que amb algun error.</td>
+                                    <td>Tot complet i correcte en els 3 dispositius, amb gràfic del temps d'ús i explicació de per què els necessita; com a màxim un error menor.</td>
+                                </tr>
+                                <tr>
+                                    <td>R2. Infografia amb dades (A4)</td>
+                                    <td style="white-space: nowrap;">CE1.4</td>
+                                    <td>3 · avançat</td>
+                                    <td>No hi ha cap efecte explicat ni dades.</td>
+                                    <td>Un sol efecte, o només de salut o només de medi ambient, sense el gràfic de l'enquesta.</td>
+                                    <td>Almenys 2 efectes (de salut i de medi ambient) amb una explicació breu i el gràfic de l'enquesta amb títol.</td>
+                                    <td>3 o més efectes amb causa i conseqüència, el gràfic interpretat amb una frase i almenys una mesura concreta; en pot faltar un element.</td>
+                                </tr>
+                                <tr>
+                                    <td>R3. Dossier de contrast (A5)</td>
+                                    <td style="white-space: nowrap;">CE2.1</td>
+                                    <td>3 · avançat</td>
+                                    <td>No hi ha cerca o hi ha una sola font sense valorar.</td>
+                                    <td>Menys de la meitat de les afirmacions tenen 2 fonts valorades amb el semàfor.</td>
+                                    <td>Totes les afirmacions tenen almenys 2 fonts valorades amb el semàfor i una conclusió.</td>
+                                    <td>3 fonts per afirmació, valoració justificada i conclusió matisada (cert / fals / enganyosa / depén); com a màxim un defecte.</td>
+                                </tr>
+                                <tr>
+                                    <td>R4. Story verificat (A7)</td>
+                                    <td style="white-space: nowrap;">CE2.6</td>
+                                    <td>3 · avançat</td>
+                                    <td>No hi ha story o no transmet cap missatge.</td>
+                                    <td>Estructura confusa, més de 30 paraules en la majoria de pantalles o imatges poc llegibles.</td>
+                                    <td>3-5 pantalles amb títol clar, ≤ 30 paraules per pantalla i paleta coherent, encara que amb algun defecte estètic.</td>
+                                    <td>A més, animació de pàgina amb sentit, QR que funciona cap a la font i disseny original pensat per a 12-13 anys; com a màxim 2 defectes menors.</td>
+                                </tr>
+                                <tr>
+                                    <td>R5. Informe de petjada (A9)</td>
+                                    <td style="white-space: nowrap;">CE3.1</td>
+                                    <td>3 · avançat</td>
+                                    <td>No identifica cap forma d'identitat ni cap pista.</td>
+                                    <td>Identifica alguna forma d'identitat o alguna pista, sense distingir petjada activa i passiva.</td>
+                                    <td>Identifica àlies, avatar i nom real i distingix petjada activa i passiva amb almenys 2 pistes de cada, encara que amb algun error.</td>
+                                    <td>A més, descriu la imatge de Noa des de 3 punts de vista (amic, desconegut, futur empresari) i descarta la pista falsa amb una raó.</td>
+                                </tr>
+                                <tr>
+                                    <td>R6. Informe de petjada (A9)</td>
+                                    <td style="white-space: nowrap;">CE3.3</td>
+                                    <td>2 · intermedi</td>
+                                    <td>Cap dada personal relacionada amb un risc.</td>
+                                    <td>Menys de 6 dades personals amb el seu risc.</td>
+                                    <td>Almenys 6 dades personals (directes i deduïdes) amb el seu risc.</td>
+                                    <td>Almenys 10 dades amb el seu risc, ordenades per perillositat i amb una combinació perillosa explicada.</td>
+                                </tr>
+                                <tr>
+                                    <td>R7. Cartell / meme positiu (A15)</td>
+                                    <td style="white-space: nowrap;">CE4.2</td>
+                                    <td>3 · avançat</td>
+                                    <td>No hi ha cartell o el missatge és irrespectuós.</td>
+                                    <td>Missatge poc clar o sense relació amb la ciberconvivència.</td>
+                                    <td>Missatge clar i respectuós sobre una pauta, amb disseny bàsic llegible.</td>
+                                    <td>A més, crida a l'acció concreta, missatge inclusiu i disseny cuidat i original.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <vf-title level="3">I2. Llista de control</vf-title>
+                    <vf-text><strong>Tipus de qualificació</strong>: fet/no fet (10/0).</vf-text>
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th style="min-width: 150px;">Indicador</th>
+                                    <th style="min-width: 90px; white-space: nowrap;">Criteri</th>
+                                    <th style="min-width: 120px;">Pes</th>
+                                    <th style="min-width: 180px;">Compta com «fet» (10)</th>
+                                    <th style="min-width: 180px;">No fet (0)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>F1. Radiografia (A1)</td>
+                                    <td style="white-space: nowrap;">CE1.1</td>
+                                    <td>1 · bàsic</td>
+                                    <td>Troba almenys 3 de les 4 dades en l'ordinador de l'aula i en la fitxa del mòbil.</td>
+                                    <td>Menys de 3 en algun dels dos.</td>
+                                </tr>
+                                <tr>
+                                    <td>F2. Contrasenya segura (A3)</td>
+                                    <td style="white-space: nowrap;">CE1.5</td>
+                                    <td>3 · avançat</td>
+                                    <td>≥ 12 caràcters, majúscules, minúscules, números i símbols, sense dades personals i comprovada amb el verificador.</td>
+                                    <td>No arriba a algun requisit.</td>
+                                </tr>
+                                <tr>
+                                    <td>F3. Justificació de la contrasenya (A3)</td>
+                                    <td style="white-space: nowrap;">CE1.5</td>
+                                    <td>2 · intermedi</td>
+                                    <td>Explica en una frase què la fa forta i per què no s'ha de reutilitzar.</td>
+                                    <td>No ho explica o és incorrecte.</td>
+                                </tr>
+                                <tr>
+                                    <td>F4. Fonts citades i truc de cerca (A5)</td>
+                                    <td style="white-space: nowrap;">CE2.1</td>
+                                    <td>1 · bàsic</td>
+                                    <td>Cada afirmació té 3 fonts amb URL i data de consulta, i el dossier indica almenys un truc de cerca usat.</td>
+                                    <td>Falten fonts, dades de cita o el truc.</td>
+                                </tr>
+                                <tr>
+                                    <td>F5. Desmunta Píxel Notícies (A6)</td>
+                                    <td style="white-space: nowrap;">CE2.2</td>
+                                    <td>2 · intermedi</td>
+                                    <td>Identifica 2 senyals de falsedat, almenys una tècnica de la fàbrica i per què es difon.</td>
+                                    <td>Menys de 2 senyals o sense tècnica.</td>
+                                </tr>
+                                <tr>
+                                    <td>F6. Autoria i llicència (A7)</td>
+                                    <td style="white-space: nowrap;">CE2.6</td>
+                                    <td>1 · bàsic</td>
+                                    <td>Totes les imatges tenen llicència lliure i atribució (autor, font i llicència).</td>
+                                    <td>Falta alguna atribució o hi ha imatges sense permís.</td>
+                                </tr>
+                                <tr>
+                                    <td>F7. Escape room (A8)</td>
+                                    <td style="white-space: nowrap;">CE3.4</td>
+                                    <td>2 · intermedi</td>
+                                    <td>L'esquadra supera almenys 4 dels 5 reptes i l'alumne participa en la resolució.</td>
+                                    <td>Menys de 4 reptes o no participa.</td>
+                                </tr>
+                                <tr>
+                                    <td>F8. Ajustos de privacitat (A11)</td>
+                                    <td style="white-space: nowrap;">CE3.4</td>
+                                    <td>3 · avançat</td>
+                                    <td>Aplica els 5 ajustos, aporta captures abans i després i canvia àlies i avatar per uns de segurs.</td>
+                                    <td>Menys de 5 ajustos o sense captures.</td>
+                                </tr>
+                                <tr>
+                                    <td>F9. Foto neta (A11)</td>
+                                    <td style="white-space: nowrap;">CE3.4</td>
+                                    <td>1 · bàsic</td>
+                                    <td>Lleva les metadades i demostra amb el visor que la foto ja no té ni autor ni ubicació.</td>
+                                    <td>La foto conserva metadades o no ho comprova.</td>
+                                </tr>
+                                <tr>
+                                    <td>F10. Fitxa de Galaxy Clash (A12)</td>
+                                    <td style="white-space: nowrap;">CE4.1</td>
+                                    <td>2 · intermedi</td>
+                                    <td>Completa la fitxa de la plataforma i marca almenys 3 trampes amb la reacció adequada.</td>
+                                    <td>Fitxa incompleta o menys de 3 trampes.</td>
+                                </tr>
+                                <tr>
+                                    <td>F11. Protocol en el joc de rol (A13)</td>
+                                    <td style="white-space: nowrap;">CE4.4</td>
+                                    <td>2 · intermedi</td>
+                                    <td>En el cas d'avaluació assignat a l'esquadra aplica els 4 passos del protocol amb arguments.</td>
+                                    <td>Omet algun pas clau.</td>
+                                </tr>
+                                <tr>
+                                    <td>F12. Registre de 5 dies (A14)</td>
+                                    <td style="white-space: nowrap;">CE4.5</td>
+                                    <td>2 · intermedi</td>
+                                    <td>Registre complet (5 dies), gràfic dels 5 dies i reflexió sobre com se sent.</td>
+                                    <td>Registre incomplet o sense gràfic.</td>
+                                </tr>
+                                <tr>
+                                    <td>F13. Pla de 3 mesures (A14)</td>
+                                    <td style="white-space: nowrap;">CE4.5</td>
+                                    <td>2 · intermedi</td>
+                                    <td>3 mesures concretes, realistes i relacionades amb el gràfic.</td>
+                                    <td>Menys de 3 o genèriques.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <vf-title level="3">I3. Qüestionaris en línia</vf-title>
+                    <vf-text><strong>Tipus de qualificació</strong>: nota única 0-10.</vf-text>
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th style="min-width: 150px;">Indicador</th>
+                                    <th style="min-width: 90px; white-space: nowrap;">Criteri</th>
+                                    <th style="min-width: 120px;">Pes</th>
+                                    <th style="min-width: 120px;">Com es posa la nota</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Q1. Qüestionari «Repara o tira?» (A2)</td>
+                                    <td style="white-space: nowrap;">CE1.4</td>
+                                    <td>2 · intermedi</td>
+                                    <td>1 punt per pregunta encertada (10 preguntes).</td>
+                                </tr>
+                                <tr>
+                                    <td>Q2. Qüestionari «Bulo o veritat?» en Codocente (A6)</td>
+                                    <td style="white-space: nowrap;">CE2.2</td>
+                                    <td>2 · intermedi</td>
+                                    <td>Encerts sobre 10.</td>
+                                </tr>
+                                <tr>
+                                    <td>Q3. Qüestionari de privacitat en Codocente (A10)</td>
+                                    <td style="white-space: nowrap;">CE3.3</td>
+                                    <td>2 · intermedi</td>
+                                    <td>Encerts × 10 / 15.</td>
+                                </tr>
+                                <tr>
+                                    <td>Q4. Bitlleta de sortida de dilemes (A13)</td>
+                                    <td style="white-space: nowrap;">CE4.4</td>
+                                    <td>2 · intermedi</td>
+                                    <td>2 punts per dilema encertat (5 dilemes).</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <vf-title level="3">I4. Diana d'autoavaluació i coavaluació</vf-title>
+                    <vf-text>Formativa, sense qualificació: diana de 4 sectors (Participe, Cuide el que publique, Contraste el que llig, Respecte en línia), <em>m'agrada</em> raonats en el Padlet de stories (S6) i fitxa de coavaluació del cartell amb dos aspectes positius i un de millora (S12).</vf-text>
         </vf-content>
 
         <!-- ============================================================ -->
         <vf-title level="2">Taula de traçabilitat i qualificació</vf-title>
         <vf-content>
-            <div class="table-responsive">
-                <table class="table table-bordered">
-                    <thead>
-                        <tr>
-                            <th style="min-width: 80px;">Criteri</th>
-                            <th style="min-width: 70px;">Pes %</th>
-                            <th style="min-width: 110px;">Activitat(s)</th>
-                            <th style="min-width: 200px;">Instrument(s) i indicadors</th>
-                            <th style="min-width: 330px;">Pes de cada indicador dins del criteri</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>CE1.1</td>
-                            <td>8&nbsp;%</td>
-                            <td>A1</td>
-                            <td>I1: R1</td>
-                            <td>R1 100&nbsp;%</td>
-                        </tr>
-                        <tr>
-                            <td>CE1.4</td>
-                            <td>9&nbsp;%</td>
-                            <td>A2, A4</td>
-                            <td>I1: R2; I3: Q1</td>
-                            <td>R2 60&nbsp;% · Q1 40&nbsp;%</td>
-                        </tr>
-                        <tr>
-                            <td>CE1.5</td>
-                            <td>8&nbsp;%</td>
-                            <td>A3</td>
-                            <td>I2: F1, F2</td>
-                            <td>F1 60&nbsp;% · F2 40&nbsp;%</td>
-                        </tr>
-                        <tr>
-                            <td>CE2.1</td>
-                            <td>10&nbsp;%</td>
-                            <td>A5</td>
-                            <td>I1: R3; I2: F3</td>
-                            <td>R3 70&nbsp;% · F3 30&nbsp;%</td>
-                        </tr>
-                        <tr>
-                            <td>CE2.2</td>
-                            <td>7&nbsp;%</td>
-                            <td>A6</td>
-                            <td>I3: Q2; I2: F4</td>
-                            <td>Q2 50&nbsp;% · F4 50&nbsp;%</td>
-                        </tr>
-                        <tr>
-                            <td>CE2.6</td>
-                            <td>8&nbsp;%</td>
-                            <td>A7</td>
-                            <td>I1: R4; I2: F5</td>
-                            <td>R4 75&nbsp;% · F5 25&nbsp;%</td>
-                        </tr>
-                        <tr>
-                            <td>CE3.1</td>
-                            <td>7&nbsp;%</td>
-                            <td>A9</td>
-                            <td>I1: R5</td>
-                            <td>R5 100&nbsp;%</td>
-                        </tr>
-                        <tr>
-                            <td>CE3.3</td>
-                            <td>8&nbsp;%</td>
-                            <td>A9, A10</td>
-                            <td>I1: R6; I3: Q3</td>
-                            <td>R6 50&nbsp;% · Q3 50&nbsp;%</td>
-                        </tr>
-                        <tr>
-                            <td>CE3.4</td>
-                            <td>10&nbsp;%</td>
-                            <td>A8, A11</td>
-                            <td>I2: F6, F7</td>
-                            <td>F6 40&nbsp;% · F7 60&nbsp;%</td>
-                        </tr>
-                        <tr>
-                            <td>CE4.1</td>
-                            <td>6&nbsp;%</td>
-                            <td>A12</td>
-                            <td>I2: F8</td>
-                            <td>F8 100&nbsp;%</td>
-                        </tr>
-                        <tr>
-                            <td>CE4.2</td>
-                            <td>5&nbsp;%</td>
-                            <td>A15</td>
-                            <td>I1: R7</td>
-                            <td>R7 100&nbsp;%</td>
-                        </tr>
-                        <tr>
-                            <td>CE4.4</td>
-                            <td>8&nbsp;%</td>
-                            <td>A13</td>
-                            <td>I2: F9; I3: Q4</td>
-                            <td>F9 50&nbsp;% · Q4 50&nbsp;%</td>
-                        </tr>
-                        <tr>
-                            <td>CE4.5</td>
-                            <td>6&nbsp;%</td>
-                            <td>A14</td>
-                            <td>I2: F10, F11</td>
-                            <td>F10 50&nbsp;% · F11 50&nbsp;%</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <vf-text><strong>Nota del criteri = Σ nota de l'indicador × pes dins del criteri. Nota de la CE = Σ nota dels seus criteris × pes dins de la CE (CE1: 8/9/8; CE2: 10/7/8; CE3: 7/8/10; CE4: 6/5/8/6, sobre 25). Nota de la SA = Σ nota de cada CE × 25&nbsp;%.</strong></vf-text>
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th style="min-width: 90px; white-space: nowrap;">Criteri</th>
+                                    <th style="min-width: 120px;">Pes %</th>
+                                    <th style="min-width: 120px;">Activitat(s)</th>
+                                    <th style="min-width: 300px;">Indicadors (instrument): pes 1-3 i % dins del criteri</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="white-space: nowrap;">CE1.1</td>
+                                    <td>8 %</td>
+                                    <td>A1</td>
+                                    <td>R1 (rúbrica): pes 3, 75 % · F1 (llista): pes 1, 25 %</td>
+                                </tr>
+                                <tr>
+                                    <td style="white-space: nowrap;">CE1.4</td>
+                                    <td>9 %</td>
+                                    <td>A2, A4</td>
+                                    <td>R2 (rúbrica): pes 3, 60 % · Q1 (qüestionari): pes 2, 40 %</td>
+                                </tr>
+                                <tr>
+                                    <td style="white-space: nowrap;">CE1.5</td>
+                                    <td>8 %</td>
+                                    <td>A3</td>
+                                    <td>F2 (llista): pes 3, 60 % · F3 (llista): pes 2, 40 %</td>
+                                </tr>
+                                <tr>
+                                    <td style="white-space: nowrap;">CE2.1</td>
+                                    <td>10 %</td>
+                                    <td>A5</td>
+                                    <td>R3 (rúbrica): pes 3, 75 % · F4 (llista): pes 1, 25 %</td>
+                                </tr>
+                                <tr>
+                                    <td style="white-space: nowrap;">CE2.2</td>
+                                    <td>7 %</td>
+                                    <td>A6</td>
+                                    <td>Q2 (qüestionari): pes 2, 50 % · F5 (llista): pes 2, 50 %</td>
+                                </tr>
+                                <tr>
+                                    <td style="white-space: nowrap;">CE2.6</td>
+                                    <td>8 %</td>
+                                    <td>A7</td>
+                                    <td>R4 (rúbrica): pes 3, 75 % · F6 (llista): pes 1, 25 %</td>
+                                </tr>
+                                <tr>
+                                    <td style="white-space: nowrap;">CE3.1</td>
+                                    <td>7 %</td>
+                                    <td>A9</td>
+                                    <td>R5 (rúbrica): pes 3, 100 %</td>
+                                </tr>
+                                <tr>
+                                    <td style="white-space: nowrap;">CE3.3</td>
+                                    <td>8 %</td>
+                                    <td>A9, A10</td>
+                                    <td>R6 (rúbrica): pes 2, 50 % · Q3 (qüestionari): pes 2, 50 %</td>
+                                </tr>
+                                <tr>
+                                    <td style="white-space: nowrap;">CE3.4</td>
+                                    <td>10 %</td>
+                                    <td>A8, A11</td>
+                                    <td>F7 (llista): pes 2, 33 % · F8 (llista): pes 3, 50 % · F9 (llista): pes 1, 17 %</td>
+                                </tr>
+                                <tr>
+                                    <td style="white-space: nowrap;">CE4.1</td>
+                                    <td>6 %</td>
+                                    <td>A12</td>
+                                    <td>F10 (llista): pes 2, 100 %</td>
+                                </tr>
+                                <tr>
+                                    <td style="white-space: nowrap;">CE4.2</td>
+                                    <td>5 %</td>
+                                    <td>A15</td>
+                                    <td>R7 (rúbrica): pes 3, 100 %</td>
+                                </tr>
+                                <tr>
+                                    <td style="white-space: nowrap;">CE4.4</td>
+                                    <td>8 %</td>
+                                    <td>A13</td>
+                                    <td>F11 (llista): pes 2, 50 % · Q4 (bitlleta): pes 2, 50 %</td>
+                                </tr>
+                                <tr>
+                                    <td style="white-space: nowrap;">CE4.5</td>
+                                    <td>6 %</td>
+                                    <td>A14</td>
+                                    <td>F12 (llista): pes 2, 50 % · F13 (llista): pes 2, 50 %</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <vf-list>
+                        <li><strong>Nota del criteri</strong> = Σ (nota de l'indicador × pes) ÷ Σ pesos dels seus indicadors. Exemple en CE3.4: F7 fet (10), F8 fet (10), F9 no fet (0) → (10 × 2 + 10 × 3 + 0 × 1) ÷ 6 = 8,33. Si un indicador encara no s'ha avaluat, la nota provisional és la mitjana ponderada dels que ja ho estan.</li>
+                        <li><strong>Nota de la CE</strong> = Σ nota del criteri × el seu pes dins de la CE (CE1: 8/9/8; CE2: 10/7/8; CE3: 7/8/10; CE4: 6/5/8/6, sobre 25).</li>
+                        <li><strong>Nota de la SA</strong> = Σ nota de cada CE × 25 %.</li>
+                    </vf-list>
         </vf-content>
 
         <!-- ============================================================ -->
         <vf-title level="2">Recursos i materials</vf-title>
         <vf-content>
-            <vf-list>
-                <li>Canva (compte d'aula), Aules, formularis en línia, Kahoot.</li>
-                <li>Verificador de contrasenyes i quadre de paraules de l'A3.</li>
-                <li>Dossier del cas "Noa_Gamer", transcripció del xat de "Galaxy Clash" i casos de joc de rol (material fictici, elaborat pel professor).</li>
-                <li>Fitxa "semàfor de fonts", plantilla del dossier de l'A5, fitxes de bulos.</li>
-                <li>Targetes del protocol Para · Bloqueja · Guarda · Conta.</li>
-                <li>Bancs d'imatges amb llicència lliure (Wikimedia Commons, Pixabay, Unsplash).</li>
-                <li>Full de registre del temps de pantalla (A14).</li>
-            </vf-list>
+                    <vf-list>
+                        <li>Canva (versió gratuïta: només elements sense corona), Aules, eina web de dades, Codocente, formularis en línia, full de càlcul, Padlet (murs privats per enllaç, l'alumnat hi entra sense compte i signa amb el nom de l'esquadra).</li>
+                        <li>Cerca avançada i cerca inversa d'imatges (Google Lens); Openverse i Wikimedia Commons; verificadors de fets (Maldita, Newtral, Verificat).</li>
+                        <li>Benestar digital (Android) / Temps d'ús (iPhone).</li>
+                        <li>Carnet d'agent, marcador de punts, cartells ACORD / DEPÉN / DESACORD i diplomes de graduació.</li>
+                        <li>3 objectes per a «Repara o tira?» (sense bateries inflades ni cables pelats).</li>
+                        <li>Dossier de materials de la SA: fitxa del mòbil de Pau, enquesta, afirmacions i semàfor, «La fàbrica de bulos», publicacions de Píxel Notícies, escape room amb «La foto que parla», dossier de Noa_Gamer, perfil simulat, xat de Galaxy Clash, casos de rol, línia de decisió, bitlleta de sortida i full de registre (tot fictici).</li>
+                    </vf-list>
         </vf-content>
 
+        <!-- ============================================================ -->
+        <vf-title level="2">Materials que cal crear en la web</vf-title>
+        <vf-content>
+                    <vf-text>Cada pàgina de part ha de seguir el mateix format: <strong>missió del dia</strong> de cada sessió, <strong>teoria curta</strong> (com a màxim una pantalla, en targetes amb icona i desplegable per a ampliar), <strong>repte interactiu</strong> i <strong>botó de l'activitat</strong>. Tot en valencià. El contingut detallat de cada joc i fitxa és en el dossier de materials de la SA.</vf-text>
+                    <vf-text><strong>Comú a tota la unitat</strong></vf-text>
+                    <vf-list>
+                        <li><strong>Mapa de progrés</strong> a l'índex: les 4 parts com a nivells d'un videojoc (Laboratori de dispositius, Unitat Caçabulos, Operació Noa, Missió Ciberaliats).</li>
+                        <li><strong>Carnet d'agent</strong> imprimible (A4 plegat): nom d'agent, esquadra, 12 caselles de missió, 7 segells, escala de rangs i espai «una cosa que canviaré».</li>
+                        <li><strong>Marcador de l'Agència</strong> projectable: punts per esquadra i comptador de classe amb l'objectiu comú.</li>
+                        <li><strong>Qui és qui a l'Institut Píxel</strong>: fitxa visual dels personatges (dibuixos o avatars, mai fotos de persones reals).</li>
+                        <li><strong>Diploma de graduació</strong> imprimible amb el rang.</li>
+                    </vf-list>
+                    <vf-text><strong>Part 1 — Laboratori de dispositius</strong> (la pàgina existix: cal retallar la teoria en targetes)</vf-text>
+                    <vf-list>
+                        <li>S1: guia «Radiografia» amb captures de on es mira cada dada en el sistema de l'aula; fitxa del mòbil de Pau (fitxa tècnica fictícia amb dades que cal buscar entre informació sobrera); fitxa de radiografia per a omplir; enllaç a la plantilla de Canva i pòster d'exemple.</li>
+                        <li>S2: verificador de contrasenyes integrat en la secció (en lloc de l'enllaç extern); els dos mètodes en passos; targetes de «Repara o tira?»; qüestionari de 10 preguntes en Codocente (fora de la pàgina); comprovador de memòria de la contrasenya.</li>
+                        <li>S3: eina web de dades anònimes amb mitjanes i gràfics; llista d'enllaços per tema.</li>
+                    </vf-list>
+                    <vf-text><strong>Part 2 — Unitat Caçabulos</strong> (pàgina buida)</vf-text>
+                    <vf-list>
+                        <li>S4: semàfor de fonts interactiu (5 preguntes amb colors i icones); els 3 trucs de cerca amb un mini-exercici cadascun; guia de la cerca inversa d'imatges; les 3 afirmacions de Píxel Notícies en format de publicació; botó a la plantilla del dossier.</li>
+                        <li>S5: <strong>joc «La fàbrica de bulos»</strong> (pàgina interactiva pròpia: 7 escenes, comptadors de seguidors i sospita, retroacció de l'Ombra i de l'Agència, 6 tècniques desbloquejables, fase «Desmunta» i pantalla final); les 4 publicacions de Píxel Notícies per a desmuntar; fitxa de senyals i tècniques.</li>
+                        <li>S6: guia del story (requisits, com copiar l'atribució en Openverse i Wikimedia Commons, QR i animació en Canva); model d'atribució; botó al Padlet i normes dels <em>m'agrada</em> raonats.</li>
+                    </vf-list>
+                    <vf-text><strong>Part 3 — Operació Noa</strong> (pàgina buida)</vf-text>
+                    <vf-list>
+                        <li>S7: <strong>escape room web</strong> amb 5 portes bloquejades per codi i botó de pista; fitxer de <strong>«La foto que parla»</strong> (JPG amb metadades fictícies); <strong>visor de metadades</strong> dins de la pàgina, que llegix la foto en el navegador sense pujar-la enlloc i mostra autor, data, mòbil i ubicació amb enllaç al mapa.</li>
+                        <li>S8: dossier de Noa_Gamer amb les pistes en format de captures falses; instruccions del tauler de Padlet; plantilla d'informe (normal i bàsica).</li>
+                        <li>S9: qüestionari en Codocente; <strong>perfil simulat de Noa</strong> amb interruptors (públic/privat, ubicació, etiquetes, missatges, àlies i avatar) i vista «com et veu un desconegut»; eina <strong>«Neteja la foto»</strong> (genera una còpia sense metadades) i guia alternativa amb les propietats del fitxer; presentació de l'A14 amb on es troba Benestar digital / Temps d'ús i el full de registre descarregable.</li>
+                    </vf-list>
+                    <vf-text><strong>Part 4 — Missió Ciberaliats</strong> (pàgina buida)</vf-text>
+                    <vf-list>
+                        <li>S10: <strong>xat simulat de Galaxy Clash</strong> (missatges que apareixen un a un, bandera de trampa, menú de silenciar/bloquejar/reportar en cada nom, enllaç trampa, oferta amb compte enrere i revisió final amb «què faries?»); <strong>Centre d'ajuda</strong> del joc; fitxa de la plataforma.</li>
+                        <li>S11: targetes del protocol Para · Bloqueja · Guarda · Conta; els 3 casos del joc de rol amb frases per al nivell bàsic; pauta d'observació; les 6 afirmacions de la línia de decisió per a projectar; <strong>bitlleta de sortida</strong> de 5 dilemes amb nota final.</li>
+                        <li>S12: plantilla del full de càlcul del registre amb guia del gràfic; plantilla del pla de 3 mesures amb banc d'idees; plantilla del cartell i banc de frases; diana d'autoavaluació.</li>
+                    </vf-list>
+        </vf-content>
     </div>
     <div id="footer"></div>
     <script>$('#footer').load('footer.html');</script>

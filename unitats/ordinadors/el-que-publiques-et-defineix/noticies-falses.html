@@ -40,8 +40,9 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🔎 Notícies falses</title>
+    <title>Notícies falses · El que publiques et defineix</title>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <link rel="stylesheet" href="unitats/ordinadors/agencia-ciberagents/agencia.css">
 
     <div id="header"></div>
     <script>$('#header').load('header.html');</script>
@@ -65,37 +66,97 @@
     <div id="menu"></div>
     <script>$('#menu').load('menu.html');</script>
     <div id="content">
-        <vf-title level="1">
-            🔎 Notícies falses
-        </vf-title>
+        <vf-title level="1" subtitle="Tema del vídeo · Notícies falses">Com detectar una notícia falsa</vf-title>
 
-        
-        <vf-title level="2">✅ Informació que ha d’aparèixer al vídeo</vf-title>
-        <vf-content>
-            <vf-text>Què és una notícia falsa (fake news).</vf-text>
-            <vf-text>Com afecta la desinformació a la societat.</vf-text>
-            <vf-text>Com detectar-les: títols cridaners, fonts sospitoses, errors ortogràfics, falta d'autoria,
-                etc.</vf-text>
-            <vf-text>Com verificar una notícia: contrastar fonts, buscar en mitjans oficials o fiables.</vf-text>
-            <vf-text>Exemple pràctic d'una notícia falsa (sense compartir contingut perillós).</vf-text>
-        </vf-content>
-        <vf-title level="2">🔍 Tips per buscar informació</vf-title>
-        <vf-content>
-            <vf-text>Cercar "com detectar notícies falses adolescents" o "fake news educación secundaria".</vf-text>
+        <div class="center">
+            <vf-badge>1r ESO</vf-badge>
+            <vf-badge>Investigació (S3) · Guió (S4)</vf-badge>
+        </div>
 
-            <vf-text>Fonts recomanades:
-                [Maldita.es](https://maldita.es/),
-                [Verificat](https://www.verificat.cat/),
-                [Newtral](https://www.newtral.es/),
-                [Pàgines d’educació digital com Internet Segura for Kids](https://www.is4k.es)
-            </vf-text>
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/el-que-publiques-et-defineix/index.html"><i class="fas fa-map" aria-hidden="true"></i> Mapa de la unitat</vf-btn>
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/agencia-ciberagents/carnet.html?unitat=eqped"><i class="fas fa-id-card" aria-hidden="true"></i> El meu carnet d'agent</vf-btn>
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/agencia-ciberagents/personatges.html"><i class="fas fa-users" aria-hidden="true"></i> Qui és qui</vf-btn>
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/el-que-publiques-et-defineix/caixa-eines.html"><i class="fas fa-toolbox" aria-hidden="true"></i> Caixa d'eines del cineasta</vf-btn>
+
+        <div id="vf-index" levels="2,3"></div>
+
+        <vf-content>
+            <vf-mission session="S3" title="Píxel Notícies ataca de nou">Píxel Notícies ha tornat a publicar. Desmunteu el bulo i prepareu-vos per a ensenyar a altres com fer-ho.</vf-mission>
         </vf-content>
 
+        <vf-title level="2">El cas de l'Institut Píxel</vf-title>
+        <vf-content>
+            <vf-text>Píxel Notícies publica esta notícia i en poques hores ja corre per tots els grups de classe:</vf-text>
+            <vf-post author="Píxel Notícies" handle="@pixel_noticies" avatar="assets/unitats/ordinadors/agencia-ciberagents/pixel-noticies.svg" network="FotoNova" label="Cas" time="fa 1 h" likes="1.204" shares="389" photo="Foto d'un home amb corbata presentat com «el nou director». En realitat és un actor d'una pel·lícula de fa anys." comments="😱😱 no pot ser|Ho passe al grup de famílies">ÚLTIMA HORA: el Píxel multarà amb 50 € les famílies que deixen el mòbil als fills de nit</vf-post>
+        </vf-content>
+
+        <vf-title level="2">Minijoc de comprovació</vf-title>
+        <vf-content>
+            <vf-text>4 preguntes sobre el cas. Després de cada resposta veureu per què cada opció és (o no és) correcta. No compta en la nota: és per a comprovar que ho teniu clar abans d'investigar.</vf-text>
+            <vf-quiz title="Notícies falses: comprova-ho" scale="0" final="Ja teniu el cas al cap. Ara, a investigar: obriu la fitxa de fonts i busqueu dades per al vostre vídeo.">
+                <vf-q>Quin és el primer senyal de sospita?
+                    <vf-opt correct explain="Un fet real diu qui l'ha decidit i on es pot consultar.">Títol exagerat i cap font.</vf-opt>
+                    <vf-opt explain="Que hi haja foto no la fa veritable: les fotos es poden traure de context.">Porta una foto.</vf-opt>
+                    <vf-opt explain="Els seguidors no són una prova de veracitat.">La publica un compte amb molts seguidors.</vf-opt>
+                </vf-q>
+                <vf-q>Com pots saber d'on ve la foto del «director»?
+                    <vf-opt correct explain="Et mostra on ha aparegut abans la mateixa foto.">Amb una cerca inversa d'imatges.</vf-opt>
+                    <vf-opt explain="Més gran no et diu d'on ve.">Ampliant-la per a veure-la millor.</vf-opt>
+                    <vf-opt explain="Pot ajudar, però el xat no és una font fiable.">Preguntant en el xat de classe.</vf-opt>
+                </vf-q>
+                <vf-q>On ho verificaries?
+                    <vf-opt correct explain="Fonts oficials i especialistes en desmentir bulos.">En la web del centre o de la Conselleria i en un verificador (Maldita.es, Verificat).</vf-opt>
+                    <vf-opt explain="Molts comentaris no fan que siga veritat.">En els comentaris de la publicació.</vf-opt>
+                    <vf-opt explain="Un altre compte sense font no verifica res.">En un altre compte de mems.</vf-opt>
+                </vf-q>
+                <vf-q explain="Els bulos es fan virals justament perquè criden l'atenció, no perquè siguen certs.">Vertader o fals: «Si molta gent ho comparteix, deu ser veritat».
+                    <vf-opt>Vertader</vf-opt>
+                    <vf-opt correct>Fals</vf-opt>
+                </vf-q>
+
+            </vf-quiz>
+        </vf-content>
+
+        <vf-title level="2">Exemple de guió en 3 línies</vf-title>
+        <vf-content>
+            <vf-text>Este és el punt de partida de la *sessió 4*. El vostre vídeo durarà 2-3 minuts (1 minut ≈ 130 paraules): l'ampliareu amb les vostres dades, amb el vostre estil i amb l'escena obligatòria *«Què diu de tu publicar o compartir això»*.</vf-text>
+            <vf-steps>
+            <vf-step title="Inici"><vf-quote>«Has vist que el Píxel multarà les famílies? Abans de compartir-ho, para.»</vf-quote></vf-step>
+            <vf-step title="Desenvolupament"><vf-quote>«Mira qui ho diu, quan i si cita una font. Ací no hi ha res, i la foto és d'una pel·lícula.»</vf-quote></vf-step>
+            <vf-step title="Tancament"><vf-quote>«Si comparteixes un bulo, el bulo també parla de tu. Verifica abans de reenviar.»</vf-quote></vf-step>
+            </vf-steps>
+        </vf-content>
+
+        <vf-title level="2">Informació que ha d'aparéixer al vídeo</vf-title>
+        <vf-content>
+            <vf-list>
+            <li>Què és una notícia falsa (<em>fake news</em>).</li>
+            <li>Com afecta la desinformació a la societat.</li>
+            <li>Com detectar-les: títols cridaners, fonts sospitoses, errors ortogràfics, falta d'autoria, etc.</li>
+            <li>Com verificar una notícia: contrastar fonts, buscar en mitjans oficials o fiables.</li>
+            <li>Exemple pràctic d'una notícia falsa (sense compartir contingut perillós).</li>
+                <li>Una escena que explique *què diu de tu* publicar o compartir allò del tema (la petjada que deixa).</li>
+            </vf-list>
+        </vf-content>
+
+        <vf-title level="2">Consells de cerca i fonts recomanades</vf-title>
+        <vf-content>
+            <vf-text>Busqueu, per exemple: <code>com detectar notícies falses adolescents</code> o <code>fake news educación secundaria</code>.</vf-text>
+            <vf-text>Recordeu els trucs de l'Agència: *"cometes"* per a una frase exacta, *site:* per a buscar dins d'una web (per exemple <code>notícia falsa site:is4k.es</code>) i el filtre d'eines per *data*.</vf-text>
+            <vf-text>Fonts recomanades:</vf-text>
+            <vf-list>
+            <li>[Maldita.es](https://maldita.es/): verificador de bulos.</li>
+            <li>[Verificat](https://www.verificat.cat/): verificador en català.</li>
+            <li>[Newtral](https://www.newtral.es/): verificació de dades.</li>
+            <li>[Internet Segura for Kids (IS4K): desinformació i notícies falses](https://www.is4k.es/necesitas-saber/desinformacion-y-noticias-falsas)</li>
+            </vf-list>
+            <vf-callout type="recorda">Per a cada font apunteu en la *fitxa de fonts*: nom, enllaç, qui l'escriu, data, una dada amb paraules vostres i una segona font que la confirme.</vf-callout>
+            <vf-btn classes="btn-short" link="unitats/ordinadors/el-que-publiques-et-defineix/fase-1-investigacio.html#fitxa-de-fonts"><i class="fas fa-clipboard-list" aria-hidden="true"></i> Fitxa de fonts (sessió 3)</vf-btn>
+            <vf-btn classes="btn-short" inverse link="unitats/ordinadors/el-que-publiques-et-defineix/fase-2-preproduccio.html"><i class="fas fa-pen-nib" aria-hidden="true"></i> Següent: del cas al guió</vf-btn>
+        </vf-content>
     </div>
     <div id="footer"></div>
     <script>$('#footer').load('footer.html');</script>
-    </div>
-
 
 </body>
 

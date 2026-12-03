@@ -40,8 +40,9 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🚫 Com evitar difondre discursos d’odi a internet</title>
+    <title>Discursos d'odi · El que publiques et defineix</title>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <link rel="stylesheet" href="unitats/ordinadors/agencia-ciberagents/agencia.css">
 
     <div id="header"></div>
     <script>$('#header').load('header.html');</script>
@@ -65,39 +66,104 @@
     <div id="menu"></div>
     <script>$('#menu').load('menu.html');</script>
     <div id="content">
-        <vf-title level="1">
-            🚫 Com evitar difondre discursos d’odi a internet
-        </vf-title>
+        <vf-title level="1" subtitle="Tema del vídeo · Discursos d'odi">Com evitar difondre discursos d'odi a internet</vf-title>
 
+        <div class="center">
+            <vf-badge>1r ESO</vf-badge>
+            <vf-badge>Investigació (S3) · Guió (S4)</vf-badge>
+        </div>
 
-        <vf-title level="2">✅ Informació que ha d’aparèixer al vídeo</vf-title>
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/el-que-publiques-et-defineix/index.html"><i class="fas fa-map" aria-hidden="true"></i> Mapa de la unitat</vf-btn>
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/agencia-ciberagents/carnet.html?unitat=eqped"><i class="fas fa-id-card" aria-hidden="true"></i> El meu carnet d'agent</vf-btn>
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/agencia-ciberagents/personatges.html"><i class="fas fa-users" aria-hidden="true"></i> Qui és qui</vf-btn>
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/el-que-publiques-et-defineix/caixa-eines.html"><i class="fas fa-toolbox" aria-hidden="true"></i> Caixa d'eines del cineasta</vf-btn>
+
+        <div id="vf-index" levels="2,3"></div>
+
         <vf-content>
-            <vf-text>Què és un discurs d’odi (missatges que promouen odi per motius de raça, gènere, religió, orientació
-                sexual…).</vf-text>
-            <vf-text>Com es disfressa sovint de memes, bromes o opinió.</vf-text>
-            <vf-text>Efectes sobre les víctimes i la societat.</vf-text>
-            <vf-text>Com identificar-los i evitar compartir-los.</vf-text>
-            <vf-text>Què pots fer: denunciar, no participar, donar suport a qui pateix odi, compartir continguts
-                positius.</vf-text>
-        </vf-content>
-        <vf-title level="2">🔍 Tips per buscar informació</vf-title>
-        <vf-content>
-            <vf-text>Buscar “cómo detectar discurso de odio adolescentes” o “hate speech redes sociales”.</vf-text>
-
-            <vf-text>Fonts recomanades:
-                [UNESCO – Guies sobre odi i desinformació](https://www.unesco.org/),
-                [Nacions Unides: què és el discurs
-                d'odi?](https://www.un.org/es/hate-speech/understanding-hate-speech/what-is-hate-speech),
-                [Recursos
-                pràctics](https://www.moviendote.org/wp-content/uploads/2022/02/RecursosFrenteDiscursoOdio6_compressed.pdf)
-            </vf-text>
+            <vf-mission session="S3" title="Un m'agrada no és innocent">Algú ha atacat la Laia amb un mem. Descobriu per què un simple «m'agrada» també compta i què pot fer un bon agent.</vf-mission>
         </vf-content>
 
+        <vf-title level="2">El cas de l'Institut Píxel</vf-title>
+        <vf-content>
+            <vf-text>La Laia puja al compte del Píxel un vídeo de ball. Un compte anònim hi fa un mem que es burla del seu país d'origen, i 30 persones hi posen «m'agrada».</vf-text>
+            <vf-row>
+                <vf-col classes="col-md-6 col-12">
+                    <vf-post author="Laia" handle="al compte del Píxel" avatar="assets/unitats/ordinadors/agencia-ciberagents/laia.svg" network="FotoNova" label="El vídeo" time="fa 2 dies" likes="156" photo="Vídeo de la Laia ballant en el concurs de talents">Primer vídeo de ball! Gràcies per votar-me 💃</vf-post>
+                </vf-col>
+                <vf-col classes="col-md-6 col-12">
+                    <vf-post author="Compte anònim" handle="@xxx_9831" initials="?" network="FotoNova" label="El mem" time="fa 1 dia" likes="30" photo="Mem amb una captura del vídeo de la Laia i un text que es burla del seu país d'origen (no el reproduïm)"></vf-post>
+                </vf-col>
+            </vf-row>
+            <vf-callout type="recorda">Treballem l'*efecte* del missatge, no el missatge: no cal (ni s'ha de) reproduir ni inventar missatges d'odi en el vídeo.</vf-callout>
+        </vf-content>
+
+        <vf-title level="2">Minijoc de comprovació</vf-title>
+        <vf-content>
+            <vf-text>4 preguntes sobre el cas. Després de cada resposta veureu per què cada opció és (o no és) correcta. No compta en la nota: és per a comprovar que ho teniu clar abans d'investigar.</vf-text>
+            <vf-quiz title="Discursos d'odi: comprova-ho" scale="0" final="Ja teniu el cas al cap. Ara, a investigar: obriu la fitxa de fonts i busqueu dades per al vostre vídeo.">
+                <vf-q>Què fa que el mem siga discurs d'odi i no una crítica?
+                    <vf-opt correct explain="L'odi va contra la persona o el seu grup, no contra el que ha fet.">Ataca la Laia pel que és (el seu origen).</vf-opt>
+                    <vf-opt explain="Això seria una opinió sobre el contingut.">Diu que el ball no li agrada.</vf-opt>
+                    <vf-opt explain="Els emojis no canvien res.">Porta emojis.</vf-opt>
+                </vf-q>
+                <vf-q explain="El dany el sent qui el rep. «És una broma» és una disfressa freqüent de l'odi.">Vertader o fals: «Si diu que és una broma, ja no fa mal».
+                    <vf-opt>Vertader</vf-opt>
+                    <vf-opt correct>Fals</vf-opt>
+                </vf-q>
+                <vf-q multi>Què pots fer?
+                    <vf-opt correct explain="La plataforma la pot retirar.">Denunciar la publicació.</vf-opt>
+                    <vf-opt correct explain="Així no l'ajudes a arribar a més gent.">No posar «m'agrada» ni compartir-la.</vf-opt>
+                    <vf-opt correct explain="Saber que no està sola és molt important.">Escriure a la Laia per a donar-li suport.</vf-opt>
+                    <vf-opt explain="Alimenta la baralla i també deixa petjada teua.">Contestar amb insults al compte anònim.</vf-opt>
+                </vf-q>
+                <vf-q>Posar «m'agrada» a un missatge d'odi…
+                    <vf-opt correct explain="L'algorisme mostra més allò que rep més «m'agrada», i el teu queda registrat.">El fa arribar a més gent i queda associat al teu perfil.</vf-opt>
+                    <vf-opt explain="Els «m'agrada» fan que l'algorisme el mostre més.">No té cap efecte si no escrius res.</vf-opt>
+                </vf-q>
+
+            </vf-quiz>
+        </vf-content>
+
+        <vf-title level="2">Exemple de guió en 3 línies</vf-title>
+        <vf-content>
+            <vf-text>Este és el punt de partida de la *sessió 4*. El vostre vídeo durarà 2-3 minuts (1 minut ≈ 130 paraules): l'ampliareu amb les vostres dades, amb el vostre estil i amb l'escena obligatòria *«Què diu de tu publicar o compartir això»*.</vf-text>
+            <vf-steps>
+            <vf-step title="Inici"><vf-quote>«Un "m'agrada" sembla poca cosa.»</vf-quote></vf-step>
+            <vf-step title="Desenvolupament"><vf-quote>«Però en un mem que es burla d'algú pel seu origen, el teu "m'agrada" el fa arribar a més gent i queda en el teu perfil.»</vf-quote></vf-step>
+            <vf-step title="Tancament"><vf-quote>«No el compartisques: denuncia'l i escriu a qui l'ha rebut.»</vf-quote></vf-step>
+            </vf-steps>
+        </vf-content>
+
+        <vf-title level="2">Informació que ha d'aparéixer al vídeo</vf-title>
+        <vf-content>
+            <vf-list>
+            <li>Què és un discurs d'odi (missatges que promouen odi per motius de raça, gènere, religió, orientació sexual…).</li>
+            <li>Com es disfressa sovint de mems, bromes o opinió.</li>
+            <li>Efectes sobre les víctimes i la societat.</li>
+            <li>Com identificar-los i evitar compartir-los.</li>
+            <li>Què pots fer: denunciar, no participar, donar suport a qui pateix odi, compartir continguts positius.</li>
+                <li>Una escena que explique *què diu de tu* publicar o compartir allò del tema (la petjada que deixa).</li>
+            </vf-list>
+        </vf-content>
+
+        <vf-title level="2">Consells de cerca i fonts recomanades</vf-title>
+        <vf-content>
+            <vf-text>Busqueu, per exemple: <code>cómo detectar discurso de odio adolescentes</code> o <code>hate speech redes sociales</code>.</vf-text>
+            <vf-text>Recordeu els trucs de l'Agència: *"cometes"* per a una frase exacta, *site:* per a buscar dins d'una web (per exemple <code>discurs d'odi site:is4k.es</code>) i el filtre d'eines per *data*.</vf-text>
+            <vf-text>Fonts recomanades:</vf-text>
+            <vf-list>
+            <li>[Nacions Unides: què és el discurs d'odi?](https://www.un.org/es/hate-speech/understanding-hate-speech/what-is-hate-speech)</li>
+            <li>[Recursos pràctics davant el discurs d'odi (Moviéndote, PDF)](https://www.moviendote.org/wp-content/uploads/2022/02/RecursosFrenteDiscursoOdio6_compressed.pdf)</li>
+            <li>[UNESCO: guies sobre odi i desinformació](https://www.unesco.org/) (busqueu «discurso de odio» en el cercador de la web).</li>
+            </vf-list>
+            <vf-callout type="recorda">Per a cada font apunteu en la *fitxa de fonts*: nom, enllaç, qui l'escriu, data, una dada amb paraules vostres i una segona font que la confirme.</vf-callout>
+            <vf-btn classes="btn-short" link="unitats/ordinadors/el-que-publiques-et-defineix/fase-1-investigacio.html#fitxa-de-fonts"><i class="fas fa-clipboard-list" aria-hidden="true"></i> Fitxa de fonts (sessió 3)</vf-btn>
+            <vf-btn classes="btn-short" inverse link="unitats/ordinadors/el-que-publiques-et-defineix/fase-2-preproduccio.html"><i class="fas fa-pen-nib" aria-hidden="true"></i> Següent: del cas al guió</vf-btn>
+        </vf-content>
     </div>
     <div id="footer"></div>
     <script>$('#footer').load('footer.html');</script>
-    </div>
-
 
 </body>
 

@@ -40,8 +40,9 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ús saludable, segur i sostenible dels dispositius digitals</title>
+    <title>Laboratori de dispositius</title>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <link rel="stylesheet" href="unitats/ordinadors/agencia-ciberagents/agencia.css">
 
     <div id="header"></div>
     <script>$('#header').load('header.html');</script>
@@ -65,251 +66,261 @@
     <div id="menu"></div>
     <script>$('#menu').load('menu.html');</script>
     <div id="content">
-        <vf-title level="1">
-            Ús saludable, segur i sostenible dels dispositius digitals
-        </vf-title>
+        <vf-title level="1" subtitle="Nivell 1 · Laboratori de dispositius">Ús saludable, segur i sostenible dels dispositius</vf-title>
+
+        <div class="center">
+            <vf-badge>1r ESO</vf-badge>
+            <vf-badge>Sessions 1 · 2 · 3</vf-badge>
+        </div>
+
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/digitalitzacio-saludable/index.html"><i class="fas fa-map" aria-hidden="true"></i> Mapa de la unitat</vf-btn>
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/agencia-ciberagents/carnet.html?unitat=ds"><i class="fas fa-id-card" aria-hidden="true"></i> El meu carnet d'agent</vf-btn>
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/agencia-ciberagents/personatges.html"><i class="fas fa-users" aria-hidden="true"></i> Qui és qui</vf-btn>
 
         <div id="vf-index" levels="2,3"></div>
 
-        <vf-title level="2">
-            Dispositius digitals i característiques
-        </vf-title>
 
-
+        <!-- ============================================================ S1 -->
+        <vf-title level="2">Sessió 1 · Radiografia del meu dispositiu</vf-title>
         <vf-content>
-            <vf-text>*Què són els dispositius digitals?* </vf-text>
-            <vf-text>Un dispositiu digital és un aparell electrònic que utilitza tecnologia digital per processar
-                informació. Aquests dispositius poden ser utilitzats per a diverses tasques, com navegar per Internet,
-                jugar a jocs, escriure documents, veure vídeos o comunicar-se amb altres persones. Alguns exemples de
-                dispositius digitals són els telèfons mòbils, els ordinadors, les tauletes i les consoles de videojocs.
-                Tots aquests dispositius tenen en comú que funcionen amb dades digitals, com ara números binaris (uns i
-                zeros), i permeten interactuar amb el món digital.</vf-text>
-            <vf-text>També existeixen dins dels dispositius digitals els dispositius *IoT* (Internet of Things o
-                Internet
-                de les Coses) són aparells digitals que estan connectats a Internet i poden intercanviar informació
-                entre si i amb altres sistemes. Aquests dispositius van més enllà dels ordinadors i telèfons mòbils,
-                incloent objectes quotidians com rellotges intel·ligents, termòstats, neveres i fins i tot bombetes. Per
-                exemple:
-            </vf-text>
-            <vf-list>
-                <li>
-                    <vf-text>Els rellotges intel·ligents, per exemple, poden mesurar la teva salut, mostrar
-                        notificacions del teu telèfon
-                        i fins i tot controlar altres dispositius domèstics.</vf-text>
-                </li>
-                <li>
-                    <vf-text>Les neveres intel·ligents poden fer un seguiment
-                        dels aliments, controlar la temperatura i enviar-te avisos al telèfon si alguna cosa no funciona
-                        bé.</vf-text>
-                </li>
-            </vf-list>
+            <vf-mission session="S1" title="Radiografia">Benvinguts a l'Agència. Pau s'ha comprat un mòbil i l'institut té ordinadors nous, però ningú sap què porten dins. Feu-los una radiografia.</vf-mission>
 
-            <vf-text>
-                Aquests dispositius utilitzen tecnologia digital per millorar la nostra vida diària, oferint més
-                comoditat, eficiència i control sobre els nostres entorns.
-            </vf-text>
+            <vf-title level="3">Teoria en 1 minut</vf-title>
+            <vf-concepts>
+                <vf-concept icon="fa-laptop" title="Dispositiu digital">Aparell electrònic que treballa amb dades digitals (uns i zeros): mòbil, ordinador, tauleta, consola…
+                    <vf-details summary="Vull saber-ne més">Tots tenen el mateix esquema: reben dades (teclat, càmera, micròfon), les processen i en trauen un resultat (pantalla, altaveu). I quasi tots es connecten a Internet.</vf-details>
+                </vf-concept>
+                <vf-concept icon="fa-wifi" title="IoT: Internet de les coses">Objectes quotidians connectats a Internet: rellotges intel·ligents, bombetes, termòstats, altaveus…
+                    <vf-details summary="Exemples">Un rellotge que mesura el pols i et mostra les notificacions; una nevera que avisa al mòbil si la porta queda oberta; un altaveu que obeeix la veu.</vf-details>
+                </vf-concept>
+                <vf-concept icon="fa-microchip" title="Processador">El *cervell*: com de ràpid pensa. Es mesura en nuclis i GHz.
+                    <vf-details summary="Vull saber-ne més">Més nuclis = pot fer més coses alhora. Més GHz = cada nucli va més ràpid. Exemple: «vuit nuclis a 2,4 GHz».</vf-details>
+                </vf-concept>
+                <vf-concept icon="fa-memory" title="Memòria RAM">La *taula de treball*: quantes coses pot tindre obertes alhora. Es mesura en GB.
+                    <vf-details summary="Vull saber-ne més">Quan apagues, la RAM s'esborra. Si se n'ompli, el dispositiu va lent perquè ha de tancar i tornar a obrir coses.</vf-details>
+                </vf-concept>
+                <vf-concept icon="fa-hdd" title="Emmagatzematge">L'*armari*: quantes fotos, apps i arxius hi caben. Es mesura en GB o TB.
+                    <vf-details summary="Vull saber-ne més">No s'esborra en apagar. 128 GB són, més o menys, unes 30.000 fotos de mòbil.</vf-details>
+                </vf-concept>
+                <vf-concept icon="fa-window-restore" title="Sistema operatiu">El programa que ho organitza tot: Android, iOS, Windows, LliureX (Linux)…
+                    <vf-details summary="Vull saber-ne més">Cada versió nova porta millores i, sobretot, *actualitzacions de seguretat*. Per això convé actualitzar.</vf-details>
+                </vf-concept>
+            </vf-concepts>
+
+            <vf-title level="3">Repte 1: radiografia de l'ordinador de l'aula</vf-title>
+            <vf-text>Els ordinadors de l'aula funcionen amb *LliureX* (escriptori KDE Plasma). Busca-hi el processador, la RAM, l'emmagatzematge i el sistema operatiu.</vf-text>
+            <vf-steps>
+                <vf-step title="Obri el menú">Fes clic en el menú de LliureX (cantó inferior esquerre).</vf-step>
+                <vf-step title="Centre d'informació">Escriu <code>Centre d'informació</code> i obri'l. També pots anar a <em>Configuració del sistema → Quant a aquest sistema</em>.
+                    <vf-img src="assets/unitats/ordinadors/digitalitzacio-saludable/dig_sal_1_1.png" alt="Menú de LliureX: en escriure «centr» apareix el Centre d'informació"></vf-img>
+                </vf-step>
+                <vf-step title="Apunta les dades">En la primera pantalla (<em>Quant a aquest sistema</em>) hi ha el processador i la memòria (RAM) en <em>Maquinari</em>, i el nom i la versió del sistema operatiu dalt de tot. L'emmagatzematge el trobes en l'apartat de dispositius o discs.
+                    <vf-img src="assets/unitats/ordinadors/digitalitzacio-saludable/dig_sal_1_2.png" alt="Pantalla Quant a aquest sistema, amb el processador i la memòria marcats"></vf-img>
+                </vf-step>
+            </vf-steps>
+            <vf-text>I en un mòbil? *Configuració → Quant al telèfon*.</vf-text>
+
+            <vf-title level="3">Repte 2: el mòbil de Pau</vf-title>
+            <vf-text>Pau ha copiat l'anunci de la botiga, però està ple d'informació que no ens interessa. Troba les *4 dades de la radiografia*.</vf-text>
+            <div class="ag-ad">
+                <p class="ag-ad-title"><i class="fas fa-mobile-alt" aria-hidden="true"></i> Fenix X12 <span class="ag-ad-price">OFERTA</span></p>
+                <vf-hunt title="Troba les 4 dades de la radiografia" done="*Radiografia completa!* Apunta-les en la fitxa.">
+                    <vf-item>Color: blau nit</vf-item>
+                    <vf-item>Pantalla: 6,5 polzades</vf-item>
+                    <vf-item>Càmera: 50 MP + 8 MP</vf-item>
+                    <vf-item ok explain="Processador: el cervell del mòbil.">Processador: vuit nuclis a 2,4 GHz</vf-item>
+                    <vf-item ok explain="RAM: la taula de treball.">Memòria RAM: 6 GB</vf-item>
+                    <vf-item ok explain="Emmagatzematge: l'armari.">Emmagatzematge: 128 GB (ampliable amb targeta)</vf-item>
+                    <vf-item ok explain="Sistema operatiu: el que ho organitza tot.">Sistema: Android 14</vf-item>
+                    <vf-item>Bateria: 5000 mAh</vf-item>
+                    <vf-item>Pes: 190 g</vf-item>
+                    <vf-item>Carregador ràpid de 33 W</vf-item>
+                    <vf-item>Resistència a esquitxades</vf-item>
+                    <vf-item>Garantia: 3 anys</vf-item>
+                </vf-hunt>
+            </div>
+
+            <vf-title level="3">Fitxa de radiografia</vf-title>
+            <vf-text>Copia-la en el quadern o en un document i omple-la.</vf-text>
+            <table class="table table-bordered ag-fitxa">
+                <thead>
+                    <tr><th>Dada</th><th>Ordinador de l'aula</th><th>Mòbil de Pau (Fenix X12)</th><th>Què vol dir</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Processador</td><td></td><td></td><td>El «cervell»: com de ràpid pensa.</td></tr>
+                    <tr><td>Memòria RAM</td><td></td><td></td><td>La «taula de treball».</td></tr>
+                    <tr><td>Emmagatzematge</td><td></td><td></td><td>L'«armari».</td></tr>
+                    <tr><td>Sistema operatiu i versió</td><td></td><td></td><td>El programa que ho organitza tot.</td></tr>
+                </tbody>
+            </table>
+
+            <vf-title level="3">Activitat 1: pòster del dispositiu</vf-title>
+            <vf-callout type="exercici">Amb *Canva* (tria una plantilla d'infografia gratuïta), fes el pòster dels dispositius de casa: (1) llistat; (2) classificació per ús (entreteniment, relacionar-se, jugar, classes, personal…); (3) temps mitjà diari d'ús, amb un *element de gràfic* de Canva; (4) top 3 amb processador, RAM i emmagatzematge; (5) per què són importants per a tu.</vf-callout>
+            <vf-callout type="atencio">*Canva gratuït*: no uses elements, fotos ni plantilles amb la *corona* 👑. Són de pagament i en descarregar el treball eixirien amb marca d'aigua.</vf-callout>
+            <div class="ag-nivells">
+            <div class="ag-nivell ag-nivell-basic"><span class="ag-nivell-tag">Nivell bàsic</span><vf-text>Radiografia amb les captures de dalt; pòster amb llistat, classificació i temps, i top 3 amb el nom i una característica.</vf-text></div>
+            <div class="ag-nivell ag-nivell-estandard"><span class="ag-nivell-tag">Nivell estàndard</span><vf-text>L'enunciat complet.</vf-text></div>
+            <div class="ag-nivell ag-nivell-ampliacio"><span class="ag-nivell-tag">Ampliació</span><vf-text>Compara dos dispositius (quin és millor per a què) i afig un dispositiu IoT.</vf-text></div>
+        </div>
+            <vf-btn classes="btn-short" inverse link="assets/unitats/ordinadors/digitalitzacio-saludable/exemple_act1.png" newtab><i class="fas fa-image" aria-hidden="true"></i> Pòster d'exemple</vf-btn>
+
+            <vf-stamp key="ds-s1" kind="missio" session="S1">Radiografia feta</vf-stamp>
         </vf-content>
 
-        <vf-title level="3">
-            Activitat 1
-        </vf-title>
-
+        <!-- ============================================================ S2 -->
+        <vf-title level="2">Sessió 2 · Guardians de claus</vf-title>
         <vf-content>
-            <vf-text>
-                Crea un diagrama / poster amb la ferramenta *Canva* que incloga el següent:
-            </vf-text>
-            <vf-list>
-                <li>
-                    <vf-text>Llistat de tots els dispositius digitals que utilitzes a casa</vf-text>
-                </li>
-                <li>
-                    <vf-text>Classificació dels dispositius per ús: entreteniment, sociabilitzar, jugar, classes,
-                        personal, etc.</vf-text>
-                </li>
-                <li>
-                    <vf-text>Indica també la quantitat de temps que l'utilitzes per día (mitjana de la
-                        setmana)</vf-text>
-                </li>
-                <li>
-                    <vf-text>Top 3 dispositius indicant informació específica: processador, memòria RAM, etc.</vf-text>
-                </li>
-                <li>
-                    <vf-text>Breu explicació de perquè són importants per a tu els dispositius digitals que has posat al
-                        top 3 i perquè</vf-text>
-                </li>
-            </vf-list>
-            <vf-btn classes="btn-short" link="assets/unitats/ordinadors/digitalitzacio-saludable/exemple_act1.png">
-                Ací pots veure un exemple
-            </vf-btn>
-        </vf-content>
+            <vf-mission session="S2" title="Compte robat">Algú ha entrat al compte de Galaxy Clash de Pau. La seua contrasenya era «pau2013». Creeu la clau més forta de l'Agència… i recordeu-la.</vf-mission>
 
+            <vf-title level="3">Teoria en 1 minut: una bona contrasenya</vf-title>
+            <vf-concepts>
+                <vf-concept icon="fa-ruler-horizontal" title="Llarga" color="verd">Almenys *12 caràcters*. Cada caràcter de més la fa moltíssim més difícil.</vf-concept>
+                <vf-concept icon="fa-random" title="Variada" color="verd">Majúscules, minúscules, números i símbols (#, @, %, .).</vf-concept>
+                <vf-concept icon="fa-user-slash" title="Sense dades teues" color="roig">Res de noms, cognoms, aniversaris, mascotes ni anys. «pau2013» es trenca en un segon!</vf-concept>
+                <vf-concept icon="fa-clone" title="Una per compte" color="groc">Mai la mateixa en dos llocs: si en roben una, la resta segueixen segures.</vf-concept>
+                <vf-concept icon="fa-key" title="Gestor de contrasenyes" color="blau">Un programa que inventa contrasenyes llargues, les guarda xifrades i les escriu per tu. Només has de recordar *una* contrasenya mestra molt forta.</vf-concept>
+            </vf-concepts>
 
-        <vf-title level="2">
-            Obsolescència programada i sostenibilitat tecnològica
-        </vf-title>
-
-        <vf-content>
+            <vf-title level="3">Activitat 3: contrasenyes en mode joc</vf-title>
             <vf-row>
-                <vf-col>
-                    <iframe width="560" height="315" src="https://www.youtube.com/embed/zz-61eHzO1w?si=_xWzzI7StEaFyax9"
-                        title="YouTube video player" frameborder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <vf-col classes="col-md-6 col-12">
+                    <vf-title level="4" centered>Mètode «Mix de paraules»</vf-title>
+                    <vf-steps>
+                        <vf-step title="Dues paraules">Tria dues columnes del [quadre de paraules](assets/unitats/ordinadors/digitalitzacio-saludable/quadre_contrasenyes.png) i una paraula de cada una. Si no arribes a 12 caràcters, afig-ne una altra. <em>tractorvioleta</em></vf-step>
+                        <vf-step title="Vocals per números">L'1 és la I, el 3 la E, el 4 la A, el 0 la O… <em>tr4ct0rv10l3t4</em></vf-step>
+                        <vf-step title="Majúscules">Posa en majúscula la inicial de cada paraula. <em>Tr4ct0rV10l3t4</em></vf-step>
+                        <vf-step title="Dos símbols">Afig dos símbols on vulgues. <em>@Tr4ct0rV10l3t4#</em></vf-step>
+                    </vf-steps>
                 </vf-col>
-                <vf-col>
-                    <vf-text>En aquest vídeo veuràs el que és la obsolescència programada i els efectes que té sobre la
-                        societat i l'ecosistema. És molt breu però entrendràs la importancia que té.</vf-text>
-                    <vf-text>Una vegada l'hagues vist has d'entrar a l'activitat 2 des del botó següent. En aquesta
-                        activitat hauràs de respondre a 10 preguntes però tranquil/a que tindràs un amic que t'ajudarà a
-                        respondre les preguntes.</vf-text>
-                    <vf-btn classes="btn-short"
-                        link="https://partyrock.aws/u/vicentf/lvsGchuZm/Questionari-sobre-l'Obsolescencia-Programada-i-Sostenibilitat-Tecnologica">
-                        Activitat 2
-                    </vf-btn>
-                    <br>
-                    <vf-text>
-                        Quan el qüestionari et diga la qualificació que has obtés, avisa al/la profe!
-                    </vf-text>
+                <vf-col classes="col-md-6 col-12">
+                    <vf-title level="4" centered>Mètode «Frase»</vf-title>
+                    <vf-steps>
+                        <vf-step title="Una frase divertida">Inventa una frase que no diga res de tu. <em>elmeugosesmenjaelsdeures</em></vf-step>
+                        <vf-step title="Vocals per números"><em>3lm3ugos3sm3nja3lsd3ur3s</em></vf-step>
+                        <vf-step title="Majúscules"><em>3lM3uGos3sM3nja3lsD3ur3s</em></vf-step>
+                        <vf-step title="Dos símbols"><em>#3lM3uGos3sM3nja3lsD3ur3s.</em></vf-step>
+                    </vf-steps>
                 </vf-col>
             </vf-row>
-        </vf-content>
+            <vf-callout type="atencio">Els exemples d'ací ja *no valen*: tothom els ha vist. Inventa'n una de nova i *mai* una que uses de veritat.</vf-callout>
+            <vf-text>Comprova-la *en cada pas* amb el verificador de l'Agència. Mira com creix el temps!</vf-text>
+            <vf-passcheck></vf-passcheck>
 
-        <vf-title level="2">
-            Seguretat a Internet
-        </vf-title>
-
-        <vf-content>
-            <vf-text>El més important quan estem a la xarxa és disposar de contrasenyes fortes que no permeten als
-                hackers accedir als nostres comptes. Però, *com cree una contrasenya segura?*</vf-text>
-            <vf-text>Ací tens les característiques que ha de tindre una bona contrasenya:</vf-text>
-            <vf-list>
-                <li>
-                    <vf-text>*Llargada suficient:* Idealment hauria de tenir almenys 12-16 caràcters. Com més llarga
-                        siga, més difícil serà de desxifrar.</vf-text>
-                </li>
-                <li>
-                    <vf-text>*Combinació de caràcters:* Ha de contindre una barreja de lletres majúscules, minúscules,
-                        números i símbols.</vf-text>
-                </li>
-                <li>
-                    <vf-text>*No conté informació personal:* Evitar paraules com el nom, cognoms, data de naixement,
-                        noms de mascotes, o altres dades fàcils d’endevinar.</vf-text>
-                </li>
-                <li>
-                    <vf-text>*Única per a cada compte:* No reutilitzar la mateixa contrasenya per a diferents comptes.
-                        Així, si una es veu compromesa, les altres continuen protegides.</vf-text>
-                </li>
-                <li>
-                    <vf-text>*Difícil d’endevinar:* No ha de seguir patrons fàcils com "1234", "abcd", o "password". Les
-                        frases o combinacions aparentment aleatòries funcionen millor.
-                    </vf-text>
-                </li>
+            <vf-title level="4">Normes de la competició</vf-title>
+            <vf-list ordered>
+                <li>Cada agent inventa una contrasenya nova amb un dels dos mètodes.</li>
+                <li>La comprova amb el verificador i apunta el temps que tardaria un atacant.</li>
+                <li>L'esquadra presenta la millor de cada membre: *només el temps*, mai la contrasenya en veu alta.</li>
+                <li>Al final de la classe, sense mirar, l'escrius de memòria en el comprovador d'ací baix. *Si no la recordes, no puntua.*</li>
+                <li>+3 punts a l'esquadra amb la contrasenya més forta recordada; +1 per cada membre que la recorda.</li>
             </vf-list>
+            <vf-passmemory key="ds-clau"></vf-passmemory>
+            <vf-callout type="recorda">Una contrasenya forta que no recordes acaba apuntada en un paper. Una de forta que recordes és la bona. I per a moltes contrasenyes existeixen els *gestors de contrasenyes*.</vf-callout>
+            <vf-callout type="exercici">Escriu en la tasca *Contrasenya segura* d'Aules la contrasenya final i una frase que explique *per què és forta* i *per què no s'ha de reutilitzar*.</vf-callout>
+            <div class="ag-nivells">
+            <div class="ag-nivell ag-nivell-basic"><span class="ag-nivell-tag">Nivell bàsic</span><vf-text>Un sol mètode, guiat pel professorat, amb el quadre de paraules.</vf-text></div>
+            <div class="ag-nivell ag-nivell-estandard"><span class="ag-nivell-tag">Nivell estàndard</span><vf-text>Els dos mètodes i la justificació.</vf-text></div>
+            <div class="ag-nivell ag-nivell-ampliacio"><span class="ag-nivell-tag">Ampliació</span><vf-text>Explica què fa un gestor de contrasenyes i proposa un truc per recordar una contrasenya sense escriure-la.</vf-text></div>
+        </div>
 
-            <vf-text>Ara, anem a veure dos processos per crear una bona contrasenya.</vf-text>
+            <vf-title level="3">Activitat 2: Repara o tira?</vf-title>
+            <vf-text>Cada esquadra rep un objecte (un mòbil antic, uns auriculars, un ratolí…) i té 5 minuts per a decidir. El portaveu ho explica en 30 segons: *decisió + raó + una paraula clau*.</vf-text>
+            <vf-concepts>
+                <vf-concept icon="fa-tools" title="Repara" color="verd">L'avaria és d'una peça que es pot canviar (bateria, tecla, cable) i la resta funciona.</vf-concept>
+                <vf-concept icon="fa-hand-holding-heart" title="Reutilitza o dona" color="blau">Funciona, però a tu ja no et servix: algú altre el pot usar o li pots donar un altre ús.</vf-concept>
+                <vf-concept icon="fa-recycle" title="Recicla al punt net" color="groc">No té reparació raonable. *Mai* al contenidor de rebuig: té metalls tòxics i materials valuosos.</vf-concept>
+            </vf-concepts>
+            <vf-title level="4">Paraules clau</vf-title>
+            <vf-concepts>
+                <vf-concept icon="fa-hourglass-end" title="Obsolescència programada">Dissenyar un aparell perquè deixe de funcionar o quede antiquat abans d'hora.</vf-concept>
+                <vf-concept icon="fa-tshirt" title="Obsolescència percebuda">L'aparell funciona, però et sembla vell perquè n'ha eixit un de nou.</vf-concept>
+                <vf-concept icon="fa-dumpster" title="Residu electrònic">Aparell elèctric o electrònic que es llança. Contamina si no es recicla bé.</vf-concept>
+                <vf-concept icon="fa-wrench" title="Dret a reparar">La idea que tothom hauria de poder arreglar els seus aparells (peces i manuals accessibles).</vf-concept>
+            </vf-concepts>
+            <vf-callout type="recorda">El mòbil més sostenible és *el que ja tens*.</vf-callout>
 
+            <vf-title level="4">Vídeo: l'obsolescència programada</vf-title>
+            <vf-frame link="https://www.youtube.com/embed/zz-61eHzO1w" frame-title="Vídeo sobre l'obsolescència programada" classes="vf-frame-half"></vf-frame>
+            <vf-text>Activa els subtítols si et van bé. El pots tornar a veure les vegades que vulgues.</vf-text>
+
+            <vf-title level="4">Qüestionari «Repara o tira?»</vf-title>
+            <vf-callout type="exercici">El qüestionari es fa en *Codocente*: el professorat t'indicarà com entrar-hi. La nota de l'activitat és la nota del qüestionari.</vf-callout>
+
+
+            <vf-stamp key="ds-guardia-claus" icon="fa-key" session="S2" condition="Crea una contrasenya forta i la recorda al final de la classe.">Guardià de claus</vf-stamp>
         </vf-content>
 
-        <vf-title level="3" centered>Activitat 3</vf-title>
-
+        <!-- ============================================================ S3 -->
+        <vf-title level="2">Sessió 3 · Dades de veritat</vf-title>
         <vf-content>
-            <vf-row>
-                <vf-col>
-                    <vf-title level="4" centered>Mix de paràules</vf-title>
-                    <vf-text>Segueix els següents passos per triar una contrasenya segura:</vf-text>
-                    <vf-list>
-                        <li>
-                            <vf-text>Tria dos col·lumnes de la següent
-                                [imatge](assets/unitats/ordinadors/digitalitzacio-saludable/quadre_contrasenyes.png) i
-                                selecciona les dos paraules que vulgues. Si no arribes a 12 caràcters, tria una altra
-                                paraula.</vf-text>
-                            <vf-text>Exemple: tractorvioleta (Es desxifraria més ràpid que el que tardaries a
-                                escriure-la)</vf-text>
-                        </li>
-                        <li>
-                            <vf-text>Ara canvia algunes vocals per números: l'1 és la I, el 3 és la E, el 5 és la S...</vf-text>
-                            <vf-text>Exemple: tr4ct0rv10l3t4 (Es desxifraria molt ràpid)</vf-text>
-                        </li>
-                        <li>
-                            <vf-text>Canvia la inicial de les paraules a majúscules</vf-text>
-                            <vf-text>Exemple: Tr4ct0rV10l3t4 (Es tardaria en desxifrar 5 mesos)</vf-text>
-                        </li>
-                        <li>
-                            <vf-text>Afegeix dos símbols a la contrasenya: #, ., @, %...</vf-text>
-                            <vf-text>Exemple: @Tr4ct0rV10l3t4# (Es tardaria en desxifrar 9 segles)</vf-text>
-                        </li>
-                    </vf-list>
-                </vf-col>
-                <vf-col>
-                    <vf-title level="4" centered>Frase</vf-title>
-                    <vf-text>Segueix els següents passos per triar una contrasenya segura:</vf-text>
-                    <vf-list>
-                        <li>
-                            <vf-text>Pensa en una frase divertida.</vf-text> 
-                            <vf-text>Exemple: elmeugosesmenjaelsdeures</vf-text>
-                        </li>
-                        <li>
-                            <vf-text>Ara canvia algunes vocals per números: l'1 és la I, el 3 és la E, el 5 és la S...</vf-text>
-                            <vf-text>Exemple: 3lm3ugos3sm3nja3lsd3ur3s</vf-text>
-                        </li>
-                        <li>
-                            <vf-text>Canvia la inicial de les paraules a majúscules</vf-text>
-                            <vf-text>Exemple: 3lM3uGos3sM3nja3lsD3ur3s </vf-text>
-                        </li>
-                        <li>
-                            <vf-text>Afegeix dos símbols a la contrasenya: #, ., @, %...</vf-text>
-                            <vf-text>Exemple: #3lM3uGos3sM3nja3lsD3ur3s.</vf-text>
-                        </li>
-                    </vf-list>
-                </vf-col>
-            </vf-row>
-            
-            <vf-text>Ara comprova la contrasenya generada en tots els passos per veure quina és més forta</vf-text>
-            <vf-btn classes="btn-short" link="https://password.kaspersky.com/es/">
-                Comprova les contrasenyes
-            </vf-btn>
-            <br>
-            <vf-text>En acabar, escriu les contrasenyes generades en aules, en la tasca *Contrasenya Segura*</vf-text>
+            <vf-mission session="S3" title="Demostreu-ho">La direcció de l'Institut Píxel diu que «els de 1r dormen poc per culpa del mòbil». És veritat en la nostra classe? Demostreu-ho amb dades.</vf-mission>
+
+            <vf-title level="3">Teoria en 1 minut</vf-title>
+            <vf-concepts>
+                <vf-concept icon="fa-poll" title="Dades &gt; opinions">Una opinió («dormim poc») convenç menys que una dada («la mitjana és de 7,2 hores»).</vf-concept>
+                <vf-concept icon="fa-calculator" title="Mitjana">Sumes tots els valors i divideixes pel nombre de valors. El full de càlcul ho fa sol amb una funció.</vf-concept>
+                <vf-concept icon="fa-chart-bar" title="Gràfic">Columnes per a comparar números; sectors per a repartiments (sí / no / no en tinc).</vf-concept>
+                <vf-concept icon="fa-bed" title="Son" color="blau">Als 13 anys es recomana dormir entre 8 i 10 hores. La pantalla abans de dormir retarda el son.</vf-concept>
+                <vf-concept icon="fa-eye" title="Vista i postura" color="blau">Regla 20-20-20 (mira ací baix) i mòbil a l'altura dels ulls, amb l'esquena recta.</vf-concept>
+                <vf-concept icon="fa-globe-europe" title="Planeta" color="verd">Residus electrònics, minerals de mines llunyanes i energia per a fabricar-los i fer-los funcionar.</vf-concept>
+            </vf-concepts>
+
+            <vf-title level="3">Activitat 4: dades de veritat</vf-title>
+            <vf-text>*Per a què?* Per a respondre la pregunta de la direcció amb proves i no amb opinions: quant dorm i quanta pantalla usa *la nostra classe*, i quins efectes té.</vf-text>
+            <vf-steps>
+                <vf-step title="Fitxa anònima (4 min)">En un paperet, <strong>sense nom</strong>, contesta tres preguntes: (1) quantes hores vas dormir anit; (2) quantes hores vas usar ahir pantalles fora de classe (mòbil, consola, tele i ordinador, sumades); (3) si dorms amb el mòbil a l'habitació (sí / no / no en tinc). El professorat els arreplega i els mescla.</vf-step>
+                <vf-step title="Dades i gràfics (14 min)">En esquadra, introduïu les fitxes que us toquen (o les de tota la classe) en l'eina d'ací baix. Calcula les mitjanes i dibuixa els gràfics sols. Descarregueu el que us servisca per a la infografia i escriviu una frase que diga què mostra.
+                    <vf-classdata key="ds-dades"></vf-classdata>
+                </vf-step>
+                <vf-step title="Recerca en esquadra (8 min)">Cada membre tria un tema i busca <strong>2 efectes</strong> i d'on ix la informació.
+                    <vf-details summary="Son">
+                        <vf-list>
+                            <li>[El vamping: passar la nit amb el mòbil (UOC, valencià/català)](https://www.uoc.edu/ca/news/2021/199-vamping-tecnologic-adolescents-mobil)</li>
+                            <li>[Els consells dels pediatres sobre mòbils (3CatInfo)](https://www.3cat.cat/3catinfo/quan-i-com-han-daccedir-els-menors-a-mobils-i-tauletes-els-consells-dels-pediatres/noticia/3270664/)</li>
+                            <li>[Pantalles i son dels adolescents (Casa de la Ciencia, CSIC)](https://www.casadelaciencia.csic.es/es/print/blog/menos-luz-azul-mas-luz-solar-efecto-pantallas-sueno-adolescentes)</li>
+                        </vf-list>
+                    </vf-details>
+                    <vf-details summary="Vista i postura">
+                        <vf-list>
+                            <li>[Estrés visual: què és i com evitar-lo (Consumer)](https://www.consumer.es/salud/estres-visual-que-es-y-como-evitarlo.html)</li>
+                            <li>[Evitar el cansament d'ulls i d'esquena (HealthyChildren)](https://www.healthychildren.org/spanish/tips-tools/ask-the-pediatrician/paginas/avoid-eye-and-back-strain-from-the-computer.aspx)</li>
+                            <li>[Decàleg de bon ús de les pantalles (UPC)](https://www.upc.edu/es/sala-de-prensa/pdf/decaleg_foot_vertical_def_es.pdf)</li>
+                        </vf-list>
+                    </vf-details>
+                    <vf-details summary="Residus electrònics">
+                        <vf-list>
+                            <li>[El viatge del teu aparell vell (Endesa)](https://www.endesa.com/ca/la-cara-e/economia-circular/deixalleries-electrodomestics)</li>
+                            <li>[Maldita basura electrónica (Maldita.es)](https://maldita.es/malditaciencia/20220318/basura-electronica-medio-ambiente-salud/)</li>
+                            <li>[Basura electrónica (Consumer)](https://www.consumer.es/medio-ambiente/basura-electronica.html)</li>
+                        </vf-list>
+                    </vf-details>
+                    <vf-details summary="Minerals i energia">
+                        <vf-list>
+                            <li>[Els minerals que porta el teu mòbil (Back Market, botiga de mòbils reacondicionats)](https://www.backmarket.es/es-es/mine-my-phone/ree/how-minerals-inside-your-phone-are-reshaping-the-world)</li>
+                            <li>[Què és el coltan (Viquipèdia en castellà)](https://es.wikipedia.org/wiki/Colt%C3%A1n)</li>
+                            <li>[Quant consumeix el nostre mòbil (Universitat de Barcelona)](https://www.ub.edu/ossma/en/actualitat-medi-ambient/quant-consumeix-el-nostre-telefon-mobil-eco2-0-8)</li>
+                        </vf-list>
+                    </vf-details>
+                </vf-step>
+                <vf-step title="Infografia (22 min)">En Canva: el gràfic, una frase que l'interprete i els efectes trobats en salut i medi ambient.
+                    <vf-text>Frase model: «La mitjana de son de la nostra classe és de … hores. La recomanació per a la nostra edat és de …».</vf-text>
+                </vf-step>
+            </vf-steps>
+            <vf-callout type="consell">*Regla 20-20-20*: cada *20 minuts* de pantalla, mira durant *20 segons* alguna cosa que estiga a uns *6 metres* (20 peus). Els ulls descansen.</vf-callout>
+            <vf-callout type="atencio">*Canva gratuït*: no uses elements, fotos ni plantilles amb la *corona* 👑. Són de pagament i en descarregar el treball eixirien amb marca d'aigua.</vf-callout>
+            <div class="ag-nivells">
+            <div class="ag-nivell ag-nivell-basic"><span class="ag-nivell-tag">Nivell bàsic</span><vf-text>Introdueix les fitxes amb ajuda, tria un gràfic i completa la frase model; un sol enllaç del teu tema.</vf-text></div>
+            <div class="ag-nivell ag-nivell-estandard"><span class="ag-nivell-tag">Nivell estàndard</span><vf-text>Els quatre passos.</vf-text></div>
+            <div class="ag-nivell ag-nivell-ampliacio"><span class="ag-nivell-tag">Ampliació</span><vf-text>Compara la mitjana de son de la classe amb la recomanació per a la vostra edat i afig 3 mesures que pot prendre la classe (reciclar, allargar la vida útil, reparar).</vf-text></div>
+        </div>
+
+            <vf-stamp key="ds-salvadispositius" icon="fa-recycle" session="S3" condition="Has participat en «Repara o tira?» i en la infografia amb dades.">Salvadispositius</vf-stamp>
+
+            <vf-btn classes="btn-short" link="unitats/ordinadors/digitalitzacio-saludable/2-recerca-informacio.html">Següent nivell: Unitat Caçabulos <i class="fas fa-arrow-right" aria-hidden="true"></i></vf-btn>
         </vf-content>
-
-        <vf-title level="2">
-            Impacte sobre la tecnologia en la salut i el medi ambient
-        </vf-title>
-
-        <vf-content>
-            <vf-text>Per acabar aquesta part de la unitat reflexionarem sobre el que hem vist donant un repas final.</vf-text>
-        </vf-content>
-        
-
-        <vf-title level="3">
-            Activitat 4
-        </vf-title>
-
-        <vf-content>
-            <vf-text>En aquesta activitat anem a debatir sobre l'impacte de la tecnologia en la salut i el medi ambient. Els passos a seguir seran:</vf-text>
-            <vf-list>
-                <li>
-                    <vf-text>Individual (10min): Recerca d'informació i apuntar-ho en un full.</vf-text>
-                </li>
-                <li>
-                    <vf-text>Grups de 5 (15min): Compartir la informació recopilada i formular una informació conjunta. (Recordeu anotar el que heu decidit).</vf-text>
-                </li>
-                <li>
-                    <vf-text>Grups de 10 (15min) i intercalats dels grups anteriors: Compartir la informació recopilada i formular una informació conjunta. (Recordeu anotar el que heu decidit).</vf-text>
-                </li>
-                <li>
-                    <vf-text>Fer una infografia / poster sobre els punts que heu decidit en grup.</vf-text>
-                </li>
-            </vf-list>
-        </vf-content>
-
-      
-
     </div>
     <div id="footer"></div>
     <script>$('#footer').load('footer.html');</script>
-    </div>
-
 
 </body>
 
