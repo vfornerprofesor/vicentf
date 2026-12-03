@@ -499,10 +499,14 @@ function agenciaMarcador(root) {
         rem.type = 'button';
         rem.innerHTML = '<i class="fas fa-minus" aria-hidden="true"></i> Lleva l\'última';
         rem.addEventListener('click', function () {
-            if (st.esquadres.length > 1 && confirm('Segur que vols llevar l\'última esquadra?')) {
-                st.esquadres.pop();
-                save();
-                draw();
+            if (st.esquadres.length > 1) {
+                vfConfirm('Segur que vols llevar l\'última esquadra?').then(function (si) {
+                    if (si) {
+                        st.esquadres.pop();
+                        save();
+                        draw();
+                    }
+                });
             }
         });
         var objL = agenciaEl('label', 'ag-field ag-field-inline');
@@ -522,12 +526,14 @@ function agenciaMarcador(root) {
         reset.type = 'button';
         reset.innerHTML = '<i class="fas fa-trash-alt" aria-hidden="true"></i> Posa a zero';
         reset.addEventListener('click', function () {
-            if (confirm('Segur que vols posar tots els punts a zero?')) {
-                st.esquadres.forEach(function (e) { e.punts = 0; });
-                history = [];
-                save();
-                draw();
-            }
+            vfConfirm('Segur que vols posar tots els punts a zero?').then(function (si) {
+                if (si) {
+                    st.esquadres.forEach(function (e) { e.punts = 0; });
+                    history = [];
+                    save();
+                    draw();
+                }
+            });
         });
         var fs = agenciaEl('button', 'btn btn-primary btn-short');
         fs.type = 'button';

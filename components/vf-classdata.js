@@ -54,10 +54,12 @@ class VFClassdata extends VFElement {
             this.refresh();
         });
         box.querySelector('.vf-cd-clear').addEventListener('click', () => {
-            if (window.confirm('S\'esborraran totes les fitxes. Continuem?')) {
-                this.rows = [];
-                this.refresh();
-            }
+            vfConfirm('S\'esborraran totes les fitxes. Continuem?').then((si) => {
+                if (si) {
+                    this.rows = [];
+                    this.refresh();
+                }
+            });
         });
         this.refresh();
     }

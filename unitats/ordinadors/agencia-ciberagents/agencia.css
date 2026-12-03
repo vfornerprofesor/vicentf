@@ -3256,3 +3256,6 @@ span.gc-name {
   background: var(--white-color);
   box-shadow: var(--elev-1);
 }
+
+/* Pestanyes de sessió dins d'un nivell */
+.ag-sessions { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem; margin: .5rem 0; }

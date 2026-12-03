@@ -90,11 +90,13 @@ class VFPassmemory extends VFElement {
         const reset = this.box.querySelector('.vf-passmemory-reset');
         if (reset) {
             reset.addEventListener('click', () => {
-                if (window.confirm('S\'esborrarà la clau guardada. Continuem?')) {
-                    this.memory = null;
-                    this.write(null);
-                    this.show();
-                }
+                vfConfirm('S\'esborrarà la clau guardada. Continuem?').then((si) => {
+                    if (si) {
+                        this.memory = null;
+                        this.write(null);
+                        this.show();
+                    }
+                });
             });
         }
     }

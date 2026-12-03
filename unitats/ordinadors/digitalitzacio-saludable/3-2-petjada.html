@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <style>
+        /* Pantalla de carrega: evita el flaix de contingut sense estils
+           mentre header.html (que porta tot el CSS/JS propi) encara no ha
+           arribat. Colors en literal, no variables de general.css: eixe
+           fitxer encara no ha carregat en este punt. */
+        #loading {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #6d5fb3;
+            transition: opacity .3s ease;
+        }
+        #loading.vf-loading-hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+        #loading .vf-spinner {
+            width: 48px;
+            height: 48px;
+            border: 5px solid rgba(255, 255, 255, .35);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: vf-spin .8s linear infinite;
+        }
+
+        @keyframes vf-spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+    <base href="../../../">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operació Noa · S8</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <link rel="stylesheet" href="unitats/ordinadors/agencia-ciberagents/agencia.css">
+
+    <div id="header"></div>
+    <script>$('#header').load('header.html');</script>
+
+</head>
+
+<body>
+    <div id="loading">
+        <div class="vf-spinner"></div>
+    </div>
+    <script>
+        // Xarxa de seguretat independent de header.html: si per qualsevol
+        // motiu no arriba a carregar (CDN caiguda, error de xarxa...), no
+        // ens quedem amb l'espera infinita.
+        setTimeout(function () {
+            var l = document.getElementById('loading');
+            if (l) { l.style.display = 'none'; }
+        }, 5000);
+    </script>
+
+    <div id="menu"></div>
+    <script>$('#menu').load('menu.html');</script>
+    <div id="content">
+        <vf-title level="1" subtitle="Nivell 3 · Operació Noa">Protegir i cuidar la identitat digital</vf-title>
+
+        <div class="center">
+            <vf-badge>1r ESO</vf-badge>
+            <vf-badge>Sessió 8</vf-badge>
+        </div>
+
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/digitalitzacio-saludable/index.html"><i class="fas fa-map" aria-hidden="true"></i> Mapa de la unitat</vf-btn>
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/agencia-ciberagents/carnet.html?unitat=ds"><i class="fas fa-id-card" aria-hidden="true"></i> El meu carnet d'agent</vf-btn>
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/agencia-ciberagents/personatges.html"><i class="fas fa-users" aria-hidden="true"></i> Qui és qui</vf-btn>
+
+        <div class="ag-sessions">
+            <vf-btn classes="btn-short" inverse link="unitats/ordinadors/digitalitzacio-saludable/3-identitat-digital.html">S7 · Fort Knox</vf-btn>
+            <vf-btn classes="btn-short" link="unitats/ordinadors/digitalitzacio-saludable/3-2-petjada.html">S8 · Detectius de petjada</vf-btn>
+            <vf-btn classes="btn-short" inverse link="unitats/ordinadors/digitalitzacio-saludable/3-3-privacitat.html">S9 · Escut de privacitat</vf-btn>
+        </div>
+
+        <div id="vf-index" levels="2,3"></div>
+
+
+        <!-- ============================================================ S8 -->
+        <vf-title level="2">Sessió 8 · Detectius de petjada</vf-title>
+        <vf-content>
+            <vf-mission session="S8" title="El cas Noa_Gamer" mute>Noa no sap tot el que Internet diu d'ella. Reconstruïu-ho abans que ho faça un desconegut.</vf-mission>
+
+            <vf-title level="3">Teoria en 1 minut: la petjada digital</vf-title>
+            <vf-concepts>
+                <vf-concept icon="fa-shoe-prints" title="Petjada digital">El rastre de tot el que fas, publiques i diuen de tu en Internet.</vf-concept>
+                <vf-concept icon="fa-hand-pointer" title="Petjada activa" color="blau">El que publiques *tu*, voluntàriament: fotos, comentaris, bio…</vf-concept>
+                <vf-concept icon="fa-satellite-dish" title="Petjada passiva" color="groc">El que queda *sense voler* (ubicació automàtica, metadades) o el que publiquen *altres* de tu (el club, la família).</vf-concept>
+                <vf-concept icon="fa-puzzle-piece" title="Combinar pistes" color="roig">Una pista sola diu poc. Dues o tres juntes poden dir on vius o quan estàs sola.</vf-concept>
+            </vf-concepts>
+
+            <vf-title level="3">Activitat 9: el cas Noa_Gamer</vf-title>
+            <vf-text>Noa és un personatge inventat de 13 anys. No sabem res d'ella excepte el que ha deixat en Internet. Investigueu com si fóreu una persona desconeguda. *No es pot buscar res fora d'aquest dossier.*</vf-text>
+            <vf-concepts>
+                <vf-concept icon="fa-user-tie" title="Cap d'equip">Organitza el temps i que tothom participe.</vf-concept>
+                <vf-concept icon="fa-thumbtack" title="Arxivista">Col·loca les pistes en el tauler (P1-P8).</vf-concept>
+                <vf-concept icon="fa-project-diagram" title="Analista">Connecta les pistes amb fletxes i escriu la dada nova.</vf-concept>
+                <vf-concept icon="fa-bullhorn" title="Portaveu">Explica les conclusions a la classe.</vf-concept>
+            </vf-concepts>
+
+            <vf-title level="3">Dossier de pistes</vf-title>
+            <vf-row>
+                <vf-col classes="col-md-6 col-12">
+                    <vf-post author="Noa_Gamer" handle="@noa_gamer13" avatar="assets/unitats/ordinadors/agencia-ciberagents/noa.svg" network="FotoNova" img="assets/unitats/ordinadors/digitalitzacio-saludable/noa_p1.jpg" label="P1 · Perfil públic" time="compte públic · 1.240 seguidors · 1.100 seguits" location="Ubicació activada en totes les publicacions" photo="Foto de perfil: la cara de Noa">Gamer 🎮 · 13 anys · Vila-sol · Nivell 87 a Galaxy Clash · Si em segueixes, et segueisc!</vf-post>
+                </vf-col>
+                <vf-col classes="col-md-6 col-12">
+                    <vf-post author="Noa_Gamer" handle="@noa_gamer13" avatar="assets/unitats/ordinadors/agencia-ciberagents/noa.svg" network="FotoNova" img="assets/unitats/ordinadors/digitalitzacio-saludable/noa_p2.jpg" label="P2 · Publicació" time="fa 2 setmanes" likes="214" location="Pavelló Municipal de Vila-sol" photo="Selfie davant d'un pavelló. Samarreta: «Institut Píxel · Bàsquet · 1r ESO»">Entrenament dimarts i dijous a les 17:00, ja n'estic farta de córrer 😅</vf-post>
+                </vf-col>
+                <vf-col classes="col-md-6 col-12">
+                    <vf-post author="Noa_Gamer" handle="@noa_gamer13" avatar="assets/unitats/ordinadors/agencia-ciberagents/noa.svg" network="FotoNova" img="assets/unitats/ordinadors/digitalitzacio-saludable/noa_p3.jpg" label="P3 · Publicació" time="fa 1 mes" likes="98" location="Carrer dels Tarongers, Vila-sol" photo="Foto del balcó: es veu la façana, el número 12 del portal i una plaça al fons">Casa dolça casa 🏠</vf-post>
+                </vf-col>
+                <vf-col classes="col-md-6 col-12">
+                    <vf-post author="Noa_Gamer" handle="@noa_gamer13" avatar="assets/unitats/ordinadors/agencia-ciberagents/noa.svg" network="FotoNova" label="P4 · Història (divendres 19:02)" time="història de 24 h">Els meus pares fan un viatge aquest cap de setmana, em quede jo sola jeje 🙈 He preparat partida de dissabte fins a la matinada.</vf-post>
+                </vf-col>
+                <vf-col classes="col-md-6 col-12">
+                    <vf-post author="Fòrum GalaxyHub" handle="4 comentaris de Noa_Gamer13" initials="GH" label="P5 · Fòrum" network="GalaxyHub" comments="Noa_Gamer13: Qui vol afegir-me? Sóc Noa_Gamer13, tinc 13 anys i nivell 87. Passeu-me el vostre WhatsApp i xategem 😄|Noa_Gamer13: Calla, @Drac_Turbo, no tens ni idea. Ets un inútil i un nyicris.|Noa_Gamer13: Ahir em van castigar sense mòbil per haver suspés matemàtiques 😭|Noa_Gamer13: La meua contrasenya és fàcil: el nom del meu gos i l'any. Així no me n'oblide 😂"></vf-post>
+                </vf-col>
+                <vf-col classes="col-md-6 col-12">
+                    <vf-post author="VidaClip" handle="vídeo públic de fa 3 anys" initials="▶" img="assets/unitats/ordinadors/digitalitzacio-saludable/noa_p6.jpg" label="P6 · Vídeo antic" network="VidaClip" photo="Vídeo «El 10é aniversari de Noa!». Al pastís: «Felicitats Noa Ferrer Soler · 14/03/2023». La iaia diu: «Au, Noa, bufa les espelmes!» i algú crida «Bruno!» al gos." comments="Tieta Rosa: Felicitats, Noa Ferrer! Ens veiem demà al pantà de Sitjar, com sempre."></vf-post>
+                </vf-col>
+                <vf-col classes="col-md-6 col-12">
+                    <vf-post author="Cercador" handle="Resultats per a «Noa_Gamer13»" initials="🔍" label="P7 · Cerca de l'àlies" comments="1. Perfil de FotoNova de @noa_gamer13|2. Fils del fòrum GalaxyHub signats Noa_Gamer13|3. Vídeo «El 10é aniversari de Noa!» (VidaClip)|4. Rànquing de Galaxy Clash: «Top jugadors de Vila-sol: #12 Noa_Gamer13»|5. Web del Club Bàsquet Vila-sol: «Plantilla infantil: Noa Ferrer, dorsal 7. Entrenaments dimarts i dijous, 17:00, pavelló municipal.»"></vf-post>
+                </vf-col>
+                <vf-col classes="col-md-6 col-12">
+                    <vf-post author="@noa_gamer" handle="altra xarxa · 25 anys · Mèxic" initials="N" img="assets/unitats/ordinadors/digitalitzacio-saludable/noa_p8.jpg" video="assets/unitats/ordinadors/digitalitzacio-saludable/noa_p8.mp4" label="P8 · Àlies paregut" photo="Vídeos de receptes de cuina">Hoy les enseño mi receta de tacos 🌮</vf-post>
+                </vf-col>
+            </vf-row>
+            <vf-callout type="consell">Compte amb la *P8*: és de la mateixa persona? Abans d'acusar, cal contrastar. Poseu-la en la zona «Descartat» si no ho és, i digueu per què.</vf-callout>
+
+            <vf-title level="3">El tauler de pistes</vf-title>
+            <vf-text>L'esquadra tria <strong>una</strong> de les dues opcions:</vf-text>
+            <vf-concepts>
+                <vf-concept icon="fa-scroll" title="Opció A: en paper">Un full gran (A3). Escriviu cada pista (P1-P8) en un requadre o en un pòsit i uniu-les amb fletxes de retolador.</vf-concept>
+                <vf-concept icon="fa-palette" title="Opció B: en Canva" color="blau">Una *pissarra* (o un pòster) de Canva compartida amb l'esquadra: notes adhesives per a les pistes i línies per a unir-les. Només elements sense corona.</vf-concept>
+            </vf-concepts>
+            <vf-steps>
+                <vf-step title="Col·loca les pistes">L'arxivista posa en el tauler les pistes P1-P8, cada una amb el seu número i dues o tres paraules.</vf-step>
+                <vf-step title="Connecta">L'analista uneix amb fletxes les pistes que, juntes, donen una dada nova, i l'escriu damunt de la fletxa. Exemple: <em>P2 + P7.5 → entrena dimarts i dijous a les 17:00 al pavelló</em>.</vf-step>
+                <vf-step title="Marca el perill">En roig, les dades més perilloses. Un racó «Descartat» per a les pistes que no són de Noa.</vf-step>
+            </vf-steps>
+
+            <vf-title level="3">Informe d'investigació</vf-title>
+            <table class="table table-bordered ag-fitxa">
+                <thead><tr><th>Apartat</th><th>Què heu d'escriure</th><th>Pistes que ho demostren</th></tr></thead>
+                <tbody>
+                    <tr><td>1. Formes d'identitat</td><td>Àlies, avatar i nom real que usa Noa</td><td></td></tr>
+                    <tr><td>2. Petjada activa</td><td>Què ha publicat ella voluntàriament</td><td></td></tr>
+                    <tr><td>2. Petjada passiva</td><td>Què s'ha deixat sense voler o què diuen altres</td><td></td></tr>
+                    <tr><td>3. Dades personals deduïdes</td><td>Nom, edat, centre, rutines, ubicació, contrasenya…</td><td></td></tr>
+                    <tr><td>4. Riscos</td><td>Què podria passar i qui podria aprofitar-ho</td><td></td></tr>
+                    <tr><td>5. Imatge que dona</td><td>Com la veuria un amic, un desconegut i un futur empresari</td><td></td></tr>
+                    <tr><td>Descartat</td><td>Pistes que no són de Noa i per què</td><td></td></tr>
+                </tbody>
+            </table>
+            <vf-btn classes="btn-short" link="assets/unitats/ordinadors/digitalitzacio-saludable/informe_noa.odt" download><i class="fas fa-file-download" aria-hidden="true"></i> Plantilla d'informe (Writer)</vf-btn>
+            <vf-btn classes="btn-short" inverse link="assets/unitats/ordinadors/digitalitzacio-saludable/informe_noa_basic.odt" download><i class="fas fa-file-download" aria-hidden="true"></i> Plantilla amb ajuda (nivell bàsic)</vf-btn>
+            <div class="ag-nivells">
+            <div class="ag-nivell ag-nivell-basic"><span class="ag-nivell-tag">Nivell bàsic</span><vf-text>Tauler amb les pistes ja col·locades (només cal connectar-les) i plantilla d'informe amb ajuda.</vf-text></div>
+            <div class="ag-nivell ag-nivell-estandard"><span class="ag-nivell-tag">Nivell estàndard</span><vf-text>Tauler complet i informe redactat amb els 5 apartats.</vf-text></div>
+            <div class="ag-nivell ag-nivell-ampliacio"><span class="ag-nivell-tag">Ampliació</span><vf-text>Calculeu quanta informació trobaria algú en 10 minuts de cerca i què en podria fer.</vf-text></div>
+        </div>
+
+            <vf-stamp key="ds-rastrejador" icon="fa-shoe-prints" session="S8" condition="L'esquadra lliura l'informe del cas Noa.">Rastrejador de petjades</vf-stamp>
+            <vf-btn classes="btn-short" inverse link="unitats/ordinadors/digitalitzacio-saludable/3-identitat-digital.html"><i class="fas fa-arrow-left" aria-hidden="true"></i> Sessió 7</vf-btn>
+            <vf-btn classes="btn-short" link="unitats/ordinadors/digitalitzacio-saludable/3-3-privacitat.html">Sessió 9: Escut de privacitat <i class="fas fa-arrow-right" aria-hidden="true"></i></vf-btn>
+        </vf-content>
+
+    </div>
+    <div id="footer"></div>
+    <script>$('#footer').load('footer.html');</script>
+
+</body>
+
+</html>

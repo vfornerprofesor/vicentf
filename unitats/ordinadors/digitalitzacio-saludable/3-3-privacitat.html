@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <style>
+        /* Pantalla de carrega: evita el flaix de contingut sense estils
+           mentre header.html (que porta tot el CSS/JS propi) encara no ha
+           arribat. Colors en literal, no variables de general.css: eixe
+           fitxer encara no ha carregat en este punt. */
+        #loading {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #6d5fb3;
+            transition: opacity .3s ease;
+        }
+        #loading.vf-loading-hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+        #loading .vf-spinner {
+            width: 48px;
+            height: 48px;
+            border: 5px solid rgba(255, 255, 255, .35);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: vf-spin .8s linear infinite;
+        }
+
+        @keyframes vf-spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+    <base href="../../../">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operació Noa · S9</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <link rel="stylesheet" href="unitats/ordinadors/agencia-ciberagents/agencia.css">
+
+    <div id="header"></div>
+    <script>$('#header').load('header.html');</script>
+
+</head>
+
+<body>
+    <div id="loading">
+        <div class="vf-spinner"></div>
+    </div>
+    <script>
+        // Xarxa de seguretat independent de header.html: si per qualsevol
+        // motiu no arriba a carregar (CDN caiguda, error de xarxa...), no
+        // ens quedem amb l'espera infinita.
+        setTimeout(function () {
+            var l = document.getElementById('loading');
+            if (l) { l.style.display = 'none'; }
+        }, 5000);
+    </script>
+
+    <div id="menu"></div>
+    <script>$('#menu').load('menu.html');</script>
+    <div id="content">
+        <vf-title level="1" subtitle="Nivell 3 · Operació Noa">Protegir i cuidar la identitat digital</vf-title>
+
+        <div class="center">
+            <vf-badge>1r ESO</vf-badge>
+            <vf-badge>Sessió 9</vf-badge>
+        </div>
+
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/digitalitzacio-saludable/index.html"><i class="fas fa-map" aria-hidden="true"></i> Mapa de la unitat</vf-btn>
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/agencia-ciberagents/carnet.html?unitat=ds"><i class="fas fa-id-card" aria-hidden="true"></i> El meu carnet d'agent</vf-btn>
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/agencia-ciberagents/personatges.html"><i class="fas fa-users" aria-hidden="true"></i> Qui és qui</vf-btn>
+
+        <div class="ag-sessions">
+            <vf-btn classes="btn-short" inverse link="unitats/ordinadors/digitalitzacio-saludable/3-identitat-digital.html">S7 · Fort Knox</vf-btn>
+            <vf-btn classes="btn-short" inverse link="unitats/ordinadors/digitalitzacio-saludable/3-2-petjada.html">S8 · Detectius de petjada</vf-btn>
+            <vf-btn classes="btn-short" link="unitats/ordinadors/digitalitzacio-saludable/3-3-privacitat.html">S9 · Escut de privacitat</vf-btn>
+        </div>
+
+        <div id="vf-index" levels="2,3"></div>
+
+
+        <!-- ============================================================ S9 -->
+        <vf-title level="2">Sessió 9 · Escut de privacitat</vf-title>
+        <vf-content>
+            <vf-mission session="S9" title="Arregleu-me el perfil!" mute>Noa ha llegit el vostre informe i demana ajuda: «Arregleu-me el perfil!». I compte amb les fotos: parlen.</vf-mission>
+
+            <vf-title level="3">Activitat 10: Qüestionari de privacitat en Codocente</vf-title>
+            <vf-text>15 preguntes sobre dades personals, consentiment, petjada i fraus. 20 segons per pregunta.</vf-text>
+            <vf-text>Es fa en <strong>Codocente</strong>: el professorat t'indicarà com entrar-hi.</vf-text>
+
+            <vf-title level="3">Activitat 11, part 1: remodela el perfil de Noa</vf-title>
+            <a class="ag-play" href="unitats/ordinadors/digitalitzacio-saludable/perfil-noa.html">
+                <img src="assets/unitats/ordinadors/agencia-ciberagents/noa.svg" alt="">
+                <span>
+                    <span class="ag-play-title">Obri el perfil de Noa</span>
+                    <span class="ag-play-desc">5 interruptors de privacitat, àlies, bio, avatar i la vista «com et veu un desconegut». Fes captures abans i després.</span>
+                    <span class="ag-play-go"><i class="fas fa-shield-alt" aria-hidden="true"></i> Activa l'escut</span>
+                </span>
+            </a>
+
+            <vf-details summary="Nivell bàsic: llista de verificació del perfil">
+                <vf-list>
+                    <li>☐ 1. Compte privat</li>
+                    <li>☐ 2. Només amics o seguidors aprovats veuen les fotos</li>
+                    <li>☐ 3. Ubicació desactivada</li>
+                    <li>☐ 4. Etiquetatge amb aprovació</li>
+                    <li>☐ 5. Missatges de desconeguts filtrats</li>
+                    <li>☐ 6. Àlies nou, sense nom, edat, lloc ni any</li>
+                    <li>☐ 7. Avatar nou, sense cara, uniforme ni lloc identificable</li>
+                    <li>☐ 8. Captures abans i després</li>
+                </vf-list>
+            </vf-details>
+
+            <vf-title level="3">Activitat 11, part 2: foto neta</vf-title>
+            <vf-steps>
+                <vf-step title="Mira què diu la foto">Obri la foto del Bruno amb el visor i apunta quines dades porta.</vf-step>
+                <vf-step title="Neteja-la">Prem <strong>Neteja la foto</strong>: es crea una còpia sense metadades (en el teu navegador, la foto no es puja enlloc).</vf-step>
+                <vf-step title="Comprova-ho">El visor torna a obrir la còpia: ha de dir «Aquesta foto no porta metadades».</vf-step>
+                <vf-step title="La teua mesura">Escriu en una línia com evitaràs que les teues fotos porten la ubicació.</vf-step>
+            </vf-steps>
+            <vf-exif sample="assets/unitats/ordinadors/digitalitzacio-saludable/bruno_al_parc.jpg" clean></vf-exif>
+            <vf-details summary="Altra manera: una captura de pantalla amb Spectacle (LliureX)">
+                <vf-text>Una captura de pantalla *no* porta les dades de la càmera. Obri la foto, prem la tecla <kbd>Impr Pant</kbd> (o busca *Spectacle* en el menú), retalla la imatge i guarda la captura. Després comprova-la amb el visor.</vf-text>
+            </vf-details>
+            <vf-details summary="Altra manera: les propietats del fitxer (en un ordinador amb Windows, a casa)">
+                <vf-text>Botó dret damunt de la foto → *Propietats* → pestanya *Detalls* → enllaç «Suprimeix les propietats i la informació personal» → «Crea una còpia amb totes les propietats possibles suprimides». Després comprova la còpia amb el visor.</vf-text>
+            </vf-details>
+            <vf-callout type="consell">En el teu mòbil: obri l'app de la <strong>Càmera → Configuració</strong> i desactiva <strong>Guardar la ubicació</strong> (o «Etiquetes d'ubicació»).</vf-callout>
+            <vf-details summary="Nivell bàsic: llista de verificació">
+                <vf-list>
+                    <li>☐ He vist les metadades</li>
+                    <li>☐ He netejat la foto</li>
+                    <li>☐ He comprovat que ja no en té</li>
+                    <li>☐ He escrit la meua mesura</li>
+                </vf-list>
+            </vf-details>
+            <div class="ag-nivells">
+            <div class="ag-nivell ag-nivell-basic"><span class="ag-nivell-tag">Nivell bàsic</span><vf-text>Llista de verificació dels ajustos i dels passos de la foto.</vf-text></div>
+            <div class="ag-nivell ag-nivell-estandard"><span class="ag-nivell-tag">Nivell estàndard</span><vf-text>Els 5 ajustos amb captures i la foto neta comprovada.</vf-text></div>
+            <div class="ag-nivell ag-nivell-ampliacio"><span class="ag-nivell-tag">Ampliació</span><vf-text>Revisa amb la família els ajustos i la ubicació de la càmera del teu mòbil (si en tens).</vf-text></div>
+        </div>
+
+            <vf-title level="3">Comença el repte de desconnexió</vf-title>
+            <vf-text>Durant *5 dies*, cada nit, mira el teu temps de pantalla i apunta'l en el full de registre amb com et sents (de l'1 al 5). Un dia, repte: *2 hores sense pantalles*. Les dades les farem servir en la sessió 12.</vf-text>
+            <vf-concepts>
+                <vf-concept icon="fab fa-android" title="Android"><strong>Configuració → Benestar digital i controls parentals</strong>. Hi veuràs el temps d'avui i dels dies anteriors.</vf-concept>
+                <vf-concept icon="fab fa-apple" title="iPhone"><strong>Configuració → Temps d'ús → Veure tota l'activitat</strong>.</vf-concept>
+                <vf-concept icon="fa-gamepad" title="Consola, tauleta o ordinador">Si no té temps d'ús, apunta tu l'hora d'inici i de final.</vf-concept>
+                <vf-concept icon="fa-tv" title="Sense dispositiu propi">Registra qualsevol pantalla que uses (tele, ordinador de casa).</vf-concept>
+            </vf-concepts>
+            <vf-callout type="recorda">El full és <strong>teu</strong>. El professorat només mira que estiga complet: no jutja quant uses el mòbil.</vf-callout>
+            <vf-btn classes="btn-short" link="unitats/ordinadors/digitalitzacio-saludable/full-registre.html"><i class="fas fa-print" aria-hidden="true"></i> Full de registre (per a imprimir)</vf-btn>
+
+            <vf-stamp key="ds-escut-privacitat" icon="fa-shield-alt" session="S9" condition="Perfil de Noa remodelat i foto neta.">Escut de privacitat</vf-stamp>
+
+            <vf-btn classes="btn-short" link="unitats/ordinadors/digitalitzacio-saludable/4-habits-digitals.html">Següent nivell: Missió Ciberaliats <i class="fas fa-arrow-right" aria-hidden="true"></i></vf-btn>
+            <vf-btn classes="btn-short" inverse link="unitats/ordinadors/digitalitzacio-saludable/3-2-petjada.html"><i class="fas fa-arrow-left" aria-hidden="true"></i> Sessió 8</vf-btn>
+            </vf-content>
+
+    </div>
+    <div id="footer"></div>
+    <script>$('#footer').load('footer.html');</script>
+
+</body>
+
+</html>

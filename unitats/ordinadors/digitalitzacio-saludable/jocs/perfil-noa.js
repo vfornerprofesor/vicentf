@@ -207,7 +207,7 @@
             var posts = [
                 ['🏀', 'Entrenament dimarts i dijous a les 17:00, ja n\'estic farta de córrer 😅', 'Pavelló Municipal de Vila-sol', 'Samarreta «Institut Píxel · Bàsquet · 1r ESO»'],
                 ['🏠', 'Casa dolça casa', 'Carrer dels Tarongers, Vila-sol', 'Es veu el número 12 del portal'],
-                ['🐶', 'Passejant el Bruno #diumenge', 'Parc de la Fonteta', '']
+                ['🐶', 'Passejant el Bruno #diumenge', 'Pantà de Sitjar', '']
             ];
             var g = el('div', 'pn-posts');
             posts.forEach(function (p) {

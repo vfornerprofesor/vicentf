@@ -12,6 +12,7 @@
 // Atributs: author (obligatori), handle, avatar (imatge) o initials (si no
 // hi ha imatge), time, likes, shares, photo (descripció d'una imatge que no
 // existeix: es dibuixa un requadre amb la descripció), img (imatge real),
+// video (vídeo curt sense so, amb img com a caràtula),
 // location (etiqueta de lloc), comments (separats per «|»; «Nom: text» per
 // a posar autor), network (nom de la xarxa simulada, p. ex. FotoNova),
 // label (etiqueta curta a dalt, p. ex. «P2»), styles, classes.
@@ -89,13 +90,42 @@ class VFPost extends VFElement {
             card.appendChild(body);
         }
 
-        if (get('img')) {
+        if (get('video')) {
+            // Vídeo curt en bucle i sempre sense so; «img» fa de caràtula.
+            const v = document.createElement('video');
+            v.muted = true;
+            v.loop = true;
+            v.autoplay = true;
+            v.controls = true;
+            v.setAttribute('muted', '');
+            v.setAttribute('playsinline', '');
+            v.setAttribute('aria-label', get('photo'));
+            v.poster = get('img');
+            v.src = get('video');
+            v.classList.add('vf-post-img');
+            card.appendChild(v);
+        } else if (get('img')) {
             const im = document.createElement('img');
             im.src = get('img');
             im.alt = get('photo') || '';
             im.loading = 'lazy';
             im.classList.add('vf-post-img');
-            card.appendChild(im);
+            // En tocar la foto s'amplia en una finestra emergent.
+            const zoom = document.createElement('button');
+            zoom.type = 'button';
+            zoom.classList.add('vf-post-zoom');
+            zoom.setAttribute('aria-label', 'Amplia la foto');
+            zoom.appendChild(im);
+            zoom.addEventListener('click', () => {
+                const { d, body, button } = vfDialog(get('label') || author);
+                d.classList.add('vf-modal-photo');
+                body.appendChild(im.cloneNode());
+                button('Tanca', '');
+                d.addEventListener('close', () => d.remove());
+                document.body.appendChild(d);
+                d.showModal();
+            });
+            card.appendChild(zoom);
         } else if (get('photo')) {
             const ph = document.createElement('div');
             ph.classList.add('vf-post-photo');

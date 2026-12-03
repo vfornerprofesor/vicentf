@@ -1840,10 +1840,12 @@ class VFClassdata extends VFElement {
             this.refresh();
         });
         box.querySelector('.vf-cd-clear').addEventListener('click', () => {
-            if (window.confirm('S\'esborraran totes les fitxes. Continuem?')) {
-                this.rows = [];
-                this.refresh();
-            }
+            vfConfirm('S\'esborraran totes les fitxes. Continuem?').then((si) => {
+                if (si) {
+                    this.rows = [];
+                    this.refresh();
+                }
+            });
         });
         this.refresh();
     }
@@ -2341,7 +2343,64 @@ class VFDiana extends VFElement {
             list.appendChild(row);
         });
 
-        box.append(svg, list);
+        // Descàrrega en PNG: es dibuixa en un llenç (l'SVG de la pàgina depén
+        // del CSS i en exportar-lo perdria els colors).
+        const png = document.createElement('button');
+        png.type = 'button';
+        png.className = 'btn btn-primary btn-short vf-diana-png';
+        png.innerHTML = '<i class="fas fa-download" aria-hidden="true"></i> Descarrega la diana';
+        png.addEventListener('click', () => {
+            if (values.some((v) => !v)) {
+                vfAlert('Puntua tots els sectors abans de descarregar la diana.');
+                return;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = 700;
+            canvas.height = 620 + axes.length * 34;
+            const c = canvas.getContext('2d');
+            c.fillStyle = '#fff';
+            c.fillRect(0, 0, canvas.width, canvas.height);
+            c.textAlign = 'center';
+            c.fillStyle = '#222';
+            c.font = 'bold 30px sans-serif';
+            c.fillText('La meua diana d\'agent', 350, 45);
+            const k = 2.4;
+            const path = (radius) => {
+                c.beginPath();
+                axes.forEach((a, i) => {
+                    const p = pt(i, radius(i));
+                    c.lineTo(350 + p[0] * k, 320 + p[1] * k);
+                });
+                c.closePath();
+            };
+            c.strokeStyle = '#ccc';
+            c.lineWidth = 2;
+            for (let ring = 1; ring <= max; ring++) {
+                path(() => R * ring / max);
+                c.stroke();
+            }
+            path((i) => R * values[i] / max);
+            c.fillStyle = 'rgba(109, 95, 179, .45)';
+            c.fill();
+            c.strokeStyle = '#6d5fb3';
+            c.lineWidth = 4;
+            c.stroke();
+            c.fillStyle = '#222';
+            c.font = 'bold 24px sans-serif';
+            axes.forEach((a, i) => {
+                const p = pt(i, R + 14);
+                c.fillText(i + 1, 350 + p[0] * k, 328 + p[1] * k);
+            });
+            c.textAlign = 'left';
+            c.font = '22px sans-serif';
+            axes.forEach((a, i) => c.fillText((i + 1) + '. ' + a + ': ' + values[i] + ' de ' + max, 150, 610 + i * 34));
+            const link = document.createElement('a');
+            link.download = 'la-meua-diana.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        });
+
+        box.append(svg, list, png);
         draw();
         processClasses(box, this.getAttribute('classes'));
         processStyles(box, this.getAttribute('styles'));
@@ -3175,6 +3234,101 @@ class VFMission extends VFElement {
 
 customElements.define('vf-mission', VFMission);
 
+;/* ---- components/vf-modal.js ---- */
+// vf-modal: finestres emergents amb <dialog> (en lloc d'alert/confirm/prompt).
+//
+//   <vf-modal title="Exemples de phishing" button="Veure exemples">
+//       <p>contingut HTML</p>
+//   </vf-modal>
+//
+// Des de JavaScript (tornen una promesa):
+//   vfAlert('Text');                      // quan es tanca
+//   vfConfirm('Segur?').then(si => {});   // true / false
+//   vfPrompt('Codi:').then(valor => {});  // text, o null si es cancel·la
+function vfDialog(title) {
+    const d = document.createElement('dialog');
+    d.className = 'vf-modal';
+    const f = document.createElement('form');
+    f.method = 'dialog';
+    const h = document.createElement('p');
+    h.className = 'vf-modal-title';
+    h.textContent = title;
+    const body = document.createElement('div');
+    body.className = 'vf-modal-body';
+    const foot = document.createElement('div');
+    foot.className = 'vf-modal-foot';
+    f.append(h, body, foot);
+    d.appendChild(f);
+    const button = (text, value, inverse) => {
+        const b = document.createElement('button');
+        b.className = 'btn btn-primary btn-short' + (inverse ? ' btn-primary-inverse' : '');
+        b.value = value;
+        b.textContent = text;
+        foot.appendChild(b);
+        return b;
+    };
+    return { d, body, button };
+}
+
+function vfAsk(message, type) {
+    return new Promise((resolve) => {
+        const { d, body, button } = vfDialog(type === 'alert' ? 'Avís' : 'Confirma');
+        const p = document.createElement('p');
+        p.textContent = message;
+        body.appendChild(p);
+        let input = null;
+        if (type === 'prompt') {
+            input = document.createElement('input');
+            input.type = 'password';
+            input.className = 'form-control';
+            input.autocomplete = 'off';
+            input.setAttribute('aria-label', message);
+            body.appendChild(input);
+        }
+        // El primer botó és el que activa la tecla Retorn.
+        button('D\'acord', 'ok');
+        if (type !== 'alert') {
+            button('Cancel·la', '', true);
+        }
+        d.addEventListener('close', () => {
+            const ok = d.returnValue === 'ok';
+            d.remove();
+            resolve(type === 'prompt' ? (ok ? input.value : null) : ok);
+        });
+        document.body.appendChild(d);
+        d.showModal();
+        if (input) {
+            input.focus();
+        }
+    });
+}
+
+window.vfAlert = (message) => vfAsk(message, 'alert');
+window.vfConfirm = (message) => vfAsk(message, 'confirm');
+window.vfPrompt = (message) => vfAsk(message, 'prompt');
+
+class VFModal extends VFElement {
+    static deferRender = true;
+
+    render() {
+        const title = this.getAttribute('title') || '';
+        this.removeAttribute('title');
+        const { d, body, button } = vfDialog(title);
+        while (this.firstChild) {
+            body.appendChild(this.firstChild);
+        }
+        button('Tanca', '');
+        const open = document.createElement('button');
+        open.type = 'button';
+        open.className = 'btn btn-primary btn-short';
+        open.textContent = this.getAttribute('button') || 'Obri';
+        open.addEventListener('click', () => d.showModal());
+        this.append(open, d);
+    }
+}
+
+customElements.define('vf-modal', VFModal);
+
 ;/* ---- components/vf-passcheck.js ---- */
 // vf-passcheck: verificador de contrasenyes «Quant de temps tardaria un
 // atacant a endevinar-la?». Tot es calcula en el navegador: la contrasenya
@@ -3512,11 +3666,13 @@ class VFPassmemory extends VFElement {
         const reset = this.box.querySelector('.vf-passmemory-reset');
         if (reset) {
             reset.addEventListener('click', () => {
-                if (window.confirm('S\'esborrarà la clau guardada. Continuem?')) {
-                    this.memory = null;
-                    this.write(null);
-                    this.show();
-                }
+                vfConfirm('S\'esborrarà la clau guardada. Continuem?').then((si) => {
+                    if (si) {
+                        this.memory = null;
+                        this.write(null);
+                        this.show();
+                    }
+                });
             });
         }
     }
@@ -3650,6 +3806,7 @@ customElements.define('vf-password', VFPassword);
 // Atributs: author (obligatori), handle, avatar (imatge) o initials (si no
 // hi ha imatge), time, likes, shares, photo (descripció d'una imatge que no
 // existeix: es dibuixa un requadre amb la descripció), img (imatge real),
+// video (vídeo curt sense so, amb img com a caràtula),
 // location (etiqueta de lloc), comments (separats per «|»; «Nom: text» per
 // a posar autor), network (nom de la xarxa simulada, p. ex. FotoNova),
 // label (etiqueta curta a dalt, p. ex. «P2»), styles, classes.
@@ -3727,13 +3884,42 @@ class VFPost extends VFElement {
             card.appendChild(body);
         }
 
-        if (get('img')) {
+        if (get('video')) {
+            // Vídeo curt en bucle i sempre sense so; «img» fa de caràtula.
+            const v = document.createElement('video');
+            v.muted = true;
+            v.loop = true;
+            v.autoplay = true;
+            v.controls = true;
+            v.setAttribute('muted', '');
+            v.setAttribute('playsinline', '');
+            v.setAttribute('aria-label', get('photo'));
+            v.poster = get('img');
+            v.src = get('video');
+            v.classList.add('vf-post-img');
+            card.appendChild(v);
+        } else if (get('img')) {
             const im = document.createElement('img');
             im.src = get('img');
             im.alt = get('photo') || '';
             im.loading = 'lazy';
             im.classList.add('vf-post-img');
-            card.appendChild(im);
+            // En tocar la foto s'amplia en una finestra emergent.
+            const zoom = document.createElement('button');
+            zoom.type = 'button';
+            zoom.classList.add('vf-post-zoom');
+            zoom.setAttribute('aria-label', 'Amplia la foto');
+            zoom.appendChild(im);
+            zoom.addEventListener('click', () => {
+                const { d, body, button } = vfDialog(get('label') || author);
+                d.classList.add('vf-modal-photo');
+                body.appendChild(im.cloneNode());
+                button('Tanca', '');
+                d.addEventListener('close', () => d.remove());
+                document.body.appendChild(d);
+                d.showModal();
+            });
+            card.appendChild(zoom);
         } else if (get('photo')) {
             const ph = document.createElement('div');
             ph.classList.add('vf-post-photo');
@@ -4156,7 +4342,7 @@ class VFQuiz extends VFElement {
         qText.classList.add('vf-quiz-question-text');
         qText.innerHTML = q.html;
         qRow.appendChild(qText);
-        const speak = vfSpeakButton(() => {
+        const speak = this.hasAttribute('mute') ? null : vfSpeakButton(() => {
             return qText.textContent + '. ' + q.opts.map((o, i) => 'Opció ' + 'ABCDEFGHIJ'[i] + ': ' + VFQuiz.plain(o.html)).join('. ');
         }, 'Escolta la pregunta');
         if (speak) {
@@ -4482,6 +4668,149 @@ class VFRow extends VFElement {
 }
 
 customElements.define('vf-row', VFRow);
+
+;/* ---- components/vf-screentime.js ---- */
+// vf-screentime: el registre de 5 dies convertit en gràfic. L'alumne escriu
+// les hores de pantalla i com s'ha sentit (1-5), i es descarrega el gràfic
+// en PNG. Les dades només es guarden en el navegador (localStorage).
+//
+//   <vf-screentime key="ds-pantalla"></vf-screentime>
+class VFScreentime extends VFElement {
+
+    render() {
+        const KEY = 'vf-screentime-' + (this.getAttribute('key') || 'x');
+        const DAYS = 5;
+        let data = null;
+        try {
+            data = JSON.parse(localStorage.getItem(KEY));
+        } catch (e) {
+            data = null;
+        }
+        const blank = () => Array.from({ length: DAYS }, () => ({ h: '', m: '' }));
+        if (!Array.isArray(data) || data.length !== DAYS) {
+            data = blank();
+        }
+
+        const box = document.createElement('div');
+        box.className = 'vf-classdata vf-screentime';
+        let rows = '';
+        for (let i = 0; i < DAYS; i++) {
+            rows += '<tr><th scope="row">Dia ' + (i + 1) + '</th>' +
+                '<td><input class="form-control vf-st-h" inputmode="decimal" aria-label="Hores de pantalla del dia ' + (i + 1) + '" placeholder="p. ex. 1,5"></td>' +
+                '<td><select class="form-control vf-st-m" aria-label="Com em vaig sentir el dia ' + (i + 1) + '"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></td></tr>';
+        }
+        box.innerHTML = '<table class="table table-bordered"><thead><tr><th>Dia</th><th>Hores de pantalla</th><th>Com em sent (1-5)</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+            '<p class="vf-st-msg" aria-live="polite"></p><canvas width="900" height="520" role="img"></canvas>' +
+            '<p><button type="button" class="btn btn-primary btn-short vf-st-png"><i class="fas fa-download" aria-hidden="true"></i> Descarrega el gràfic</button> ' +
+            '<button type="button" class="btn btn-primary btn-primary-inverse btn-short vf-st-clear"><i class="fas fa-trash-alt" aria-hidden="true"></i> Esborra les dades</button></p>';
+
+        const hours = box.querySelectorAll('.vf-st-h');
+        const moods = box.querySelectorAll('.vf-st-m');
+        const msg = box.querySelector('.vf-st-msg');
+        const canvas = box.querySelector('canvas');
+        const png = box.querySelector('.vf-st-png');
+        const num = (v) => {
+            const n = Number(String(v).trim().replace(',', '.'));
+            return String(v).trim() !== '' && n >= 0 && n <= 24 ? n : null;
+        };
+        const fmt = (v) => (Math.round(v * 10) / 10).toString().replace('.', ',');
+
+        const draw = () => {
+            const vals = data.map((d) => num(d.h));
+            const ok = vals.filter((v) => v !== null);
+            const bad = data.some((d) => String(d.h).trim() !== '' && num(d.h) === null);
+            const mean = ok.length ? ok.reduce((a, b) => a + b, 0) / ok.length : 0;
+            msg.textContent = bad ? 'Escriu les hores amb un número entre 0 i 24 (1 h 30 min = 1,5).'
+                : ok.length ? 'Mitjana: ' + fmt(mean) + ' hores al dia (' + ok.length + ' dies).' : 'Escriu les teues hores i el gràfic apareixerà.';
+            png.disabled = !ok.length;
+
+            const c = canvas.getContext('2d');
+            c.fillStyle = '#fff';
+            c.fillRect(0, 0, 900, 520);
+            c.textAlign = 'center';
+            c.fillStyle = '#222';
+            c.font = 'bold 28px sans-serif';
+            c.fillText('El meu temps de pantalla', 450, 40);
+            const top = Math.max(1, Math.ceil(Math.max(0, ...ok)));
+            const x0 = 80, y0 = 420, H = 320, W = 780;
+            c.font = '18px sans-serif';
+            const step = Math.max(1, Math.ceil(top / 6));
+            for (let v = 0; v <= top; v += step) {
+                const y = y0 - H * v / top;
+                c.fillStyle = '#ddd';
+                c.fillRect(x0, y, W, 1);
+                c.fillStyle = '#555';
+                c.fillText(v + ' h', x0 - 32, y + 6);
+            }
+            vals.forEach((v, i) => {
+                const cx = x0 + W * (i + 0.5) / DAYS;
+                c.fillStyle = '#222';
+                c.fillText('Dia ' + (i + 1), cx, y0 + 30);
+                c.fillStyle = '#555';
+                c.fillText('Ànim: ' + (data[i].m || '—'), cx, y0 + 58);
+                if (v === null) {
+                    return;
+                }
+                c.fillStyle = '#6d5fb3';
+                c.fillRect(cx - 45, y0 - H * v / top, 90, H * v / top);
+            });
+            if (ok.length) {
+                c.fillStyle = '#c0392b';
+                c.fillRect(x0, y0 - H * mean / top, W, 3);
+                c.fillText('Línia roja: mitjana (' + fmt(mean) + ' h)', 450, 510);
+                // Xifres damunt de cada columna, per davant de la línia.
+                vals.forEach((v, i) => {
+                    if (v === null) {
+                        return;
+                    }
+                    const cx = x0 + W * (i + 0.5) / DAYS, y = y0 - H * v / top;
+                    c.fillStyle = '#fff';
+                    c.fillRect(cx - 36, y - 28, 72, 24);
+                    c.fillStyle = '#222';
+                    c.fillText(fmt(v) + ' h', cx, y - 9);
+                });
+            }
+            canvas.setAttribute('aria-label', 'Gràfic de columnes de les hores de pantalla. ' + msg.textContent);
+        };
+
+        const save = () => {
+            try {
+                localStorage.setItem(KEY, JSON.stringify(data));
+            } catch (e) {
+                // Sense emmagatzematge les dades duren fins que es tanca la pàgina.
+            }
+            draw();
+        };
+        const fill = () => data.forEach((d, i) => {
+            hours[i].value = d.h;
+            moods[i].value = d.m;
+        });
+        hours.forEach((el, i) => el.addEventListener('input', () => { data[i].h = el.value; save(); }));
+        moods.forEach((el, i) => el.addEventListener('change', () => { data[i].m = el.value; save(); }));
+        png.addEventListener('click', () => {
+            const a = document.createElement('a');
+            a.download = 'el-meu-temps-de-pantalla.png';
+            a.href = canvas.toDataURL('image/png');
+            a.click();
+        });
+        box.querySelector('.vf-st-clear').addEventListener('click', () => {
+            vfConfirm('S\'esborraran les teues dades. Continuem?').then((si) => {
+                if (si) {
+                    data = blank();
+                    fill();
+                    save();
+                }
+            });
+        });
+
+        fill();
+        draw();
+        this.innerHTML = '';
+        this.appendChild(box);
+    }
+}
+
+customElements.define('vf-screentime', VFScreentime);
 
 ;/* ---- components/vf-semafor.js ---- */
 // vf-semafor: «Semàfor de fonts» interactiu. Per a una font, l'alumne

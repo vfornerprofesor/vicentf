@@ -244,15 +244,17 @@
         var clr = el('button', 'btn btn-primary btn-primary-inverse btn-short', '<i class="fas fa-trash-alt" aria-hidden="true"></i> Comença de nou');
         clr.type = 'button';
         clr.addEventListener('click', function () {
-            if (confirm('Segur que vols esborrar el canal guardat en aquest navegador?')) {
-                try {
-                    localStorage.removeItem(KEY);
-                } catch (e) {
-                    // res
+            vfConfirm('Segur que vols esborrar el canal guardat en aquest navegador?').then(function (si) {
+                if (si) {
+                    try {
+                        localStorage.removeItem(KEY);
+                    } catch (e) {
+                        // res
+                    }
+                    root.innerHTML = '';
+                    editor(root, load());
                 }
-                root.innerHTML = '';
-                editor(root, load());
-            }
+            });
         });
         tools.append(pr, clr);
         side.appendChild(tools);

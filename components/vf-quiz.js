@@ -119,7 +119,7 @@ class VFQuiz extends VFElement {
         qText.classList.add('vf-quiz-question-text');
         qText.innerHTML = q.html;
         qRow.appendChild(qText);
-        const speak = vfSpeakButton(() => {
+        const speak = this.hasAttribute('mute') ? null : vfSpeakButton(() => {
             return qText.textContent + '. ' + q.opts.map((o, i) => 'Opció ' + 'ABCDEFGHIJ'[i] + ': ' + VFQuiz.plain(o.html)).join('. ');
         }, 'Escolta la pregunta');
         if (speak) {

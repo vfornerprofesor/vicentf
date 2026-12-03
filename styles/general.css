@@ -2542,3 +2542,17 @@ button.btn.ag-pendent {
 .vf-cd-charts { display: flex; flex-wrap: wrap; gap: 1rem; }
 .vf-cd-charts figure { flex: 1; min-width: 260px; max-width: 100%; text-align: center; }
 .vf-cd-charts canvas { width: 100%; height: auto; border-radius: 10px; box-shadow: 0 2px 8px var(--shadow-soft); }
+
+/* vf-modal */
+dialog.vf-modal { border: 0; border-radius: 14px; padding: 1.25rem; width: min(640px, 92vw); max-height: 85vh; text-align: left; font-size: 1rem; color: var(--black-color); background: var(--white-color); box-shadow: 0 10px 40px var(--shadow-soft); }
+dialog.vf-modal::backdrop { background: rgba(20, 15, 40, .6); }
+.vf-modal-title { font-weight: bold; font-size: 1.25rem; color: var(--main-color-dark); }
+.vf-modal-foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem; margin-top: 1rem; }
+.vf-modal-example { border: 2px solid var(--main-color-light); border-radius: 10px; padding: .6rem .8rem; margin-bottom: .6rem; }
+.vf-modal-example p { margin: 0 0 .3rem; }
+
+.vf-post-zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+dialog.vf-modal-photo { width: min(1100px, 95vw); }
+.vf-modal-photo img { display: block; max-width: 100%; max-height: 65vh; margin: 0 auto; }
+
+.vf-screentime canvas { width: 100%; max-width: 700px; height: auto; display: block; margin: 0 auto 1rem; border-radius: 10px; box-shadow: 0 2px 8px var(--shadow-soft); }

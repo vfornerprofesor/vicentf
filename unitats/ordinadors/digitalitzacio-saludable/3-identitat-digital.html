@@ -40,7 +40,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Operació Noa</title>
+    <title>Operació Noa · S7</title>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
     <link rel="stylesheet" href="unitats/ordinadors/agencia-ciberagents/agencia.css">
 
@@ -70,12 +70,18 @@
 
         <div class="center">
             <vf-badge>1r ESO</vf-badge>
-            <vf-badge>Sessions 7 · 8 · 9</vf-badge>
+            <vf-badge>Sessió 7</vf-badge>
         </div>
 
         <vf-btn classes="btn-short" inverse link="unitats/ordinadors/digitalitzacio-saludable/index.html"><i class="fas fa-map" aria-hidden="true"></i> Mapa de la unitat</vf-btn>
         <vf-btn classes="btn-short" inverse link="unitats/ordinadors/agencia-ciberagents/carnet.html?unitat=ds"><i class="fas fa-id-card" aria-hidden="true"></i> El meu carnet d'agent</vf-btn>
         <vf-btn classes="btn-short" inverse link="unitats/ordinadors/agencia-ciberagents/personatges.html"><i class="fas fa-users" aria-hidden="true"></i> Qui és qui</vf-btn>
+
+        <div class="ag-sessions">
+            <vf-btn classes="btn-short" link="unitats/ordinadors/digitalitzacio-saludable/3-identitat-digital.html">S7 · Fort Knox</vf-btn>
+            <vf-btn classes="btn-short" inverse link="unitats/ordinadors/digitalitzacio-saludable/3-2-petjada.html">S8 · Detectius de petjada</vf-btn>
+            <vf-btn classes="btn-short" inverse link="unitats/ordinadors/digitalitzacio-saludable/3-3-privacitat.html">S9 · Escut de privacitat</vf-btn>
+        </div>
 
         <div id="vf-index" levels="2,3"></div>
 
@@ -83,16 +89,20 @@
         <!-- ============================================================ S7 -->
         <vf-title level="2">Sessió 7 · Escape room «Fort Knox digital»</vf-title>
         <vf-content>
-            <vf-mission session="S7" title="Alerta màxima">Alerta: algú intenta entrar en els comptes de Noa_Gamer. Tanqueu les cinc portes del Fort Knox digital en 40 minuts.</vf-mission>
+            <vf-mission session="S7" title="Alerta màxima" mute>Alerta: algú intenta entrar en els comptes de Noa_Gamer. Tanqueu les cinc portes del Fort Knox digital en 40 minuts.</vf-mission>
 
             <vf-title level="3">Teoria en 1 minut</vf-title>
             <vf-concepts>
-                <vf-concept icon="fa-fish" title="Phishing" color="roig">Missatges que es fan passar per algú de confiança per a robar-te contrasenyes o diners. Pressa + enllaç estrany + «escriu la contrasenya» = trampa.</vf-concept>
+                <vf-concept icon="fa-fish" title="Phishing" color="roig">Missatges que es fan passar per algú de confiança per a robar-te contrasenyes o diners. Pressa + enllaç estrany + «escriu la contrasenya» = trampa.
+                    <vf-modal title="Exemples de phishing (inventats)" button="Veure exemples"><div class="vf-modal-example"><p><i class="fas fa-envelope" aria-hidden="true"></i> Correu de «Suport de l'institut» (suport@institut-pixel-claus.example): «El teu compte caduca <strong>hui</strong>. Respon amb la teua contrasenya.»</p><p><strong>Per què és trampa:</strong> pressa, adreça que no és la del centre i demana la contrasenya.</p></div><div class="vf-modal-example"><p><i class="fas fa-sms" aria-hidden="true"></i> SMS: «Correus: no hem pogut entregar el teu paquet. Paga 0,99 € en correus-entrega.example»</p><p><strong>Per què és trampa:</strong> no esperaves cap paquet, demana diners i l'enllaç és estrany.</p></div><div class="vf-modal-example"><p><i class="fas fa-gamepad" aria-hidden="true"></i> Missatge en un joc: «Skins GRATIS! Inicia sessió en galaxy-regals.example abans de 10 minuts.»</p><p><strong>Per què és trampa:</strong> regal massa bo, compte enrere i vol que escrigues usuari i contrasenya fora del joc.</p></div></vf-modal>
+                </vf-concept>
                 <vf-concept icon="fa-id-card" title="Dada personal">Tot el que permet identificar-te o trobar-te: nom complet, telèfon, adreça, ubicació, la teua cara…</vf-concept>
                 <vf-concept icon="fa-tags" title="Metadades">Informació amagada dins d'un fitxer. Una foto pot portar *qui* la va fer, *quan*, *amb quin mòbil* i *on* (coordenades GPS).
                     <vf-details summary="Com és possible?">La càmera del mòbil escriu aquestes dades (EXIF) dins del fitxer JPG. Algunes xarxes les lleven en pujar la foto, però no totes. Si l'envies com a document o per correu, viatja sencera.</vf-details>
                 </vf-concept>
-                <vf-concept icon="fa-user-secret" title="Perfil fals">Compte nou, pocs seguidors, cap amic en comú, foto de banc d'imatges… i et demana dades o secrets.</vf-concept>
+                <vf-concept icon="fa-user-secret" title="Perfil fals">Compte nou, pocs seguidors, cap amic en comú, foto de banc d'imatges… i et demana dades o secrets.
+                    <vf-modal title="Exemples de perfils falsos (inventats)" button="Veure exemples"><div class="vf-modal-example"><p><i class="fas fa-user" aria-hidden="true"></i> <strong>Laura_xula13</strong> · creat ahir · 3 seguidors · 0 amics en comú · «Hola! A quin institut vas?»</p><p><strong>Per què és trampa:</strong> compte nou, ningú el coneix i de seguida vol saber on eres.</p></div><div class="vf-modal-example"><p><i class="fas fa-star" aria-hidden="true"></i> <strong>YouTuber_Oficial_Regals</strong> · «Has guanyat! Envia'm el teu telèfon per a rebre el premi.»</p><p><strong>Per què és trampa:</strong> imita un famós, sense verificació, i demana dades per un premi.</p></div><div class="vf-modal-example"><p><i class="fas fa-user-friends" aria-hidden="true"></i> Un compte amb el nom i la foto d'un amic teu: «És el meu compte nou. Passa'm el codi que t'ha arribat al mòbil.»</p><p><strong>Per què és trampa:</strong> suplantació: comprova-ho amb el teu amic en persona; un codi no es passa mai.</p></div></vf-modal>
+                </vf-concept>
             </vf-concepts>
 
             <a class="ag-play" href="unitats/ordinadors/digitalitzacio-saludable/fort-knox.html">
@@ -125,168 +135,9 @@
             </vf-list>
 
             <vf-stamp key="ds-s7" kind="missio" session="S7">Fort Knox tancat</vf-stamp>
+            <vf-btn classes="btn-short" link="unitats/ordinadors/digitalitzacio-saludable/3-2-petjada.html">Sessió 8: Detectius de petjada <i class="fas fa-arrow-right" aria-hidden="true"></i></vf-btn>
         </vf-content>
 
-        <!-- ============================================================ S8 -->
-        <vf-title level="2">Sessió 8 · Detectius de petjada</vf-title>
-        <vf-content>
-            <vf-mission session="S8" title="El cas Noa_Gamer">Noa no sap tot el que Internet diu d'ella. Reconstruïu-ho abans que ho faça un desconegut.</vf-mission>
-
-            <vf-title level="3">Teoria en 1 minut: la petjada digital</vf-title>
-            <vf-concepts>
-                <vf-concept icon="fa-shoe-prints" title="Petjada digital">El rastre de tot el que fas, publiques i diuen de tu en Internet.</vf-concept>
-                <vf-concept icon="fa-hand-pointer" title="Petjada activa" color="blau">El que publiques *tu*, voluntàriament: fotos, comentaris, bio…</vf-concept>
-                <vf-concept icon="fa-satellite-dish" title="Petjada passiva" color="groc">El que queda *sense voler* (ubicació automàtica, metadades) o el que publiquen *altres* de tu (el club, la família).</vf-concept>
-                <vf-concept icon="fa-puzzle-piece" title="Combinar pistes" color="roig">Una pista sola diu poc. Dues o tres juntes poden dir on vius o quan estàs sola.</vf-concept>
-            </vf-concepts>
-
-            <vf-title level="3">Activitat 9: el cas Noa_Gamer</vf-title>
-            <vf-text>Noa és un personatge inventat de 13 anys. No sabem res d'ella excepte el que ha deixat en Internet. Investigueu com si fóreu una persona desconeguda. *No es pot buscar res fora d'aquest dossier.*</vf-text>
-            <vf-concepts>
-                <vf-concept icon="fa-user-tie" title="Cap d'equip">Organitza el temps i que tothom participe.</vf-concept>
-                <vf-concept icon="fa-thumbtack" title="Arxivista">Penja les pistes en el tauler (P1-P8).</vf-concept>
-                <vf-concept icon="fa-project-diagram" title="Analista">Connecta les pistes amb fletxes i escriu la dada nova.</vf-concept>
-                <vf-concept icon="fa-bullhorn" title="Portaveu">Explica les conclusions a la classe.</vf-concept>
-            </vf-concepts>
-
-            <vf-title level="3">Dossier de pistes</vf-title>
-            <vf-row>
-                <vf-col classes="col-md-6 col-12">
-                    <vf-post author="Noa_Gamer" handle="@noa_gamer13" avatar="assets/unitats/ordinadors/agencia-ciberagents/noa.svg" network="FotoNova" label="P1 · Perfil públic" time="compte públic · 1.240 seguidors · 1.100 seguits" location="Ubicació activada en totes les publicacions" photo="Foto de perfil: la cara de Noa">Gamer 🎮 · 13 anys · Vila-sol · Nivell 87 a Galaxy Clash · Si em segueixes, et segueisc!</vf-post>
-                </vf-col>
-                <vf-col classes="col-md-6 col-12">
-                    <vf-post author="Noa_Gamer" handle="@noa_gamer13" avatar="assets/unitats/ordinadors/agencia-ciberagents/noa.svg" network="FotoNova" label="P2 · Publicació" time="fa 2 setmanes" likes="214" location="Pavelló Municipal de Vila-sol" photo="Selfie davant d'un pavelló. Samarreta: «Institut Píxel · Bàsquet · 1r ESO»">Entrenament dimarts i dijous a les 17:00, ja n'estic farta de córrer 😅</vf-post>
-                </vf-col>
-                <vf-col classes="col-md-6 col-12">
-                    <vf-post author="Noa_Gamer" handle="@noa_gamer13" avatar="assets/unitats/ordinadors/agencia-ciberagents/noa.svg" network="FotoNova" label="P3 · Publicació" time="fa 1 mes" likes="98" location="Carrer dels Tarongers, Vila-sol" photo="Foto del balcó: es veu la façana, el número 12 del portal i una plaça al fons">Casa dolça casa 🏠</vf-post>
-                </vf-col>
-                <vf-col classes="col-md-6 col-12">
-                    <vf-post author="Noa_Gamer" handle="@noa_gamer13" avatar="assets/unitats/ordinadors/agencia-ciberagents/noa.svg" network="FotoNova" label="P4 · Història (divendres 19:02)" time="història de 24 h">Els meus pares fan un viatge aquest cap de setmana, em quede jo sola jeje 🙈 He preparat partida de dissabte fins a la matinada.</vf-post>
-                </vf-col>
-                <vf-col classes="col-md-6 col-12">
-                    <vf-post author="Fòrum GalaxyHub" handle="4 comentaris de Noa_Gamer13" initials="GH" label="P5 · Fòrum" network="GalaxyHub" comments="Noa_Gamer13: Qui vol afegir-me? Sóc Noa_Gamer13, tinc 13 anys i nivell 87. Passeu-me el vostre WhatsApp i xategem 😄|Noa_Gamer13: Calla, @Drac_Turbo, no tens ni idea. Ets un inútil i un nyicris.|Noa_Gamer13: Ahir em van castigar sense mòbil per haver suspés matemàtiques 😭|Noa_Gamer13: La meua contrasenya és fàcil: el nom del meu gos i l'any. Així no me n'oblide 😂"></vf-post>
-                </vf-col>
-                <vf-col classes="col-md-6 col-12">
-                    <vf-post author="VidaClip" handle="vídeo públic de fa 3 anys" initials="▶" label="P6 · Vídeo antic" network="VidaClip" photo="Vídeo «El 10é aniversari de Noa!». Al pastís: «Felicitats Noa Ferrer Soler · 14/03/2023». La iaia diu: «Au, Noa, bufa les espelmes!» i algú crida «Bruno!» al gos." comments="Tieta Rosa: Felicitats, Noa Ferrer! Ens veiem demà al parc de la Fonteta, com sempre."></vf-post>
-                </vf-col>
-                <vf-col classes="col-md-6 col-12">
-                    <vf-post author="Cercador" handle="Resultats per a «Noa_Gamer13»" initials="🔍" label="P7 · Cerca de l'àlies" comments="1. Perfil de FotoNova de @noa_gamer13|2. Fils del fòrum GalaxyHub signats Noa_Gamer13|3. Vídeo «El 10é aniversari de Noa!» (VidaClip)|4. Rànquing de Galaxy Clash: «Top jugadors de Vila-sol: #12 Noa_Gamer13»|5. Web del Club Bàsquet Vila-sol: «Plantilla infantil: Noa Ferrer, dorsal 7. Entrenaments dimarts i dijous, 17:00, pavelló municipal.»"></vf-post>
-                </vf-col>
-                <vf-col classes="col-md-6 col-12">
-                    <vf-post author="@noa_gamer" handle="altra xarxa · 25 anys · Mèxic" initials="N" label="P8 · Àlies paregut" photo="Vídeos de receptes de cuina">Hoy les enseño mi receta de tacos 🌮</vf-post>
-                </vf-col>
-            </vf-row>
-            <vf-callout type="consell">Compte amb la *P8*: és de la mateixa persona? Abans d'acusar, cal contrastar. Poseu-la en la zona «Descartat» si no ho és, i digueu per què.</vf-callout>
-
-            <vf-title level="3">El tauler de pistes (Padlet)</vf-title>
-            <vf-steps>
-                <vf-step title="Penja les pistes">L'arxivista penja cada pista (P1-P8) com una nota en el Padlet de l'esquadra (format Llenç).</vf-step>
-                <vf-step title="Connecta">L'analista uneix amb fletxes les pistes que, juntes, donen una dada nova, i l'escriu en la fletxa. Exemple: <em>P2 + P7.5 → entrena dimarts i dijous a les 17:00 al pavelló</em>.</vf-step>
-                <vf-step title="Marca el perill">Notes roges per a les dades més perilloses. Zona «Descartat» per a les pistes que no són de Noa.</vf-step>
-            </vf-steps>
-            <!-- PENDENT: enllaç a els murs de Padlet de cada esquadra (format Llenç, S8) -->
-        <vf-btn classes="btn-short ag-pendent"><i class="fas fa-link" aria-hidden="true"></i> Padlet de la meua esquadra <small>(enllaç pendent)</small></vf-btn>
-
-            <vf-title level="3">Informe d'investigació</vf-title>
-            <table class="table table-bordered ag-fitxa">
-                <thead><tr><th>Apartat</th><th>Què heu d'escriure</th><th>Pistes que ho demostren</th></tr></thead>
-                <tbody>
-                    <tr><td>1. Formes d'identitat</td><td>Àlies, avatar i nom real que usa Noa</td><td></td></tr>
-                    <tr><td>2. Petjada activa</td><td>Què ha publicat ella voluntàriament</td><td></td></tr>
-                    <tr><td>2. Petjada passiva</td><td>Què s'ha deixat sense voler o què diuen altres</td><td></td></tr>
-                    <tr><td>3. Dades personals deduïdes</td><td>Nom, edat, centre, rutines, ubicació, contrasenya…</td><td></td></tr>
-                    <tr><td>4. Riscos</td><td>Què podria passar i qui podria aprofitar-ho</td><td></td></tr>
-                    <tr><td>5. Imatge que dona</td><td>Com la veuria un amic, un desconegut i un futur empresari</td><td></td></tr>
-                    <tr><td>Descartat</td><td>Pistes que no són de Noa i per què</td><td></td></tr>
-                </tbody>
-            </table>
-            <!-- PENDENT: enllaç a la plantilla d'informe (normal i bàsica, S8) -->
-        <vf-btn classes="btn-short ag-pendent"><i class="fas fa-link" aria-hidden="true"></i> Plantilla d'informe <small>(enllaç pendent)</small></vf-btn>
-            <div class="ag-nivells">
-            <div class="ag-nivell ag-nivell-basic"><span class="ag-nivell-tag">Nivell bàsic</span><vf-text>Tauler amb les pistes ja penjades (només cal connectar-les) i informe amb la taula prefixada.</vf-text></div>
-            <div class="ag-nivell ag-nivell-estandard"><span class="ag-nivell-tag">Nivell estàndard</span><vf-text>Tauler complet i informe redactat amb els 5 apartats.</vf-text></div>
-            <div class="ag-nivell ag-nivell-ampliacio"><span class="ag-nivell-tag">Ampliació</span><vf-text>Calculeu quanta informació trobaria algú en 10 minuts de cerca i què en podria fer.</vf-text></div>
-        </div>
-
-            <vf-stamp key="ds-rastrejador" icon="fa-shoe-prints" session="S8" condition="L'esquadra lliura l'informe del cas Noa.">Rastrejador de petjades</vf-stamp>
-        </vf-content>
-
-        <!-- ============================================================ S9 -->
-        <vf-title level="2">Sessió 9 · Escut de privacitat</vf-title>
-        <vf-content>
-            <vf-mission session="S9" title="Arregleu-me el perfil!">Noa ha llegit el vostre informe i demana ajuda: «Arregleu-me el perfil!». I compte amb les fotos: parlen.</vf-mission>
-
-            <vf-title level="3">Activitat 10: Qüestionari de privacitat en Codocente</vf-title>
-            <vf-text>15 preguntes sobre dades personals, consentiment, petjada i fraus. 20 segons per pregunta.</vf-text>
-            <vf-text>Es fa en <strong>Codocente</strong>: el professorat t'indicarà com entrar-hi.</vf-text>
-
-            <vf-title level="3">Activitat 11, part 1: remodela el perfil de Noa</vf-title>
-            <a class="ag-play" href="unitats/ordinadors/digitalitzacio-saludable/perfil-noa.html">
-                <img src="assets/unitats/ordinadors/agencia-ciberagents/noa.svg" alt="">
-                <span>
-                    <span class="ag-play-title">Obri el perfil de Noa</span>
-                    <span class="ag-play-desc">5 interruptors de privacitat, àlies, bio, avatar i la vista «com et veu un desconegut». Fes captures abans i després.</span>
-                    <span class="ag-play-go"><i class="fas fa-shield-alt" aria-hidden="true"></i> Activa l'escut</span>
-                </span>
-            </a>
-
-            <vf-details summary="Nivell bàsic: llista de verificació del perfil">
-                <vf-list>
-                    <li>☐ 1. Compte privat</li>
-                    <li>☐ 2. Només amics o seguidors aprovats veuen les fotos</li>
-                    <li>☐ 3. Ubicació desactivada</li>
-                    <li>☐ 4. Etiquetatge amb aprovació</li>
-                    <li>☐ 5. Missatges de desconeguts filtrats</li>
-                    <li>☐ 6. Àlies nou, sense nom, edat, lloc ni any</li>
-                    <li>☐ 7. Avatar nou, sense cara, uniforme ni lloc identificable</li>
-                    <li>☐ 8. Captures abans i després</li>
-                </vf-list>
-            </vf-details>
-
-            <vf-title level="3">Activitat 11, part 2: foto neta</vf-title>
-            <vf-steps>
-                <vf-step title="Mira què diu la foto">Obri la foto del Bruno amb el visor i apunta quines dades porta.</vf-step>
-                <vf-step title="Neteja-la">Prem <strong>Neteja la foto</strong>: es crea una còpia sense metadades (en el teu navegador, la foto no es puja enlloc).</vf-step>
-                <vf-step title="Comprova-ho">El visor torna a obrir la còpia: ha de dir «Aquesta foto no porta metadades».</vf-step>
-                <vf-step title="La teua mesura">Escriu en una línia com evitaràs que les teues fotos porten la ubicació.</vf-step>
-            </vf-steps>
-            <vf-exif sample="assets/unitats/ordinadors/digitalitzacio-saludable/bruno_al_parc.jpg" clean></vf-exif>
-            <vf-details summary="Altra manera: una captura de pantalla amb Spectacle (LliureX)">
-                <vf-text>Una captura de pantalla *no* porta les dades de la càmera. Obri la foto, prem la tecla <kbd>Impr Pant</kbd> (o busca *Spectacle* en el menú), retalla la imatge i guarda la captura. Després comprova-la amb el visor.</vf-text>
-            </vf-details>
-            <vf-details summary="Altra manera: les propietats del fitxer (en un ordinador amb Windows, a casa)">
-                <vf-text>Botó dret damunt de la foto → *Propietats* → pestanya *Detalls* → enllaç «Suprimeix les propietats i la informació personal» → «Crea una còpia amb totes les propietats possibles suprimides». Després comprova la còpia amb el visor.</vf-text>
-            </vf-details>
-            <vf-callout type="consell">En el teu mòbil: obri l'app de la <strong>Càmera → Configuració</strong> i desactiva <strong>Guardar la ubicació</strong> (o «Etiquetes d'ubicació»).</vf-callout>
-            <vf-details summary="Nivell bàsic: llista de verificació">
-                <vf-list>
-                    <li>☐ He vist les metadades</li>
-                    <li>☐ He netejat la foto</li>
-                    <li>☐ He comprovat que ja no en té</li>
-                    <li>☐ He escrit la meua mesura</li>
-                </vf-list>
-            </vf-details>
-            <div class="ag-nivells">
-            <div class="ag-nivell ag-nivell-basic"><span class="ag-nivell-tag">Nivell bàsic</span><vf-text>Llista de verificació dels ajustos i dels passos de la foto.</vf-text></div>
-            <div class="ag-nivell ag-nivell-estandard"><span class="ag-nivell-tag">Nivell estàndard</span><vf-text>Els 5 ajustos amb captures i la foto neta comprovada.</vf-text></div>
-            <div class="ag-nivell ag-nivell-ampliacio"><span class="ag-nivell-tag">Ampliació</span><vf-text>Revisa amb la família els ajustos i la ubicació de la càmera del teu mòbil (si en tens).</vf-text></div>
-        </div>
-
-            <vf-title level="3">Comença el repte de desconnexió</vf-title>
-            <vf-text>Durant *5 dies*, cada nit, mira el teu temps de pantalla i apunta'l en el full de registre amb com et sents (de l'1 al 5). Un dia, repte: *2 hores sense pantalles*. Les dades les farem servir en la sessió 12.</vf-text>
-            <vf-concepts>
-                <vf-concept icon="fab fa-android" title="Android"><strong>Configuració → Benestar digital i controls parentals</strong>. Hi veuràs el temps d'avui i dels dies anteriors.</vf-concept>
-                <vf-concept icon="fab fa-apple" title="iPhone"><strong>Configuració → Temps d'ús → Veure tota l'activitat</strong>.</vf-concept>
-                <vf-concept icon="fa-gamepad" title="Consola, tauleta o ordinador">Si no té temps d'ús, apunta tu l'hora d'inici i de final.</vf-concept>
-                <vf-concept icon="fa-tv" title="Sense dispositiu propi">Registra qualsevol pantalla que uses (tele, ordinador de casa).</vf-concept>
-            </vf-concepts>
-            <vf-callout type="recorda">El full és <strong>teu</strong>. El professorat només mira que estiga complet: no jutja quant uses el mòbil.</vf-callout>
-            <vf-btn classes="btn-short" link="unitats/ordinadors/digitalitzacio-saludable/full-registre.html"><i class="fas fa-print" aria-hidden="true"></i> Full de registre (per a imprimir)</vf-btn>
-
-            <vf-stamp key="ds-escut-privacitat" icon="fa-shield-alt" session="S9" condition="Perfil de Noa remodelat i foto neta.">Escut de privacitat</vf-stamp>
-
-            <vf-btn classes="btn-short" link="unitats/ordinadors/digitalitzacio-saludable/4-habits-digitals.html">Següent nivell: Missió Ciberaliats <i class="fas fa-arrow-right" aria-hidden="true"></i></vf-btn>
-        </vf-content>
     </div>
     <div id="footer"></div>
     <script>$('#footer').load('footer.html');</script>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <style>
+        /* Pantalla de carrega: evita el flaix de contingut sense estils
+           mentre header.html (que porta tot el CSS/JS propi) encara no ha
+           arribat. Colors en literal, no variables de general.css: eixe
+           fitxer encara no ha carregat en este punt. */
+        #loading {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #6d5fb3;
+            transition: opacity .3s ease;
+        }
+        #loading.vf-loading-hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+        #loading .vf-spinner {
+            width: 48px;
+            height: 48px;
+            border: 5px solid rgba(255, 255, 255, .35);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: vf-spin .8s linear infinite;
+        }
+
+        @keyframes vf-spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+    <base href="../../../">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratori de dispositius · S2</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <link rel="stylesheet" href="unitats/ordinadors/agencia-ciberagents/agencia.css">
+
+    <div id="header"></div>
+    <script>$('#header').load('header.html');</script>
+
+</head>
+
+<body>
+    <div id="loading">
+        <div class="vf-spinner"></div>
+    </div>
+    <script>
+        // Xarxa de seguretat independent de header.html: si per qualsevol
+        // motiu no arriba a carregar (CDN caiguda, error de xarxa...), no
+        // ens quedem amb l'espera infinita.
+        setTimeout(function () {
+            var l = document.getElementById('loading');
+            if (l) { l.style.display = 'none'; }
+        }, 5000);
+    </script>
+
+    <div id="menu"></div>
+    <script>$('#menu').load('menu.html');</script>
+    <div id="content">
+        <vf-title level="1" subtitle="Nivell 1 · Laboratori de dispositius">Ús saludable, segur i sostenible dels dispositius</vf-title>
+
+        <div class="center">
+            <vf-badge>1r ESO</vf-badge>
+            <vf-badge>Sessió 2</vf-badge>
+        </div>
+
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/digitalitzacio-saludable/index.html"><i class="fas fa-map" aria-hidden="true"></i> Mapa de la unitat</vf-btn>
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/agencia-ciberagents/carnet.html?unitat=ds"><i class="fas fa-id-card" aria-hidden="true"></i> El meu carnet d'agent</vf-btn>
+        <vf-btn classes="btn-short" inverse link="unitats/ordinadors/agencia-ciberagents/personatges.html"><i class="fas fa-users" aria-hidden="true"></i> Qui és qui</vf-btn>
+
+        <div class="ag-sessions">
+            <vf-btn classes="btn-short" inverse link="unitats/ordinadors/digitalitzacio-saludable/1-dispositius-digitals.html">S1 · Radiografia</vf-btn>
+            <vf-btn classes="btn-short" link="unitats/ordinadors/digitalitzacio-saludable/1-2-contrasenyes.html">S2 · Guardians de claus</vf-btn>
+            <vf-btn classes="btn-short" inverse link="unitats/ordinadors/digitalitzacio-saludable/1-3-dades-classe.html">S3 · Dades de veritat</vf-btn>
+        </div>
+
+        <div id="vf-index" levels="2,3"></div>
+
+
+        <!-- ============================================================ S2 -->
+        <vf-title level="2">Sessió 2 · Guardians de claus</vf-title>
+        <vf-content>
+            <vf-mission session="S2" title="Compte robat" mute>Algú ha entrat al compte de Galaxy Clash de Pau. La seua contrasenya era «pau2013». Creeu la clau més forta de l'Agència… i recordeu-la.</vf-mission>
+
+            <vf-title level="3">Teoria en 1 minut: una bona contrasenya</vf-title>
+            <vf-concepts>
+                <vf-concept icon="fa-ruler-horizontal" title="Llarga" color="verd">Almenys *12 caràcters*. Cada caràcter de més la fa moltíssim més difícil.</vf-concept>
+                <vf-concept icon="fa-random" title="Variada" color="verd">Majúscules, minúscules, números i símbols (#, @, %, .).</vf-concept>
+                <vf-concept icon="fa-user-slash" title="Sense dades teues" color="roig">Res de noms, cognoms, aniversaris, mascotes ni anys. «pau2013» es trenca en un segon!</vf-concept>
+                <vf-concept icon="fa-clone" title="Una per compte" color="groc">Mai la mateixa en dos llocs: si en roben una, la resta segueixen segures.</vf-concept>
+                <vf-concept icon="fa-key" title="Gestor de contrasenyes" color="blau">Un programa que inventa contrasenyes llargues, les guarda xifrades i les escriu per tu. Només has de recordar *una* contrasenya mestra molt forta.</vf-concept>
+            </vf-concepts>
+
+            <vf-title level="3">Activitat 3: contrasenyes en mode joc</vf-title>
+            <vf-row>
+                <vf-col classes="col-md-6 col-12">
+                    <vf-title level="4" centered>Mètode «Mix de paraules»</vf-title>
+                    <vf-steps>
+                        <vf-step title="Dues paraules">Tria dues columnes del [quadre de paraules](assets/unitats/ordinadors/digitalitzacio-saludable/quadre_contrasenyes.png) i una paraula de cada una. Si no arribes a 12 caràcters, afig-ne una altra. <em>tractorvioleta</em></vf-step>
+                        <vf-step title="Vocals per números">L'1 és la I, el 3 la E, el 4 la A, el 0 la O… <em>tr4ct0rv10l3t4</em></vf-step>
+                        <vf-step title="Majúscules">Posa en majúscula la inicial de cada paraula. <em>Tr4ct0rV10l3t4</em></vf-step>
+                        <vf-step title="Dos símbols">Afig dos símbols on vulgues. <em>@Tr4ct0rV10l3t4#</em></vf-step>
+                    </vf-steps>
+                </vf-col>
+                <vf-col classes="col-md-6 col-12">
+                    <vf-title level="4" centered>Mètode «Frase»</vf-title>
+                    <vf-steps>
+                        <vf-step title="Una frase divertida">Inventa una frase que no diga res de tu. <em>elmeugosesmenjaelsdeures</em></vf-step>
+                        <vf-step title="Vocals per números"><em>3lm3ugos3sm3nja3lsd3ur3s</em></vf-step>
+                        <vf-step title="Majúscules"><em>3lM3uGos3sM3nja3lsD3ur3s</em></vf-step>
+                        <vf-step title="Dos símbols"><em>#3lM3uGos3sM3nja3lsD3ur3s.</em></vf-step>
+                    </vf-steps>
+                </vf-col>
+            </vf-row>
+            <vf-callout type="atencio">Els exemples d'ací ja *no valen*: tothom els ha vist. Inventa'n una de nova i *mai* una que uses de veritat.</vf-callout>
+            <vf-text>Comprova-la *en cada pas* amb el verificador de l'Agència. Mira com creix el temps!</vf-text>
+            <vf-passcheck></vf-passcheck>
+
+            <vf-title level="4">Normes de la competició</vf-title>
+            <vf-list ordered>
+                <li>Cada agent inventa una contrasenya nova amb un dels dos mètodes.</li>
+                <li>La comprova amb el verificador i apunta el temps que tardaria un atacant.</li>
+                <li>L'esquadra presenta la millor de cada membre: *només el temps*, mai la contrasenya en veu alta.</li>
+                <li>Al final de la classe, sense mirar, l'escrius de memòria en el comprovador d'ací baix. *Si no la recordes, no puntua.*</li>
+                <li>+3 punts a l'esquadra amb la contrasenya més forta recordada; +1 per cada membre que la recorda.</li>
+            </vf-list>
+            <vf-passmemory key="ds-clau"></vf-passmemory>
+            <vf-callout type="recorda">Una contrasenya forta que no recordes acaba apuntada en un paper. Una de forta que recordes és la bona. I per a moltes contrasenyes existeixen els *gestors de contrasenyes*.</vf-callout>
+            <vf-callout type="exercici">Escriu en la tasca *Contrasenya segura* d'Aules la contrasenya final i una frase que explique *per què és forta* i *per què no s'ha de reutilitzar*.</vf-callout>
+            <div class="ag-nivells">
+            <div class="ag-nivell ag-nivell-basic"><span class="ag-nivell-tag">Nivell bàsic</span><vf-text>Un sol mètode, guiat pel professorat, amb el quadre de paraules.</vf-text></div>
+            <div class="ag-nivell ag-nivell-estandard"><span class="ag-nivell-tag">Nivell estàndard</span><vf-text>Els dos mètodes i la justificació.</vf-text></div>
+            <div class="ag-nivell ag-nivell-ampliacio"><span class="ag-nivell-tag">Ampliació</span><vf-text>Explica què fa un gestor de contrasenyes i proposa un truc per recordar una contrasenya sense escriure-la.</vf-text></div>
+        </div>
+
+            <vf-title level="3">Activitat 2: Repara o tira?</vf-title>
+            <vf-text>Cada esquadra rep un objecte (un mòbil antic, uns auriculars, un ratolí…) i té 5 minuts per a decidir. El portaveu ho explica en 30 segons: *decisió + raó + una paraula clau*.</vf-text>
+            <vf-concepts>
+                <vf-concept icon="fa-tools" title="Repara" color="verd">L'avaria és d'una peça que es pot canviar (bateria, tecla, cable) i la resta funciona.</vf-concept>
+                <vf-concept icon="fa-hand-holding-heart" title="Reutilitza o dona" color="blau">Funciona, però a tu ja no et servix: algú altre el pot usar o li pots donar un altre ús.</vf-concept>
+                <vf-concept icon="fa-recycle" title="Recicla al punt net" color="groc">No té reparació raonable. *Mai* al contenidor de rebuig: té metalls tòxics i materials valuosos.</vf-concept>
+            </vf-concepts>
+            <vf-title level="4">Paraules clau</vf-title>
+            <vf-concepts>
+                <vf-concept icon="fa-hourglass-end" title="Obsolescència programada">Dissenyar un aparell perquè deixe de funcionar o quede antiquat abans d'hora.</vf-concept>
+                <vf-concept icon="fa-tshirt" title="Obsolescència percebuda">L'aparell funciona, però et sembla vell perquè n'ha eixit un de nou.</vf-concept>
+                <vf-concept icon="fa-dumpster" title="Residu electrònic">Aparell elèctric o electrònic que es llança. Contamina si no es recicla bé.</vf-concept>
+                <vf-concept icon="fa-wrench" title="Dret a reparar">La idea que tothom hauria de poder arreglar els seus aparells (peces i manuals accessibles).</vf-concept>
+            </vf-concepts>
+            <vf-callout type="recorda">El mòbil més sostenible és *el que ja tens*.</vf-callout>
+
+            <vf-title level="4">Vídeo: l'obsolescència programada</vf-title>
+            <vf-frame link="https://www.youtube.com/embed/zz-61eHzO1w" frame-title="Vídeo sobre l'obsolescència programada" classes="vf-frame-half"></vf-frame>
+            <vf-text>Activa els subtítols si et van bé. El pots tornar a veure les vegades que vulgues.</vf-text>
+
+            <vf-title level="4">Qüestionari «Repara o tira?»</vf-title>
+            <vf-callout type="exercici">El qüestionari es fa en *Codocente*: el professorat t'indicarà com entrar-hi. La nota de l'activitat és la nota del qüestionari.</vf-callout>
+
+
+            <vf-stamp key="ds-guardia-claus" icon="fa-key" session="S2" condition="Crea una contrasenya forta i la recorda al final de la classe.">Guardià de claus</vf-stamp>
+            <vf-btn classes="btn-short" inverse link="unitats/ordinadors/digitalitzacio-saludable/1-dispositius-digitals.html"><i class="fas fa-arrow-left" aria-hidden="true"></i> Sessió 1</vf-btn>
+            <vf-btn classes="btn-short" link="unitats/ordinadors/digitalitzacio-saludable/1-3-dades-classe.html">Sessió 3: Dades de veritat <i class="fas fa-arrow-right" aria-hidden="true"></i></vf-btn>
+        </vf-content>
+
+    </div>
+    <div id="footer"></div>
+    <script>$('#footer').load('footer.html');</script>
+
+</body>
+
+</html>

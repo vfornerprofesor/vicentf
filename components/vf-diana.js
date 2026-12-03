@@ -96,7 +96,64 @@ class VFDiana extends VFElement {
             list.appendChild(row);
         });
 
-        box.append(svg, list);
+        // Descàrrega en PNG: es dibuixa en un llenç (l'SVG de la pàgina depén
+        // del CSS i en exportar-lo perdria els colors).
+        const png = document.createElement('button');
+        png.type = 'button';
+        png.className = 'btn btn-primary btn-short vf-diana-png';
+        png.innerHTML = '<i class="fas fa-download" aria-hidden="true"></i> Descarrega la diana';
+        png.addEventListener('click', () => {
+            if (values.some((v) => !v)) {
+                vfAlert('Puntua tots els sectors abans de descarregar la diana.');
+                return;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = 700;
+            canvas.height = 620 + axes.length * 34;
+            const c = canvas.getContext('2d');
+            c.fillStyle = '#fff';
+            c.fillRect(0, 0, canvas.width, canvas.height);
+            c.textAlign = 'center';
+            c.fillStyle = '#222';
+            c.font = 'bold 30px sans-serif';
+            c.fillText('La meua diana d\'agent', 350, 45);
+            const k = 2.4;
+            const path = (radius) => {
+                c.beginPath();
+                axes.forEach((a, i) => {
+                    const p = pt(i, radius(i));
+                    c.lineTo(350 + p[0] * k, 320 + p[1] * k);
+                });
+                c.closePath();
+            };
+            c.strokeStyle = '#ccc';
+            c.lineWidth = 2;
+            for (let ring = 1; ring <= max; ring++) {
+                path(() => R * ring / max);
+                c.stroke();
+            }
+            path((i) => R * values[i] / max);
+            c.fillStyle = 'rgba(109, 95, 179, .45)';
+            c.fill();
+            c.strokeStyle = '#6d5fb3';
+            c.lineWidth = 4;
+            c.stroke();
+            c.fillStyle = '#222';
+            c.font = 'bold 24px sans-serif';
+            axes.forEach((a, i) => {
+                const p = pt(i, R + 14);
+                c.fillText(i + 1, 350 + p[0] * k, 328 + p[1] * k);
+            });
+            c.textAlign = 'left';
+            c.font = '22px sans-serif';
+            axes.forEach((a, i) => c.fillText((i + 1) + '. ' + a + ': ' + values[i] + ' de ' + max, 150, 610 + i * 34));
+            const link = document.createElement('a');
+            link.download = 'la-meua-diana.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        });
+
+        box.append(svg, list, png);
         draw();
         processClasses(box, this.getAttribute('classes'));
         processStyles(box, this.getAttribute('styles'));

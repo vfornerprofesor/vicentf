@@ -13,7 +13,7 @@
     var KEY = 'vf-fortknox-ds';
     var DURADA = 40 * 60;
     // hash() dels 5 codis i del codi del professorat per a pistes extra
-    var H = [48722, 51606, 1516198, 65603, 63046625];
+    var H = [48722, 51606, 976336221, 65603, 63046625];
     var H_PROFE = 76143206;
 
     function hash(s) {
@@ -60,7 +60,8 @@
             build: function (box) {
                 var dades = ['Malnom de joc', 'Avatar de dibuix', 'Videojoc preferit', 'Grup de música preferit', 'Nom de pila', 'Foto de la teua cara', 'Dia i mes del teu aniversari', 'Número de telèfon', 'Ubicació en directe', 'Foto amb la samarreta del centre', 'Adreça de casa', 'Contrasenya'];
                 var g = el('div', 'fk-sort');
-                dades.forEach(function (d) {
+                // Ordre barrejat (fix) perquè els colors no isquen agrupats.
+                [8, 0, 4, 11, 2, 6, 9, 1, 5, 3, 10, 7].map(function (n) { return dades[n]; }).forEach(function (d) {
                     var row = el('div', 'fk-sort-row');
                     row.appendChild(el('span', 'fk-sort-name', esc(d)));
                     var opts = el('span', 'fk-sort-opts');
@@ -81,12 +82,12 @@
         {
             nom: 'La foto que parla', icon: 'fa-camera-retro',
             intro: 'Noa va publicar aquesta foto amb el text «Passejant el Bruno 🐶 #diumenge». Només això. Però la foto diu molt més. Descarregueu-la, obriu-la amb el visor de metadades i esbrineu: <strong>qui</strong> la va fer, <strong>quin dia i a quina hora</strong>, <strong>amb quin mòbil</strong> i <strong>on</strong> (obriu el mapa).',
-            codi: 'El codi és <strong>l\'hora en què es va fer la foto, sense els dos punts</strong> (4 xifres).',
-            pistes: ['Obriu la foto amb el visor de la pàgina o mireu-ne les propietats.', 'Busqueu el camp de la data: el codi són l\'hora i els minuts junts.'],
+            codi: 'El codi és <strong>l\'hora en què es va fer la foto, sense els dos punts</strong> (4 xifres), seguida del <strong>nom del pantà</strong> on va passejar, tot junt.',
+            pistes: ['Obriu la foto amb el visor de la pàgina o mireu-ne les propietats.', 'Busqueu el camp de la data: escriviu l\'hora i els minuts junts i, darrere, el nom que ix en el mapa.'],
             build: function (box) {
                 var post = el('div', 'fk-noa-post');
                 post.innerHTML = '<div class="fk-noa-head"><img src="assets/unitats/ordinadors/agencia-ciberagents/noa.svg" alt=""> <strong>@noa_gamer13</strong></div>' +
-                    '<img class="fk-noa-img" src="assets/unitats/ordinadors/digitalitzacio-saludable/bruno_al_parc.jpg" alt="Dibuix d\'un gos marró amb collar roig en un parc al costat d\'un pantà">' +
+                    '<img class="fk-noa-img" src="assets/unitats/ordinadors/digitalitzacio-saludable/bruno_al_parc.jpg" alt="Un gos marró amb collar roig passejant amb corretja per la vora d\'un pantà">' +
                     '<p>Passejant el Bruno 🐶 #diumenge</p>';
                 box.appendChild(post);
                 var v = document.createElement('vf-exif');
@@ -265,19 +266,23 @@
         var extra = el('button', 'btn btn-primary btn-primary-inverse btn-short', '<i class="fas fa-chalkboard-teacher" aria-hidden="true"></i> Pistes extra (professorat)');
         extra.type = 'button';
         extra.addEventListener('click', function () {
-            var c = prompt('Codi del professorat:');
-            if (c && hash(c.trim().toUpperCase()) === H_PROFE) {
-                st.pistes += 2;
-                save();
-                paintTop();
-            } else if (c) {
-                alert('Codi incorrecte.');
-            }
+            vfPrompt('Codi del professorat:').then(function (c) {
+                if (c && hash(c.trim().toUpperCase()) === H_PROFE) {
+                    st.pistes += 2;
+                    save();
+                    paintTop();
+                } else if (c) {
+                    vfAlert('Codi incorrecte.');
+                }
+            });
         });
         var rst = el('button', 'btn btn-primary btn-primary-inverse btn-short', '<i class="fas fa-trash-alt" aria-hidden="true"></i> Reinicia la partida');
         rst.type = 'button';
         rst.addEventListener('click', function () {
-            if (confirm('Segur que voleu començar de zero? Es perd el progrés.')) {
+            vfConfirm('Segur que voleu començar de zero? Es perd el progrés.').then(function (si) {
+                if (!si) {
+                    return;
+                }
                 try {
                     localStorage.removeItem(KEY);
                 } catch (e) {
@@ -286,7 +291,7 @@
                 clearInterval(tick);
                 load();
                 intro();
-            }
+            });
         });
         foot.appendChild(extra);
         foot.appendChild(rst);
@@ -375,11 +380,11 @@
         pb.addEventListener('click', function () {
             var v = st.vistes[i] || 0;
             if (v >= p.pistes.length) {
-                alert('Ja heu vist totes les pistes d\'aquesta porta.');
+                vfAlert('Ja heu vist totes les pistes d\'aquesta porta.');
                 return;
             }
             if (st.pistes <= 0) {
-                alert('No us queden pistes. Demaneu-ne al professorat si feu la versió bàsica.');
+                vfAlert('No us queden pistes. Demaneu-ne al professorat si feu la versió bàsica.');
                 return;
             }
             st.pistes--;

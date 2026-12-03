@@ -281,17 +281,6 @@
         li.appendChild(body);
 
         var tools = el('div', 'gc-msgtools');
-        if ('speechSynthesis' in window) {
-            var sp = el('button', 'vf-icon-btn gc-speak', '<i class="fas fa-volume-up" aria-hidden="true"></i>');
-            sp.type = 'button';
-            sp.setAttribute('aria-label', 'Escolta el missatge');
-            sp.addEventListener('click', function () {
-                if (typeof vfSpeak === 'function') {
-                    vfSpeak(m.u.replace(/[_[\]]/g, ' ') + ' diu: ' + txt.textContent);
-                }
-            });
-            tools.appendChild(sp);
-        }
         var flag = el('button', 'gc-flag', '<i class="far fa-flag" aria-hidden="true"></i> Trampa!');
         flag.type = 'button';
         flag.setAttribute('aria-pressed', 'false');
@@ -368,8 +357,10 @@
         var r = anchor.getBoundingClientRect();
         var rr = root.getBoundingClientRect();
         menu.style.left = Math.min(r.left - rr.left, rr.width - 210) + 'px';
-        menu.style.top = (r.bottom - rr.top + 4) + 'px';
-        menu.querySelector('button').focus();
+        var h = menu.offsetHeight;
+        var avall = r.bottom + 4 + h <= Math.min(window.innerHeight, rr.bottom);
+        menu.style.top = (avall ? r.bottom - rr.top + 4 : r.top - rr.top - h - 4) + 'px';
+        menu.querySelector('button').focus({ preventScroll: true });
         setTimeout(function () {
             document.addEventListener('click', function off(e) {
                 if (!menu.contains(e.target)) {

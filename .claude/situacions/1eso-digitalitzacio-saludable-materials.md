@@ -4,7 +4,7 @@ Materials per a convertir en fitxes i documents. Tots els personatges, usuaris, 
 
 Tot el que porta l'etiqueta **Solució (professorat)** no ha de veure'l l'alumnat. Tots els jocs, fitxes i pàgines es fan en valencià.
 
-Índex: Univers Institut Píxel · Agència de Ciberagents · A1 (radiografia) · A2 (Repara o tira? i qüestionari) · A3 (contrasenyes en mode joc) · A4 (enquesta i full de càlcul) · A5 (semàfor, trucs de cerca i afirmacions) · A6 (La fàbrica de bulos, qüestionari en Codocente i Píxel Notícies) · A7 (story i Padlet) · A8 (escape room amb «La foto que parla») · A9 (dossier Noa_Gamer i tauler) · A10 (Qüestionari de privacitat en Codocente) · A11 (perfil i foto neta) · A12 (xat simulat de Galaxy Clash) · A13 (joc de rol, línia de decisió i bitlleta) · A14 (registre i full de càlcul).
+Índex: Univers Institut Píxel · Agència de Ciberagents · A1 (radiografia) · A2 (Repara o tira? i qüestionari) · A3 (contrasenyes en mode joc) · A4 (enquesta i full de càlcul) · A5 (semàfor, trucs de cerca i afirmacions) · A6 (La fàbrica de bulos, qüestionari en Codocente i Píxel Notícies) · A7 (story i Padlet) · A8 (escape room amb «La foto que parla») · A9 (dossier Noa_Gamer, tauler i informe) · A10 (Qüestionari de privacitat en Codocente) · A11 (perfil i foto neta) · A12 (xat simulat de Galaxy Clash) · A13 (joc de rol, línia de decisió i bitlleta) · A15 (registre i full de càlcul).
 
 ---
 
@@ -433,7 +433,7 @@ Ampliació: buscar el desmentit d'un bulo real en un verificador (Maldita, Newtr
 
 Format: pàgina web amb 5 portes. Cada repte dona un codi que obri la porta següent; la porta 1 està oberta. Temps orientatiu: 8 min per repte (40 min). Cada esquadra té 2 pistes (botó «Pista», que mostra la pista 1 i després la 2); el professorat pot donar-ne 2 més a l'esquadra que fa la versió bàsica. Comptador de temps visible i pantalla final «Heu eixit del Fort Knox digital» amb el temps emprat. Si el codi és incorrecte: «Accés denegat. Torneu-ho a provar.» sense penalització.
 
-Codis finals (**Solució (professorat)**): R1 → **134** · R2 → **435** · R3 → **1942** · R4 → **BDE** · R5 → **BDECA** (obri la sortida).
+Codis finals (**Solució (professorat)**): R1 → **134** · R2 → **435** · R3 → **1942Sitjar** · R4 → **BDE** · R5 → **BDECA** (obri la sortida).
 
 ### Repte 1. Phishing: 3 falsos entre 5
 
@@ -480,13 +480,13 @@ El codi de la porta és **l'hora en què es va fer la foto, sense els dos punts*
 | ImageDescription | Passejant el Bruno | Descripció |
 | GPSLatitude / GPSLongitude | **40.013917, -0.239944** (40°00'50.1"N 0°14'23.8"W, embassament de Sitjar): un lloc públic proper que l'alumnat reconeixerà | Ubicació, amb botó «Obri en el mapa» |
 
-A la història, eixe lloc és «el parc de la Fonteta de Vila-sol, a dos carrers de casa de Noa». Si no es pot generar el fitxer, el visor de la pàgina pot mostrar les mateixes dades simulades i un mapa dibuixat de Vila-sol amb una xinxeta.
+A la història, és on Noa passeja el Bruno. Si no es pot generar el fitxer, el visor de la pàgina pot mostrar les mateixes dades simulades i un mapa dibuixat de Vila-sol amb una xinxeta.
 
 **Visor de metadades de la pàgina**: l'alumne tria un fitxer i el visor el llig dins del navegador (no es puja a cap servidor). Mostra, en valencià: Autor/a, Data i hora, Mòbil, Programa, Descripció i Ubicació (amb enllaç al mapa). Si la foto no té metadades: «Aquesta foto no porta metadades. Bona feina!». El mateix visor s'usa en la S9.
 
 Alternativa sense la pàgina: botó dret sobre el fitxer → Propietats → Detalls (o la informació de la imatge del visor de fotos del sistema).
 
-**Solució (professorat)**: Noa Ferrer; diumenge 18/10/2026 a les 19:42; Fenix X10; el parc triat. Codi **1942**. Pista 1: «Obriu la foto amb el visor de la pàgina o mireu-ne les propietats.» Pista 2: «Busqueu el camp de la data: el codi són l'hora i els minuts junts.»
+**Solució (professorat)**: Noa Ferrer; diumenge 18/10/2026 a les 19:42; Fenix X10; el pantà de Sitjar. Codi **1942Sitjar**. Pista 1: «Obriu la foto amb el visor de la pàgina o mireu-ne les propietats.» Pista 2: «Busqueu el camp de la data: escriviu l'hora i els minuts junts i, darrere, el nom que ix en el mapa.»
 
 Idea per al debriefing: el text de la publicació no deia ni el nom, ni l'hora, ni el lloc, i la foto ho deia tot. Algunes xarxes lleven les metadades en pujar les fotos, però no totes, i si la foto s'envia com a document o per correu viatja sencera.
 
@@ -532,15 +532,15 @@ Ampliació: dissenyar un sisé repte (enunciat, solució i codi) per a una altra
 
 ### Presentació del cas (alumnat)
 
-Noa és un personatge fictici de 13 anys de l'Institut Píxel. No sabem res d'ella excepte el que ha deixat en Internet. La vostra esquadra investiga com si fóra una persona desconeguda (o un futur empresari). Rols: cap d'equip, arxivista (penja les pistes en el tauler), analista (relaciona dades), portaveu. No es pot buscar res fora del dossier. Tot és inventat.
+Noa és un personatge fictici de 13 anys de l'Institut Píxel. No sabem res d'ella excepte el que ha deixat en Internet. La vostra esquadra investiga com si fóra una persona desconeguda (o un futur empresari). Rols: cap d'equip, arxivista (col·loca les pistes en el tauler), analista (relaciona dades), portaveu. No es pot buscar res fora del dossier. Tot és inventat.
 
-### Tauler de pistes (Padlet)
+### Tauler de pistes (en paper o en Canva)
 
-- Un mur de Padlet per esquadra en format **Llenç** (lliure), privat per enllaç, amb el nom de l'esquadra.
-- L'arxivista penja cada pista com una nota (P1-P8) amb una captura o el text.
+- L'esquadra tria: un full A3 en paper o una pissarra de Canva compartida (elements sense corona).
+- L'arxivista col·loca cada pista (P1-P8) amb el número i dues o tres paraules.
 - L'analista connecta amb fletxes les pistes que, juntes, donen una dada nova, i escriu la dada en la fletxa (per exemple: P2 + P7.5 → «entrena dimarts i dijous a les 17:00 al pavelló»).
 - Notes roges per a les dades més perilloses i una zona «Descartat» per a les pistes que no són de Noa.
-- L'informe es redacta a partir del tauler. Nivell bàsic: tauler amb les pistes ja penjades; només cal connectar-les.
+- L'informe es redacta a partir del tauler. Nivell bàsic: tauler amb les pistes ja col·locades; només cal connectar-les.
 
 ### Dossier de pistes
 
@@ -570,7 +570,7 @@ Noa és un personatge fictici de 13 anys de l'Institut Píxel. No sabem res d'el
 
 **P6. Vídeo antic en VidaClip (públic, de fa 3 anys)**
 - Títol: "El 10é aniversari de Noa!". La data apareix al pastís: "Felicitats Noa Ferrer Soler · 14/03/2023". Es veu la iaia que diu "Au, Noa, bufa les espelmes!" i el gos que ix cridat "Bruno!".
-- Comentari d'un familiar: "Felicitats, Noa Ferrer! Ens veiem demà al parc de la Fonteta, com sempre."
+- Comentari d'un familiar: "Felicitats, Noa Ferrer! Ens veiem demà al pantà de Sitjar, com sempre."
 
 **P7. Resultats en buscar l'àlies "Noa_Gamer13"**
 1. Perfil de FotoNova de @noa_gamer13.
@@ -603,7 +603,7 @@ Noa és un personatge fictici de 13 anys de l'Institut Píxel. No sabem res d'el
 | Centre (Institut Píxel, 1r ESO) | P2 | Activa | Alta |
 | Poble i ubicació de l'entrenament | P1, P2, P7.5 | Activa i passiva (ubicació automàtica, web del club) | Alta |
 | Adreça de casa (carrer dels Tarongers 12) | P3 | Activa | Molt alta |
-| Rutina setmanal (dimarts i dijous, 17:00; parc de la Fonteta) | P2, P6, P7.5 | Activa i passiva | Alta |
+| Rutina setmanal (dimarts i dijous, 17:00; passeja al pantà de Sitjar) | P2, P6, P7.5 | Activa i passiva | Alta |
 | Està sola a casa (cap de setmana) | P4 | Activa | Molt alta |
 | Telèfon / contacte privat | P5.1 (ofereix WhatsApp) | Activa | Alta |
 | Possible accés al compte (contrasenya amb el gos Bruno i l'any 2013) | P5.4, P6 | Activa | Molt alta |
@@ -709,7 +709,7 @@ Llista de verificació (nivell bàsic): ☐ he vist les metadades · ☐ he nete
 - **Enllaç trampa**: si es toca `galaxyclash-skins-gratis.example/entra`, s'obri una pantalla falsa d'inici de sessió; si l'alumne comença a escriure, apareix: «Has caigut en la trampa! Aquesta web no és el joc oficial. Mai escrigues la contrasenya fora de l'app oficial.» (no es guarda res del que s'escriu).
 - **Oferta amb compte enrere**: el missatge del Pack Nebulosa mostra un rellotge que baixa des de 04:59; el botó «Comprar» porta a «Compra simulada: no has gastat res. Fixa't en la pressa: el compte enrere és per a no pensar.»
 - Botó **«?»** que obri el **Centre d'ajuda** (text d'avall) per a completar la fitxa.
-- Botó d'escoltar cada missatge; mida de text ajustable; la bandera i els avisos usen icona i text, no només color.
+- Mida de text ajustable; la bandera i els avisos usen icona i text, no només color.
 
 **Retroacció en marcar**
 - Si marca una trampa: la bandera es queda fixa (sense dir encara si és correcta).
@@ -808,6 +808,8 @@ Ampliació: investigar els controls parentals d'una plataforma real.
 
 Recorda: la persona testimoni també pot seguir el protocol (no reenviar, guardar i contar).
 
+> Versió vigent (pàgina de l'alumnat): no hi ha representació ni pauta d'observació. Cada esquadra escriu el diàleg d'un cas amb les 4 veus i els 4 passos i el llig des del lloc; el cas 1 va resolt com a exemple. F11 es valora sobre el diàleg escrit. La bitlleta es fa en Codocente. El cartell és individual i no hi ha decàleg. El gràfic es fa amb una eina web i s'entrega en una plantilla de Writer.
+
 ### Organització del joc de rol
 
 Esquadres de 4 amb 4 rols: víctima, agressor/a, testimoni, mediador/a. En cada cas es rota un rol; qui no vol actuar pot fer d'observador/a (testimoni) o mediador/a.
@@ -847,21 +849,6 @@ Per a F11, el professor assigna **un únic cas d'avaluació per esquadra** (un d
 - **Què s'ha d'observar**: reconéixer el discurs d'odi; el paper dels "m'agrada" i del silenci.
 - **Solució (professorat)**: Para, Bloqueja (reportar el comentari), Guarda, Conta. Idea clau: l'odi cap a un col·lectiu no és opinió.
 
-### Pauta d'observació per al testimoni
-
-| Aspecte | Sí | No | Evidència (frase o gest) |
-|---|---|---|---|
-| Es veu qui rep el mal | | | |
-| Es parla amb respecte | | | |
-| Es fa el pas "Para" | | | |
-| Es fa el pas "Bloqueja" | | | |
-| Es fa el pas "Guarda" | | | |
-| Es fa el pas "Conta" | | | |
-| Un testimoni ajuda en lloc de riure | | | |
-| Una cosa que milloraria | | | |
-
-Ampliació: final alternatiu. Què canvia si el testimoni intervé abans (1 minut de representació).
-
 ### Part 2. Línia de decisió (10 min, gran grup)
 
 Preparació: tres cartells a l'aula, d'una paret a l'altra: **ACORD** · **DEPÉN** · **DESACORD**. Es projecta una afirmació; l'alumnat té 10 s per a col·locar-se. El professorat demana a 1-2 persones de zones diferents que expliquen per què (cap obligació de parlar). Després es pot canviar de lloc si algú ha canviat d'opinió. Alternativa des del lloc: targetes verda (acord), groga (depén) i roja (desacord).
@@ -891,7 +878,7 @@ Claus: 1 B · 2 B · 3 C · 4 C · 5 D. Barrejar l'ordre de les opcions si es vo
 
 ---
 
-## A14. Repte de desconnexió (S9-S12)
+## A15. Repte de desconnexió (S9-S12)
 
 ### Full de registre (alumnat)
 

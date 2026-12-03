@@ -40,7 +40,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Unitat Caçabulos</title>
+    <title>Unitat Caçabulos · S4</title>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
     <link rel="stylesheet" href="unitats/ordinadors/agencia-ciberagents/agencia.css">
 
@@ -70,12 +70,18 @@
 
         <div class="center">
             <vf-badge>1r ESO</vf-badge>
-            <vf-badge>Sessions 4 · 5 · 6</vf-badge>
+            <vf-badge>Sessió 4</vf-badge>
         </div>
 
         <vf-btn classes="btn-short" inverse link="unitats/ordinadors/digitalitzacio-saludable/index.html"><i class="fas fa-map" aria-hidden="true"></i> Mapa de la unitat</vf-btn>
         <vf-btn classes="btn-short" inverse link="unitats/ordinadors/agencia-ciberagents/carnet.html?unitat=ds"><i class="fas fa-id-card" aria-hidden="true"></i> El meu carnet d'agent</vf-btn>
         <vf-btn classes="btn-short" inverse link="unitats/ordinadors/agencia-ciberagents/personatges.html"><i class="fas fa-users" aria-hidden="true"></i> Qui és qui</vf-btn>
+
+        <div class="ag-sessions">
+            <vf-btn classes="btn-short" link="unitats/ordinadors/digitalitzacio-saludable/2-recerca-informacio.html">S4 · Detectius de fonts</vf-btn>
+            <vf-btn classes="btn-short" inverse link="unitats/ordinadors/digitalitzacio-saludable/2-2-fabrica-de-bulos.html">S5 · La fàbrica de bulos</vf-btn>
+            <vf-btn classes="btn-short" inverse link="unitats/ordinadors/digitalitzacio-saludable/2-3-creadors.html">S6 · Creadors amb llicència</vf-btn>
+        </div>
 
         <div id="vf-index" levels="2,3"></div>
 
@@ -83,7 +89,7 @@
         <!-- ============================================================ S4 -->
         <vf-title level="2">Sessió 4 · Detectius de fonts</vf-title>
         <vf-content>
-            <vf-mission session="S4" title="Tres «veritats»">Píxel Notícies ha publicat tres «veritats» sobre mòbils i tot l'institut les comparteix. Investigueu-les abans que se les crega tothom.</vf-mission>
+            <vf-mission session="S4" title="Tres «veritats»" mute>Píxel Notícies ha publicat tres «veritats» sobre mòbils i tot l'institut les comparteix. Investigueu-les abans que se les crega tothom.</vf-mission>
 
             <vf-title level="3">Les 3 publicacions virals</vf-title>
             <vf-row>
@@ -152,131 +158,9 @@
         </div>
 
             <vf-stamp key="ds-s4" kind="missio" session="S4">Fonts investigades</vf-stamp>
+            <vf-btn classes="btn-short" link="unitats/ordinadors/digitalitzacio-saludable/2-2-fabrica-de-bulos.html">Sessió 5: La fàbrica de bulos <i class="fas fa-arrow-right" aria-hidden="true"></i></vf-btn>
         </vf-content>
 
-        <!-- ============================================================ S5 -->
-        <vf-title level="2">Sessió 5 · La fàbrica de bulos</vf-title>
-        <vf-content>
-            <vf-mission session="S5" title="Infiltració">Píxel Notícies busca col·laboradors. Entreu-hi d'incògnit, apreneu els seus trucs… i després desmunteu-los.</vf-mission>
-
-            <a class="ag-play" href="unitats/ordinadors/digitalitzacio-saludable/fabrica-bulos.html">
-                <img src="assets/unitats/ordinadors/agencia-ciberagents/ombra.svg" alt="">
-                <span>
-                    <span class="ag-play-title">Juga a «La fàbrica de bulos»</span>
-                    <span class="ag-play-desc">Fes de col·laborador encobert, desbloqueja les 6 tècniques i després desmunta-les.</span>
-                    <span class="ag-play-go"><i class="fas fa-play" aria-hidden="true"></i> Entra d'incògnit</span>
-                </span>
-            </a>
-
-            <vf-details summary="Repàs de les 6 tècniques (després de jugar!)">
-                <vf-concepts>
-                    <vf-concept icon="fa-angry" title="1. To emocional">Busquen ràbia, por o riure abans de pensar.</vf-concept>
-                    <vf-concept icon="fa-stopwatch" title="2. Urgència i cadena">«Passa-ho ja!»: la pressa és perquè no comproves.</vf-concept>
-                    <vf-concept icon="fa-user-graduate" title="3. Falsa autoritat">«Un expert diu…» sense nom, data ni enllaç.</vf-concept>
-                    <vf-concept icon="fa-image" title="4. Imatge fora de context">Foto real d'un altre lloc o moment, o feta amb IA.</vf-concept>
-                    <vf-concept icon="fa-user-ninja" title="5. Suplantació">Comptes que imiten els oficials lletra a lletra.</vf-concept>
-                    <vf-concept icon="fa-people-arrows" title="6. Nosaltres contra ells">Enfrontar grups. Contra un col·lectiu per com és, és *discurs d'odi*.</vf-concept>
-                </vf-concepts>
-            </vf-details>
-
-            <vf-title level="3">Qüestionari «Bulo o veritat?»</vf-title>
-            <vf-text>10 titulars de Vila-sol: bulo o veritat? Tens 20 segons per pregunta. Es fa en <strong>Codocente</strong>: el professorat t'indicarà com entrar-hi.</vf-text>
-
-            <vf-title level="3">Desmunta Píxel Notícies</vf-title>
-            <vf-text>En parelles, el professorat us assigna una publicació. Anoteu: *2 senyals de falsedat*, *quines tècniques* de la fàbrica usa, *per què es difon* i si conté *missatges d'odi* (contra qui).</vf-text>
-            <vf-row>
-                <vf-col classes="col-md-6 col-12">
-                    <vf-post author="Píxel Notícies" handle="@pixel_noticies" avatar="assets/unitats/ordinadors/agencia-ciberagents/pixel-noticies.svg" time="fa 1 h" likes="980" shares="1.540" label="B1 · Cadena">ALERTA! Una nova app «Fantasma» roba les teues fotos. Passa-ho a tots els contactes ABANS DE LES 22:00. Ho ha dit un expert d'una universitat.</vf-post>
-                </vf-col>
-                <vf-col classes="col-md-6 col-12">
-                    <vf-post author="Píxel Notícies" handle="@pixel_noticies" avatar="assets/unitats/ordinadors/agencia-ciberagents/pixel-noticies.svg" time="fa 2 h" likes="640" shares="120" label="B2 · Imatge" img="assets/unitats/ordinadors/digitalitzacio-saludable/pavello_buit.jpg" photo="Foto d'un pavelló buit. En un racó es llig una marca d'aigua: «Torneig Costa 2019»" comments="Quina vergonya 😂|I jo que volia anar…">La final de bàsquet de l'Institut Píxel va ser un fracàs, no hi va anar ningú.</vf-post>
-                    <vf-btn classes="btn-short" inverse link="assets/unitats/ordinadors/digitalitzacio-saludable/pavello_buit.jpg" newtab><i class="fas fa-search-plus" aria-hidden="true"></i> Amplia la foto de B2</vf-btn>
-                </vf-col>
-                <vf-col classes="col-md-6 col-12">
-                    <vf-post author="Píxel Notícies" handle="@pixel_noticies" avatar="assets/unitats/ordinadors/agencia-ciberagents/pixel-noticies.svg" time="ahir" likes="2.430" shares="870" label="B3 · Titular">Increïble! Els nens que juguen a Galaxy Clash 2 hores perden 10 punts de coeficient, segons un estudi. 👉 saludabledigital-news.example</vf-post>
-                </vf-col>
-                <vf-col classes="col-md-6 col-12">
-                    <vf-post author="Píxel Notícies" handle="@pixel_noticies" avatar="assets/unitats/ordinadors/agencia-ciberagents/pixel-noticies.svg" time="ahir" likes="310" shares="95" label="B4 · Meme" img="assets/unitats/ordinadors/digitalitzacio-saludable/meme_fons_roig.jpg" photo="Meme amb fons roig i lletres grosses: «Els que parlen en una altra llengua venen a llevar-nos la feina»">Comparteix si estàs d'acord.</vf-post>
-                </vf-col>
-            </vf-row>
-            <vf-title level="4">Fitxa de senyals i tècniques</vf-title>
-            <table class="table table-bordered ag-fitxa">
-                <thead><tr><th>Publicació</th><th>Senyal de falsedat 1</th><th>Senyal de falsedat 2</th><th>Tècniques de la fàbrica</th><th>Per què es difon?</th><th>Odi? (contra qui)</th></tr></thead>
-                <tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
-            </table>
-            <vf-details summary="Nivell bàsic: senyals per a marcar">
-                <vf-list>
-                    <li>☐ Majúscules i exclamacions · ☐ Pressa («passa-ho ja») · ☐ «Un expert» sense nom · ☐ Sense enllaç ni font · ☐ Imatge que no quadra · ☐ Dada exacta sense estudi · ☐ «Tots són iguals»</li>
-                    <li>Tècniques: ☐ To emocional · ☐ Urgència · ☐ Falsa autoritat · ☐ Imatge fora de context · ☐ Suplantació · ☐ Nosaltres contra ells</li>
-                </vf-list>
-            </vf-details>
-            <div class="ag-nivells">
-            <div class="ag-nivell ag-nivell-basic"><span class="ag-nivell-tag">Nivell bàsic</span><vf-text>Joc en parella; llista de senyals i de tècniques per a marcar.</vf-text></div>
-            <div class="ag-nivell ag-nivell-ampliacio"><span class="ag-nivell-tag">Ampliació</span><vf-text>Busca el desmentit d'un bulo real en un verificador (Maldita, Newtral, Verificat) i compara'l amb una publicació de Píxel Notícies.</vf-text></div>
-        </div>
-
-            <vf-title level="3">Guió del story (per a la sessió 6)</vf-title>
-            <vf-text>Un <strong>story</strong> són pantalles verticals que es passen una darrere de l'altra, com les d'Instagram. En faràs un per a explicar la veritat d'<strong>una</strong> de les 3 afirmacions que has investigat. Abans d'obrir Canva, escriu-lo en paper: què dirà cada pantalla (màxim 30 paraules) i quin dibuix o foto hi posaràs.</vf-text>
-            <table class="table table-bordered ag-fitxa">
-                <thead><tr><th>Pantalla</th><th>Exemple (sobre un altre tema: el mòbil mullat i l'arròs)</th><th>Quina foto o dibuix hi posaré</th></tr></thead>
-                <tbody>
-                    <tr><td>1. Títol</td><td>L'arròs salva un mòbil mullat?</td><td>Un mòbil amb gotes d'aigua</td></tr>
-                    <tr><td>2. El que diu la gent</td><td>«Posa'l en un pot d'arròs i tornarà a funcionar.»</td><td>Un pot d'arròs</td></tr>
-                    <tr><td>3. La veritat</td><td>Fals: l'arròs no trau bé la humitat i pot deixar restes dins.</td><td>Una creu roja</td></tr>
-                    <tr><td>4. Consell (opcional)</td><td>Apaga'l, asseca'l per fora i porta'l a revisar.</td><td>Un drap</td></tr>
-                    <tr><td>5. Fonts i autoria</td><td>Codi QR cap a la font i autors de les fotos</td><td>El codi QR</td></tr>
-                </tbody>
-            </table>
-
-            <vf-stamp key="ds-cacabulos" icon="fa-user-secret" session="S5" condition="Has desbloquejat les 6 tècniques de «La fàbrica de bulos» i has desmuntat una publicació de Píxel Notícies.">Caçabulos</vf-stamp>
-        </vf-content>
-
-        <!-- ============================================================ S6 -->
-        <vf-title level="2">Sessió 6 · Creadors amb llicència</vf-title>
-        <vf-content>
-            <vf-mission session="S6" title="Ajudeu Mar">Mar vol fer stories amb imatges que troba en Internet, però no sap si pot. Demostreu-li com es crea un story que diu la veritat i respecta els autors.</vf-mission>
-
-            <vf-title level="3">Teoria en 1 minut: puc usar aquesta imatge?</vf-title>
-            <vf-concepts>
-                <vf-concept icon="fa-copyright" title="Tot té autor" color="roig">Que una imatge estiga en Internet *no vol dir* que la pugues usar. Per defecte, té drets d'autor.</vf-concept>
-                <vf-concept icon="fa-creative-commons" title="Creative Commons" color="verd">L'autor deixa usar-la amb condicions. La més habitual, *CC BY*: pots usar-la si dius qui l'ha feta.</vf-concept>
-                <vf-concept icon="fa-unlock" title="CC0 / domini públic" color="verd">Lliure del tot. Igualment, posa d'on l'has treta.</vf-concept>
-                <vf-concept icon="fa-search" title="On buscar" color="blau">[Openverse](https://openverse.org) i [Wikimedia Commons](https://commons.wikimedia.org): obri la imatge i copia el text d'atribució que t'oferixen.</vf-concept>
-            </vf-concepts>
-            <vf-callout type="recorda">*Model d'atribució* per a l'última pantalla: «Títol de la imatge» de Nom de l'autor, llicència CC BY 4.0, via Openverse. Si uses elements gratuïts de Canva, escriu «Elements: Canva».</vf-callout>
-
-            <vf-title level="3">Activitat 7: story verificat</vf-title>
-            <vf-callout type="exercici">En Canva, un *story de 3-5 pantalles* (format vertical, no vídeo) que explique la veritat sobre l'afirmació que has triat.</vf-callout>
-            <vf-hunt title="Llista de requisits (marca'ls quan els tingues)" done="Story a punt! Ja el pots penjar al Padlet.">
-                <vf-item ok explain="Títol clar.">📝 Títol clar</vf-item>
-                <vf-item ok explain="Paleta de colors coherent.">🎨 Paleta de colors coherent</vf-item>
-                <vf-item ok explain="Poc text: es llig d'una ullada.">✂️ ≤ 30 paraules per pantalla</vf-item>
-                <vf-item ok explain="Imatges amb llicència lliure.">🖼️ Imatges amb llicència lliure</vf-item>
-                <vf-item ok explain="Una animació de pàgina suau.">✨ Una animació de pàgina</vf-item>
-                <vf-item ok explain="QR cap a la font principal, comprovat.">🔳 Codi QR cap a la font</vf-item>
-                <vf-item ok explain="Atribució de totes les imatges.">©️ Atribució en l'última pantalla</vf-item>
-            </vf-hunt>
-            <vf-steps>
-                <vf-step title="Imatge lliure">Busca en Openverse o Wikimedia Commons, descarrega la imatge i copia'n l'atribució.</vf-step>
-                <vf-step title="Codi QR">En Canva: <em>Aplicacions → «QR Code»</em> → enganxa l'URL de la font principal → comprova'l amb un mòbil o la càmera del portàtil.</vf-step>
-                <vf-step title="Animació">Selecciona la pàgina → <em>Anima</em> → tria una animació suau (una sola per a tot el story).</vf-step>
-                <vf-step title="Exporta i penja">Descarrega en PNG o PDF i penja-ho al Padlet de la classe amb el teu <strong>nom d'agent</strong> (no el real).</vf-step>
-            </vf-steps>
-            <vf-callout type="atencio">*Canva gratuït*: no uses elements, fotos ni plantilles amb la *corona* 👑. Són de pagament i en descarregar el treball eixirien amb marca d'aigua.</vf-callout>
-
-            <vf-title level="3">Galeria en Padlet</vf-title>
-            <vf-text>Deixa *2 m'agrada raonats* en stories d'altres esquadres amb aquest format: «M'agrada perquè… · Milloraria…». Els comentaris sense raó («molt guai») no valen.</vf-text>
-            <vf-btn classes="btn-short" link="https://padlet.com/vfornerprofesor/1r-d-eso-curs-26-27-s0260dkmfbhyrugg14ss" newtab><i class="fas fa-th" aria-hidden="true"></i> Padlet de la classe</vf-btn>
-            <div class="ag-nivells">
-            <div class="ag-nivell ag-nivell-basic"><span class="ag-nivell-tag">Nivell bàsic</span><vf-text>Segueix l'exemple del guió pantalla per pantalla; model d'atribució per a copiar.</vf-text></div>
-            <div class="ag-nivell ag-nivell-estandard"><span class="ag-nivell-tag">Nivell estàndard</span><vf-text>Story complet amb tots els requisits.</vf-text></div>
-            <div class="ag-nivell ag-nivell-ampliacio"><span class="ag-nivell-tag">Ampliació</span><vf-text>Adapta'l a un altre format (cartell o publicació quadrada).</vf-text></div>
-        </div>
-
-            <vf-stamp key="ds-creador-llicencia" icon="fa-image" session="S6" condition="El teu story cita l'autoria de totes les imatges.">Creador amb llicència</vf-stamp>
-
-            <vf-btn classes="btn-short" link="unitats/ordinadors/digitalitzacio-saludable/3-identitat-digital.html">Següent nivell: Operació Noa <i class="fas fa-arrow-right" aria-hidden="true"></i></vf-btn>
-        </vf-content>
     </div>
     <div id="footer"></div>
     <script>$('#footer').load('footer.html');</script>
