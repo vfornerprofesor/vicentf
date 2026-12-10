@@ -335,7 +335,7 @@ function pintaTransmissio(n, arxiu) {
     if (!arxiu) {
         fills.push(el('div', { 'class': 'panell' }, [
             el('h2', { text: '> TRANSMET EL CODI DEL DOCUMENT ' + estat.document }),
-            el('p', { text: "Recorda: abans d'escriure el codi, puja el document a la tasca d'Aules." }),
+            el('p', { text: "Recorda: guarda el document abans d'escriure el codi. És el mateix per a totes les proves i el pujaràs a Aules al final." }),
             formulariCodi(n)
         ]));
     }

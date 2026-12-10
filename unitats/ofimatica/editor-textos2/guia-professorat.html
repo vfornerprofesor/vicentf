@@ -80,11 +80,11 @@
         <vf-title level="2">Com funciona la v2.0</vf-title>
         <vf-content>
             <vf-list>
-                <li>No hi ha correu. L'alumnat puja cada document a la tasca d'<strong>Aules</strong> (DOCUMENT 1 … DOCUMENT 7) i escriu el codi a la <a href="unitats/ofimatica/editor-textos2/robot/index.html" target="_blank" rel="noopener noreferrer">plataforma del robot</a>.</li>
+                <li>No hi ha correu ni lliuraments parcials. L'alumnat treballa sempre sobre <strong>el mateix document</strong>, que va completant prova rere prova, i escriu el codi de cada prova a la <a href="unitats/ofimatica/editor-textos2/robot/index.html" target="_blank" rel="noopener noreferrer">plataforma del robot</a>.</li>
                 <li>La plataforma comprova el codi de forma <strong>exacta</strong>: majúscules, minúscules i espais del mig compten (només s'ignoren els espais del principi i del final).</li>
                 <li>Amb un codi correcte, l'alumne/a veu la imatge de l'estat de la història, el missatge del robot i les instruccions del document següent.</li>
                 <li>Després de <strong>3 intents fallits</strong> en un mateix codi, el robot ofereix una pista.</li>
-                <li>El progrés es guarda al navegador (localStorage). Si l'alumne/a canvia d'ordinador o esborra les dades, ha de tornar a escriure els codis des del principi: els pot recuperar perquè ja els té en els documents lliurats.</li>
+                <li>El progrés es guarda al navegador (localStorage). Si l'alumne/a canvia d'ordinador o esborra les dades, ha de tornar a escriure els codis des del principi. Per això cada alumne/a ha d'apuntar els codis que obté (el del DOCUMENT 1 no es pot tornar a calcular, perquè el DOCUMENT 3 reorganitza les pel·lícules); si no els té, el professorat els troba en la taula següent.</li>
                 <li>Els botons <strong>DOC 1 … DOC 7</strong> de dalt permeten rellegir les instruccions de les proves ja superades.</li>
             </vf-list>
             <vf-callout type="consell"><strong>Mode revisió</strong>: <a href="unitats/ofimatica/editor-textos2/robot/index.html?revisio" target="_blank" rel="noopener noreferrer">robot/index.html?revisio</a> mostra una barra per a saltar a qualsevol pas sense tocar el progrés guardat. Afegint <code>&amp;pas=N</code> s'obri directament el pas N.</vf-callout>
@@ -98,7 +98,6 @@
                     <thead>
                         <tr>
                             <th style="min-width: 60px;">Prova</th>
-                            <th style="min-width: 110px;">Tasca d'Aules</th>
                             <th style="min-width: 200px;">Habilitats</th>
                             <th style="min-width: 240px;">Codi exacte / com s'obté</th>
                             <th style="min-width: 170px;">Instruccions (web)</th>
@@ -108,7 +107,6 @@
                     <tbody>
                         <tr>
                             <td>1</td>
-                            <td>—</td>
                             <td>Activar la plataforma (nom + codi)</td>
                             <td><vf-code language="plaintext">VULL AJUDAR-TE</vf-code><br>—</td>
                             <td><a href="unitats/ofimatica/editor-textos2/robot/index.html?revisio&amp;pas=0" target="_blank" rel="noopener noreferrer"><i class="fas fa-eye" aria-hidden="true"></i> Pantalla d'inici</a></td>
@@ -116,56 +114,49 @@
                         </tr>
                         <tr>
                             <td>2</td>
-                            <td>DOCUMENT 1</td>
-                            <td>Moure paràgrafs; eliminar paraules</td>
+                            <td>Moure paràgrafs; esborrar, moure i substituir paraules</td>
                             <td><vf-code language="plaintext">ELNAUFRAGESTAATRAPAT</vf-code><br>Inicials de les 20 pel·lícules</td>
                             <td><a href="unitats/ofimatica/editor-textos2/robot/index.html?revisio&amp;pas=1" target="_blank" rel="noopener noreferrer"><i class="fas fa-eye" aria-hidden="true"></i> Instruccions DOCUMENT 1</a></td>
                             <td><a href="assets/unitats/ofimatica/editor-textos/1%20-%20DOCUMENT_RESULTAT.odt" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt" aria-hidden="true"></i> Resultat esperat</a></td>
                         </tr>
                         <tr>
                             <td>3</td>
-                            <td>DOCUMENT 2</td>
-                            <td>Buscar; formats de caràcter; superíndex i subíndex</td>
+                            <td>Buscar; color de lletra i de fons; negreta, tatxat i cursiva; superíndex i subíndex</td>
                             <td><vf-code language="plaintext">1065511911</vf-code><br>10 roig · 6 verd · 55 negreta · 11 ratllat i cursiva · 9 vocal · 11 consonant</td>
                             <td><a href="unitats/ofimatica/editor-textos2/robot/index.html?revisio&amp;pas=2" target="_blank" rel="noopener noreferrer"><i class="fas fa-eye" aria-hidden="true"></i> Instruccions DOCUMENT 2</a></td>
                             <td><a href="assets/unitats/ofimatica/editor-textos/2%20-%20DOCUMENT_RESULTAT.odt" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt" aria-hidden="true"></i> Resultat esperat</a></td>
                         </tr>
                         <tr>
                             <td>4</td>
-                            <td>DOCUMENT 3</td>
-                            <td>Títols i subtítols</td>
+                            <td>Estils Títol, Encapçalament 1 i 2; moure cada pel·lícula al seu apartat</td>
                             <td><vf-code language="plaintext">661</vf-code><br>23×5×6 − 52 − 22 + 34 − 11 + 25 − 3</td>
                             <td><a href="unitats/ofimatica/editor-textos2/robot/index.html?revisio&amp;pas=3" target="_blank" rel="noopener noreferrer"><i class="fas fa-eye" aria-hidden="true"></i> Instruccions DOCUMENT 3</a></td>
                             <td><a href="assets/unitats/ofimatica/editor-textos/3%20-%20DOCUMENT_RESULTAT.odt" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt" aria-hidden="true"></i> Resultat esperat</a></td>
                         </tr>
                         <tr>
                             <td>5</td>
-                            <td>DOCUMENT 4</td>
-                            <td>Format dels estils; índex; salt de pàgina</td>
+                            <td>Modificar estils (alineació, negreta/cursiva, sagnat); índex; salt de pàgina</td>
                             <td><vf-code language="plaintext">252200</vf-code><br>Subtítols per vocal/consonant dels punts 1 a 6</td>
                             <td><a href="unitats/ofimatica/editor-textos2/robot/index.html?revisio&amp;pas=4" target="_blank" rel="noopener noreferrer"><i class="fas fa-eye" aria-hidden="true"></i> Instruccions DOCUMENT 4</a></td>
                             <td><a href="assets/unitats/ofimatica/editor-textos/4%20-%20DOCUMENT_RESULTAT.odt" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt" aria-hidden="true"></i> Resultat esperat</a></td>
                         </tr>
                         <tr>
                             <td>6</td>
-                            <td>DOCUMENT 5</td>
-                            <td>Llistes amb nivells; sagnat i interliniat</td>
+                            <td>Text nou amb estils; llista de pics i llista numerada amb nivells; actualitzar l'índex</td>
                             <td><vf-code language="plaintext">CONFIGURANTROBOT</vf-code><br>Lletres BNMEHFTQZMSQNANS + César +1</td>
                             <td><a href="unitats/ofimatica/editor-textos2/robot/index.html?revisio&amp;pas=5" target="_blank" rel="noopener noreferrer"><i class="fas fa-eye" aria-hidden="true"></i> Instruccions DOCUMENT 5</a></td>
                             <td><a href="assets/unitats/ofimatica/editor-textos/5%20-%20DOCUMENT_RESULTAT.odt" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt" aria-hidden="true"></i> Resultat esperat</a></td>
                         </tr>
                         <tr>
                             <td>7</td>
-                            <td>DOCUMENT 6</td>
-                            <td>Taules; imatges</td>
+                            <td>Taules (format, files noves, cel·les fusionades); imatges en cel·les i després de cada pel·lícula</td>
                             <td><vf-code language="plaintext">632</vf-code><br>(f7,c7)=6 · (f4,c9)=3 · (f8,c5)=2</td>
                             <td><a href="unitats/ofimatica/editor-textos2/robot/index.html?revisio&amp;pas=6" target="_blank" rel="noopener noreferrer"><i class="fas fa-eye" aria-hidden="true"></i> Instruccions DOCUMENT 6</a></td>
                             <td><a href="assets/unitats/ofimatica/editor-textos/6%20-%20DOCUMENT_RESULTAT.odt" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt" aria-hidden="true"></i> Resultat esperat</a></td>
                         </tr>
                         <tr>
                             <td>8</td>
-                            <td>DOCUMENT 7</td>
-                            <td>Enllaç; encapçalament; peu de pàgina; PDF</td>
+                            <td>Enllaços; encapçalament; peu «X de Y»; PDF</td>
                             <td><vf-code language="plaintext">STROMBOLI</vf-code><br>38°47'30.6"N 15°11'52.0"E</td>
                             <td><a href="unitats/ofimatica/editor-textos2/robot/index.html?revisio&amp;pas=7" target="_blank" rel="noopener noreferrer"><i class="fas fa-eye" aria-hidden="true"></i> Instruccions DOCUMENT 7</a></td>
                             <td><a href="assets/unitats/ofimatica/editor-textos/7%20-%20DOCUMENT_RESULTAT.odt" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt" aria-hidden="true"></i> Resultat esperat</a></td>
@@ -208,46 +199,46 @@
                         <tr>
                             <td>S2</td>
                             <td>DOCUMENT 1</td>
-                            <td>Seleccionar, tallar, enganxar, moure paràgrafs, suprimir</td>
+                            <td>Descarregar el document; seleccionar, tallar, enganxar, moure paràgrafs, suprimir i substituir text</td>
                         </tr>
                         <tr>
                             <td>S3-S4</td>
                             <td>DOCUMENT 2</td>
-                            <td>Cerca i substitueix; tipus i tamany de lletra; negreta, cursiva, subratllat, tachat; superíndex i subíndex</td>
+                            <td>Cerca i reemplaça (Cerca-ho tot); color de lletra i color de fons; negreta, cursiva, tatxat; superíndex i subíndex</td>
                         </tr>
                         <tr>
                             <td>S5-S6</td>
                             <td>DOCUMENT 3</td>
-                            <td>Estils de títol i subtítol; navegador de l'estructura</td>
+                            <td>Estils Títol, Encapçalament 1 i Encapçalament 2; navegador de l'estructura; moure paràgrafs</td>
                         </tr>
                         <tr>
                             <td>S7-S8</td>
                             <td>DOCUMENT 4</td>
-                            <td>Modificar estils; salt de pàgina; índex de contingut i actualització</td>
+                            <td>Modificar estils (Estils &gt; Edita l'estil); salt de pàgina; índex de contingut amb estils addicionals i actualització</td>
                         </tr>
                         <tr>
                             <td>S9-S10</td>
                             <td>DOCUMENT 5</td>
-                            <td>Llistes numerades i no numerades amb nivells; sagnat i interliniat</td>
+                            <td>Salt de pàgina i estils del text nou; llista de pics amb subnivells; llista numerada amb subpunts; actualitzar l'índex</td>
                         </tr>
                         <tr>
                             <td>S11-S12</td>
                             <td>DOCUMENT 6</td>
-                            <td>Taules; imatges, ordre i llegendes (caràtules)</td>
+                            <td>Inserir taules, afegir files, fusionar cel·les, colors de fons i de vores; inserir imatges, àncora, ajust i mida</td>
                         </tr>
                         <tr>
                             <td>S13-S14</td>
                             <td>DOCUMENT 7</td>
-                            <td>Encapçalament; peu amb numeració; hipervincle; exportar a PDF</td>
+                            <td>Hipervincles a webs; encapçalament; peu amb els camps Número de pàgina i Total de pàgines; exportar a PDF</td>
                         </tr>
                         <tr>
                             <td>S15</td>
-                            <td>Reforç, nous lliuraments i proves pendents</td>
+                            <td>Reforç, correcció del propi document i proves pendents</td>
                             <td></td>
                         </tr>
                         <tr>
                             <td>S16</td>
-                            <td>Missatge final i rescat</td>
+                            <td>Missatge final, rescat i lliurament final a Aules</td>
                             <td></td>
                         </tr>
                         <tr>
@@ -264,15 +255,18 @@
                 </table>
             </div>
 
-            <vf-text>Cada document: la primera sessió és demostració i pràctica guiada; la segona, prova, reforç i ampliació. Al final de cada parella de sessions hauria d'haver-se lliurat el document corresponent i introduït el codi.</vf-text>
+            <vf-text>Cada document: la primera sessió és demostració i pràctica guiada; la segona, prova, reforç i ampliació. Al final de cada parella de sessions l'alumne/a hauria d'haver introduït el codi corresponent i tindre el document guardat. El lliurament a Aules és únic, a la sessió 16.</vf-text>
         </vf-content>
 
         <!-- ============================================================ -->
         <vf-title level="2">Seguiment a Aules</vf-title>
         <vf-content>
             <vf-list>
-                <li>Creeu una tasca per document (DOCUMENT 1 … DOCUMENT 7) amb lliurament de fitxer. La del DOCUMENT 7 ha d'admetre dos fitxers (Writer i PDF).</li>
-                <li>Corregiu amb la rúbrica directament a cada tasca: el codi correcte indica que el document és, com a mínim, funcional; reviseu el format al fitxer lliurat.</li>
+                <li>Creeu <strong>una única tasca</strong>, <strong>LLIURAMENT FINAL</strong>, amb lliurament de fitxer que admeta dos fitxers (Writer i PDF) i data límit al final de la sessió 16. Cada alumne/a hi puja el document fins on haja arribat.</li>
+                <li>Demaneu que, en el text del lliurament, indiquen l'últim DOC superat a la plataforma: així sabeu fins on cal corregir.</li>
+                <li>El document passa per moltes sessions: assegureu-vos que l'alumnat el guarda en un lloc que es conserve d'una sessió a l'altra (carpeta personal, memòria USB, núvol). Si els ordinadors no ho garanteixen, podeu deixar que la tasca admeta canvis fins a la data límit i que hi pugen l'esborrany al final de cada sessió com a còpia de seguretat: només es corregeix el fitxer que hi haja en acabar el termini.</li>
+                <li>Corregiu el document lliurat amb la <a href="unitats/ofimatica/editor-textos2/situacio-aprenentatge.html">rúbrica de la situació d'aprenentatge</a> (4 nivells, de 0 a 3): cada prova té els seus ítems i les proves a què el document no arriba es puntuen amb 0. El codi correcte indica que el treball és, com a mínim, funcional; reviseu al fitxer que s'han usat les eines demanades (estils, índex automàtic, llistes, camps…).</li>
+                <li>Valoreu cada ítem en l'estat final del document. Alguns treballs canvien en proves posteriors: l'ordre del DOCUMENT 1 desapareix en el DOCUMENT 3 (valoreu-lo pel codi superat a la plataforma) i l'índex del DOCUMENT 4 s'ha d'actualitzar també en els documents 5 i 6.</li>
                 <li>Per a veure on està cada alumne/a, demaneu que mostre la barra de mòduls de la plataforma (els DOC superats es veuen en verd).</li>
                 <li>Qui ja ha superat una prova pot ajudar un company, però sense dir-li el codi.</li>
             </vf-list>
@@ -282,13 +276,13 @@
         <vf-title level="2">Errors típics per document</vf-title>
         <vf-content>
             <vf-list>
-                <li><strong>DOCUMENT 1</strong>: moure el paràgraf però deixar el text duplicat; esborrar una paraula equivocada; deixar espais dobles.</li>
-                <li><strong>DOCUMENT 2</strong>: confondre colors (roig/verd), comptar en majúscules o minúscules, aplicar el format a tota la línia en lloc de només el fragment, canviar el tamany però no el tipus, confondre superíndex amb subíndex.</li>
-                <li><strong>DOCUMENT 3</strong>: posar negreta i tamany gran manualment sense usar estils; confondre el nivell de títol i subtítol.</li>
-                <li><strong>DOCUMENT 4</strong>: fer l'índex a mà; no actualitzar l'índex després de canviar els títols; modificar cada títol per separat en lloc de l'estil; usar Intro repetit en lloc del salt de pàgina.</li>
-                <li><strong>DOCUMENT 5</strong>: escriure els números o els guions a mà; barrejar llista numerada i no numerada; sagnar amb espais; interliniat no aplicat al paràgraf correcte.</li>
-                <li><strong>DOCUMENT 6</strong>: files i columnes comptades malament (f=fila, c=columna); taula amb cel·les fusionades quan no toca; imatges en ordre equivocat; caràtules sense numeració automàtica.</li>
-                <li><strong>DOCUMENT 7</strong>: pujar només el document de Writer i no el PDF; encapçalament només a la primera pàgina; peu sense numeració; enllaç que sembla enllaç però no és actiu; coordenades transcrites amb error.</li>
+                <li><strong>DOCUMENT 1</strong>: moure el paràgraf però deixar el text duplicat; esborrar una paraula equivocada; deixar espais dobles; no deixar la línia en blanc entre pel·lícules; llegir també la inicial del títol «Pel·lícules disney».</li>
+                <li><strong>DOCUMENT 2</strong>: confondre colors (roig/verd), comptar en majúscules o minúscules, marcar «película» en tot el document i no només en les 4 pel·lícules indicades, aplicar el format a tota la línia en lloc de només el fragment, posar la negreta passant dels dos punts, confondre superíndex amb subíndex o aplicar-lo a la paraula «Enllaç».</li>
+                <li><strong>DOCUMENT 3</strong>: posar negreta i tamany gran manualment sense usar estils; confondre el nivell de títol i subtítol; deixar alguna pel·lícula fora del seu apartat; fer les operacions del codi sense respectar la prioritat (primer les multiplicacions).</li>
+                <li><strong>DOCUMENT 4</strong>: fer l'índex a mà; no marcar «Estils addicionals» i que l'índex no tinga el segon nivell; no actualitzar l'índex després del salt de pàgina; modificar cada títol per separat en lloc de l'estil; usar Intro repetit en lloc del salt de pàgina.</li>
+                <li><strong>DOCUMENT 5</strong>: escriure els números o els guions a mà; barrejar llista numerada i no numerada; fer els subnivells amb espais en lloc del Tabulador; deixar el text apegat amb un format diferent de Cos del text; no actualitzar l'índex amb els punts 7 i 8.</li>
+                <li><strong>DOCUMENT 6</strong>: files i columnes comptades malament (f=fila, c=columna); fusionar cel·les que no toca; oblidar el format de la capçalera; imatges que no queden dins de la cel·la perquè no estan ancorades al paràgraf; imatges massa grans que desplacen la taula; no actualitzar l'índex.</li>
+                <li><strong>DOCUMENT 7</strong>: oblidar el PDF en el lliurament final; encapçalament només a la primera pàgina; peu sense numeració; total de pàgines escrit a mà en lloc del camp; enllaç que sembla enllaç però no és actiu o adreça apegada com a text; coordenades transcrites amb error.</li>
             </vf-list>
         </vf-content>
 
@@ -307,7 +301,7 @@
         <vf-title level="2">Consells d'aula</vf-title>
         <vf-content>
             <vf-list>
-                <li>Sessió 1: reserveu temps per a l'accés a Aules i per a provar una pujada de fitxer.</li>
+                <li>Sessió 1: reserveu temps per a l'accés a Aules, per a provar una pujada de fitxer i, sobretot, per a decidir on guardarà cadascú el document perquè no es perda entre sessions.</li>
                 <li>Insistiu en llegir com s'ha d'escriure el codi: el robot no perdona les minúscules.</li>
                 <li>Mantingueu la ficció: és el robot qui accepta o rebutja els codis.</li>
                 <li>Feu una projecció de «l'estat del rescat» (proves superades per grup) per motivar sense posar noms.</li>
