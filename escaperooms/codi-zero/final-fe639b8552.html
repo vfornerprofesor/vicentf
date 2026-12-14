@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ca">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Codi Zero · Antivirus activat!</title>
+    <link rel="stylesheet" href="css/codi-zero.css">
+    <style>
+        .victoria {
+            text-align: center;
+        }
+
+        .victoria .gran {
+            margin: 10mm 0 4mm;
+            font-family: var(--cz-mono);
+            font-size: 30pt;
+            font-weight: bold;
+            color: var(--cz-verd);
+            letter-spacing: .06em;
+        }
+
+        .victoria .equip {
+            margin: 6mm 0;
+            font-size: 22pt;
+            font-weight: bold;
+            color: var(--cz-blau);
+        }
+
+        .victoria .emoji {
+            font-size: 54pt;
+            line-height: 1.2;
+        }
+
+        .premi {
+            margin: 8mm auto;
+            max-width: 140mm;
+            padding: 8mm;
+            border: 3px dashed var(--cz-roig);
+            border-radius: 14px;
+            background: var(--cz-groc-clar);
+            font-size: 14pt;
+        }
+
+        .signatura {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 22mm;
+        }
+
+        .signatura div {
+            width: 60mm;
+            padding-top: 4px;
+            border-top: 1px solid var(--cz-tinta);
+            font-size: 10pt;
+            color: var(--cz-suau);
+        }
+
+        .confeti {
+            position: fixed;
+            top: -20px;
+            font-size: 22px;
+            pointer-events: none;
+            animation: cau linear forwards;
+        }
+
+        @keyframes cau {
+            to {
+                transform: translateY(110vh) rotate(540deg);
+            }
+        }
+
+        @media print {
+            .confeti {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body class="cz">
+    <nav class="cz-eines">
+        <a class="secundari" href="index.html">← Terminal</a>
+        <button type="button" onclick="window.print()">🖨️ Imprimir el diploma</button>
+    </nav>
+
+    <section class="full victoria">
+        <header class="cz-cap">
+            <span class="logo">CODI_ZERO</span>
+            <span class="titol">Sistema restaurat</span>
+            <span class="num">8/8 ✔</span>
+        </header>
+
+        <div class="gran">ANTIVIRUS ACTIVAT</div>
+        <p class="emoji">🛡️💻🎉</p>
+        <p>El virus <b>BLACKOUT</b> ha sigut eliminat i les fotos del viatge de fi de curs estan a salvo.<br>
+            L'institut reconeix la feina de l'equip tècnic d'emergència:</p>
+
+        <div class="equip" id="equip">Equip tècnic</div>
+        <p id="temps" class="petit"></p>
+
+        <div class="premi no-imprimir">
+            <b>🍬 MOSTREU AQUESTA PANTALLA AL PROFESSORAT 🍫</b><br>
+            Teniu una <b>SORPRESA</b> dolça esperant-vos.<br>
+            <span class="petit">Recordeu dir quants comodins de pista vos queden!</span>
+        </div>
+
+        <p style="margin-top:10mm">Hem demostrat que sabem:</p>
+        <p>🔧 com és un ordinador per dins · ⌨️ quins són els perifèrics · 0️⃣1️⃣ què és el binari ·
+            💾 com es mesura la informació · 📁 què és cada tipus d'arxiu · 🔍 buscar informació a Internet ·
+            🔐 crear contrasenyes segures · ⚡ usar les dreceres de teclat</p>
+
+        <div class="signatura">
+            <div>Data</div>
+            <div>Professor/a</div>
+        </div>
+    </section>
+
+    <script>
+        (function () {
+            var s = {};
+            try { s = JSON.parse(localStorage.getItem('codi-zero-v1')) || {}; } catch (e) { }
+            if (s.equip) { document.getElementById('equip').textContent = 'Equip ' + s.equip; }
+            var n = 0;
+            for (var k in (s.proves || {})) { n++; }
+            if (n < 8) {
+                document.getElementById('temps').textContent = 'Atenció: este ordinador només té ' + n + ' de 8 proves registrades.';
+            }
+            // Confeti
+            var emojis = ['🍬', '🍫', '🎉', '⭐', '💻', '🍭'];
+            for (var i = 0; i < 40; i++) {
+                var e = document.createElement('span');
+                e.className = 'confeti';
+                e.textContent = emojis[i % emojis.length];
+                e.style.left = Math.random() * 100 + 'vw';
+                e.style.animationDuration = (2.5 + Math.random() * 3) + 's';
+                e.style.animationDelay = (Math.random() * 2) + 's';
+                document.body.appendChild(e);
+            }
+        })();
+    </script>
+</body>
+
+</html>

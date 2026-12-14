@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ca">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Codi Zero · Prova 7 · Contrasenyes</title>
+    <link rel="stylesheet" href="css/codi-zero.css">
+    <style>
+        .punts th,
+        .punts td {
+            text-align: center;
+            padding: 5px 3px;
+            font-size: 9.5pt;
+        }
+
+        .punts td.pw {
+            text-align: left;
+            font-family: var(--cz-mono);
+            font-size: 11pt;
+            white-space: nowrap;
+        }
+
+        .punts td {
+            height: 8mm;
+        }
+
+        .ordre {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin: 6px 0;
+            font-size: 10pt;
+        }
+
+        .ordre span.caixeta {
+            width: 10mm;
+            height: 10mm;
+        }
+    </style>
+</head>
+
+<body class="cz">
+    <nav class="cz-eines">
+        <a class="secundari" href="index.html">← Terminal</a>
+        <button type="button" onclick="window.print()">🖨️ Imprimir</button>
+    </nav>
+
+    <section class="full amb-codi" data-prova="7">
+        <header class="cz-cap">
+            <span class="logo">CODI_ZERO</span>
+            <span class="titol">Contrasenyes</span>
+            <span class="num">PROVA 7/8</span>
+        </header>
+        <div class="cz-equip"><span>Equip:</span><span>Hora d'inici:</span></div>
+
+        <p class="cz-missio"><strong>&gt; ALERTA:</strong> el virus va entrar perquè algú tenia una contrasenya molt
+            fàcil. Abans de tornar a engegar el servidor, hem de triar-ne una de forta. Quina és la més segura?</p>
+
+        <h2 class="cz">1. Les regles de puntuació</h2>
+        <div class="dues-col">
+            <ul class="cz-passos" style="margin:0">
+                <li><b>+1</b> si té <b>8</b> caràcters o més</li>
+                <li><b>+1</b> si té <b>12</b> caràcters o més</li>
+                <li><b>+1</b> si té <b>16</b> caràcters o més</li>
+                <li><b>+1</b> si té alguna <b>MAJÚSCULA</b></li>
+            </ul>
+            <ul class="cz-passos" style="margin:0">
+                <li><b>+1</b> si té alguna <b>minúscula</b></li>
+                <li><b>+1</b> si té algun <b>número</b></li>
+                <li><b>+1</b> si té algun <b>símbol</b> (! # - _ …)</li>
+                <li><b>−1</b> si conté un <b>nom</b> de persona o de lloc, o una <b>data</b></li>
+            </ul>
+        </div>
+
+        <h2 class="cz">2. Puntueu cada contrasenya <span class="petit" style="font-weight:normal">(compteu els caràcters un per un: símbols i números també compten)</span></h2>
+        <table class="cz punts">
+            <tr>
+                <th>Contrasenya</th><th>Lletra</th><th>≥ 8</th><th>≥ 12</th><th>≥ 16</th><th>MAJ</th><th>min</th><th>núm</th><th>símbol</th><th>−1</th><th>TOTAL</th>
+            </tr>
+            <tr><td class="pw">Tr3s-Gats-Blaus</td><td><b>R</b></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="pw">123456</td><td><b>S</b></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="pw">Pinya!Lluna7_Tren_Groc</td><td><b>A</b></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="pw">Gat#Verd</td><td><b>U</b></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="pw">maria2012</td><td><b>E</b></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td class="pw">Barcelona1</td><td><b>G</b></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </table>
+
+        <h2 class="cz">3. Ordeneu-les de la més dèbil a la més forta</h2>
+        <div class="ordre">
+            <span>més dèbil</span>
+            <span class="caixeta"></span><span class="caixeta"></span><span class="caixeta"></span>
+            <span class="caixeta"></span><span class="caixeta"></span><span class="caixeta"></span>
+            <span>més forta 💪</span>
+        </div>
+
+        <h2 class="cz">4. Comproveu-ho en línia <span class="cz-online">🔍 en línia</span></h2>
+        <p>Obriu un comprovador de contrasenyes, per exemple <span class="mono">security.org/how-secure-is-my-password</span>,
+            i proveu la més dèbil i la més forta. Quant de temps tardaria un ordinador a endevinar-les?</p>
+        <table class="cz">
+            <tr><td style="width:50%">Més dèbil: <span class="linia llarga"></span></td><td>Més forta: <span class="linia llarga"></span></td></tr>
+        </table>
+        <p class="cz-sabies">⚠️ <b>Mai escrigueu les vostres contrasenyes de veritat</b> en una web que no conegueu.
+            Proveu només contrasenyes inventades, com les d'este full. 💡 Una frase de 4 paraules soltes amb un número i
+            un símbol és fàcil de recordar i molt difícil d'endevinar.</p>
+
+        <div class="cz-codi">
+            <div class="etq">CODI DE LA PROVA 7<small>Les 6 lletres, de la contrasenya més dèbil a la més forta.</small></div>
+            <div class="caixes"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+    </section>
+</body>
+
+</html>

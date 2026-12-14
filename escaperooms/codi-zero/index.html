@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ca">
+
+<head>
+    <style>
+        /* Pantalla de carrega: evita el flaix de contingut sense estils
+           mentre header.html (que porta tot el CSS/JS propi) encara no ha
+           arribat. Colors en literal, no variables de general.css: eixe
+           fitxer encara no ha carregat en este punt. */
+        #loading {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #6d5fb3;
+            transition: opacity .3s ease;
+        }
+        #loading.vf-loading-hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+        #loading .vf-spinner {
+            width: 48px;
+            height: 48px;
+            border: 5px solid rgba(255, 255, 255, .35);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: vf-spin .8s linear infinite;
+        }
+
+        @keyframes vf-spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ---------- Terminal de Codi Zero ---------- */
+        .cz-terminal {
+            max-width: 860px;
+            margin: 0 auto 2rem;
+            padding: 18px 20px 20px;
+            background: #0e1520;
+            color: #c8f7dc;
+            border-radius: 14px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, .25);
+            font-family: "Courier New", Courier, monospace;
+        }
+
+        .cz-terminal.tremola {
+            animation: cz-tremola .35s;
+        }
+
+        @keyframes cz-tremola {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        .cz-terminal .cz-dalt {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            color: #7ee2b8;
+            font-weight: bold;
+            letter-spacing: .06em;
+        }
+
+        .cz-terminal .cz-dalt .punts span {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            margin-left: 5px;
+            border-radius: 50%;
+            background: #e74c3c;
+        }
+
+        .cz-terminal .cz-dalt .punts span:nth-child(2) { background: #f1c40f; }
+        .cz-terminal .cz-dalt .punts span:nth-child(3) { background: #2ecc71; }
+
+        .cz-progres {
+            height: 12px;
+            margin: 4px 0 12px;
+            background: #24324a;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        #cz-barra {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, #2ecc71, #7ee2b8);
+            transition: width .6s ease;
+        }
+
+        #cz-fragments {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .cz-frag {
+            padding: 6px 0 4px;
+            border: 2px dashed #3b4d6b;
+            border-radius: 8px;
+            text-align: center;
+            color: #3b4d6b;
+        }
+
+        .cz-frag b {
+            display: block;
+            font-size: 1.8rem;
+            line-height: 1.1;
+        }
+
+        .cz-frag small {
+            font-size: .75rem;
+        }
+
+        .cz-frag.ok {
+            border-style: solid;
+            border-color: #2ecc71;
+            color: #7ee2b8;
+            background: rgba(46, 204, 113, .1);
+        }
+
+        #cz-log {
+            height: 230px;
+            overflow-y: auto;
+            margin-bottom: 12px;
+            padding: 10px 12px;
+            background: #070b11;
+            border-radius: 8px;
+            font-size: .95rem;
+        }
+
+        .cz-l {
+            margin: 3px 0;
+        }
+
+        .cz-l.ok { color: #7ee2b8; }
+        .cz-l.error { color: #ff7b72; }
+        .cz-l.avis { color: #f1d36b; }
+        .cz-l.eco { color: #8aa0bd; }
+        .cz-l a { color: #9cd1ff; text-decoration: underline; }
+        .cz-l .gran { font-size: 1.4rem; color: #fff; }
+
+        .cz-terminal form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .cz-terminal input {
+            flex: 1;
+            min-width: 0;
+            padding: 10px 12px;
+            border: 2px solid #2ecc71;
+            border-radius: 8px;
+            background: #070b11;
+            color: #fff;
+            font: inherit;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: .12em;
+        }
+
+        .cz-terminal button {
+            padding: 10px 18px;
+            border: 0;
+            border-radius: 8px;
+            background: #2ecc71;
+            color: #0e1520;
+            font: inherit;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .cz-terminal button:hover { background: #7ee2b8; }
+
+        .cz-terminal label { display: block; margin-bottom: 6px; }
+
+        #cz-proves {
+            margin: 14px 0 0;
+            padding-left: 1.2rem;
+            font-size: .9rem;
+        }
+
+        #cz-proves a { color: #9cd1ff; }
+
+        #cz-final-ajuda {
+            margin-top: 10px;
+            color: #f1d36b;
+        }
+
+        .cz-terminal [hidden] { display: none !important; }
+
+        @media (max-width: 600px) {
+            #cz-fragments { grid-template-columns: repeat(4, 1fr); }
+        }
+    </style>
+    <base href="../../">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💻 Codi Zero: el virus de l'institut 🦠</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+
+    <div id="header"></div>
+    <script>
+        $('#header').load('header.html');
+    </script>
+
+</head>
+
+<body>
+    <div id="loading">
+        <div class="vf-spinner"></div>
+    </div>
+    <script>
+        // Xarxa de seguretat independent de header.html: si per qualsevol
+        // motiu no arriba a carregar (CDN caiguda, error de xarxa...), no
+        // ens quedem amb l'espera infinita.
+        setTimeout(function () {
+            var l = document.getElementById('loading');
+            if (l) { l.style.display = 'none'; }
+        }, 5000);
+    </script>
+
+    <div id="menu"></div>
+    <script>$('#menu').load('menu.html');</script>
+    <div id="content">
+        <vf-title level="1" centered>
+            💻 Codi Zero: el virus de l'institut 🦠
+        </vf-title>
+
+        <vf-content>
+            <vf-row>
+                <vf-col>
+                    <vf-title level="2">📜 Història</vf-title>
+                    <vf-text>Dilluns, 8:00 del matí. L'ordinador central de l'institut no arranca. En la pantalla només
+                        apareix un missatge en lletres roges:</vf-text>
+                    <vf-text><b>«SISTEMA BLOQUEJAT. Quan acabe la segona sessió esborraré totes les fotos del viatge de
+                            fi de curs. Ningú no em pot aturar.»</b></vf-text>
+                    <vf-text>Un virus desconegut ha entrat al servidor. La direcció ha convocat l'<b>equip tècnic
+                            d'emergència</b>: vosaltres. Teniu dues sessions per a recuperar els 8 fragments de la clau
+                        de l'antivirus abans que siga massa tard.</vf-text>
+                </vf-col>
+                <vf-col>
+                    <vf-title level="2">📍 Com funciona</vf-title>
+                    <vf-text>👥 Treballeu en equips de 3 o 4. Cada prova és un full en paper (en un sobre) o una pàgina
+                        que podeu obrir ací.</vf-text>
+                    <vf-text>🔐 Quan resolgueu una prova, escriviu el codi en el <b>terminal</b> de baix. Si és
+                        correcte, recuperareu un <b>fragment</b> de la clau i podreu passar a la prova següent.</vf-text>
+                    <vf-text>🔍 Les proves marcades amb una lupa necessiten l'ordinador per a buscar informació.</vf-text>
+                    <vf-text>🃏 Teniu <b>3 comodins de pista</b>. Gasteu-los bé: els que no useu sumen punts.</vf-text>
+                    <vf-text>🍫 Amb els 8 fragments formareu la paraula final… i hi ha premi!</vf-text>
+                </vf-col>
+            </vf-row>
+        </vf-content>
+
+        <vf-title level="2" centered>🖥️ Terminal de l'antivirus</vf-title>
+
+        <div class="cz-terminal">
+            <div class="cz-dalt">
+                <span>ANTIVIRUS://CODI_ZERO <span id="cz-nom-equip"></span></span>
+                <span class="punts"><span></span><span></span><span></span></span>
+            </div>
+
+            <div class="cz-progres"><div id="cz-barra"></div></div>
+            <div style="text-align:right; font-size:.85rem; margin-top:-8px; margin-bottom:8px">Clau recuperada:
+                <span id="cz-percent">0%</span></div>
+
+            <div id="cz-fragments"></div>
+
+            <div id="cz-log" aria-live="polite"></div>
+
+            <form id="cz-equip-form" autocomplete="off">
+                <label for="cz-equip-nom">&gt; Nom de l'equip:</label>
+                <div style="display:flex; gap:10px">
+                    <input id="cz-equip-nom" maxlength="30" required>
+                    <button type="submit">CONNECTAR</button>
+                </div>
+            </form>
+
+            <div id="cz-consola" hidden>
+                <form id="cz-form" autocomplete="off">
+                    <input id="cz-codi" placeholder="ESCRIVIU EL CODI" aria-label="Codi" spellcheck="false">
+                    <button type="submit">VALIDAR</button>
+                </form>
+                <p id="cz-final-ajuda" hidden>&gt; Ordeneu els 8 fragments i escriviu la PARAULA FINAL.</p>
+                <ul id="cz-proves"></ul>
+            </div>
+        </div>
+
+        <script src="escaperooms/codi-zero/js/terminal.js"></script>
+    </div>
+    <div id="footer"></div>
+    <script>$('#footer').load('footer.html');</script>
+
+</body>
+
+</html>

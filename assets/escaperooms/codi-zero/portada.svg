@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+  <rect width="640" height="400" fill="#0e1520"/>
+  <g fill="#1f8a70" opacity=".25" font-family="Courier New, monospace" font-size="18">
+    <text x="20" y="40">01000 00001 10010 00100 10111</text>
+    <text x="300" y="90">10010 00101 01101 00001</text>
+    <text x="20" y="360">CTRL+C CTRL+V 1946 1989 1998</text>
+    <text x="330" y="385">BIT BYTE KB MB GB TB</text>
+  </g>
+  <rect x="170" y="80" width="300" height="190" rx="14" fill="#1b2433" stroke="#7ee2b8" stroke-width="6"/>
+  <rect x="190" y="100" width="260" height="150" rx="6" fill="#070b11"/>
+  <rect x="290" y="270" width="60" height="30" fill="#1b2433"/>
+  <rect x="240" y="298" width="160" height="14" rx="6" fill="#1b2433" stroke="#7ee2b8" stroke-width="3"/>
+  <!-- cadenat -->
+  <path d="M296 165 v-18 a24 24 0 0 1 48 0 v18" fill="none" stroke="#7ee2b8" stroke-width="9"/>
+  <rect x="284" y="163" width="72" height="58" rx="8" fill="#7ee2b8"/>
+  <circle cx="320" cy="186" r="8" fill="#070b11"/>
+  <rect x="316" y="190" width="8" height="18" fill="#070b11"/>
+  <!-- virus -->
+  <g transform="translate(470 95)">
+    <g stroke="#e74c3c" stroke-width="6" stroke-linecap="round">
+      <line x1="0" y1="-48" x2="0" y2="48"/><line x1="-48" y1="0" x2="48" y2="0"/>
+      <line x1="-34" y1="-34" x2="34" y2="34"/><line x1="-34" y1="34" x2="34" y2="-34"/>
+    </g>
+    <circle r="32" fill="#e74c3c"/>
+    <circle cx="-10" cy="-6" r="6" fill="#0e1520"/><circle cx="12" cy="-6" r="6" fill="#0e1520"/>
+    <path d="M-12 14 q12 -10 24 0" stroke="#0e1520" stroke-width="4" fill="none"/>
+  </g>
+  <text x="320" y="352" fill="#7ee2b8" font-family="Courier New, monospace" font-weight="bold" font-size="34" text-anchor="middle">CODI_ZERO</text>
+</svg>

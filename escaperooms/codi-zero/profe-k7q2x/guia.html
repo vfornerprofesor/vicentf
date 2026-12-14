@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ca">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Codi Zero · Guia del professorat</title>
+    <link rel="stylesheet" href="../css/codi-zero.css">
+    <style>
+        .doc {
+            width: 210mm;
+            margin: 0 auto 24px;
+            padding: 14mm 16mm;
+            background: #fff;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, .15);
+        }
+
+        .doc h1 {
+            margin: 0 0 4px;
+            font-size: 20pt;
+            color: var(--cz-tinta);
+        }
+
+        .doc h2 {
+            margin: 22px 0 8px;
+            padding-bottom: 4px;
+            border-bottom: 2px solid var(--cz-blau);
+            font-size: 14pt;
+            color: var(--cz-blau);
+        }
+
+        .doc h3 {
+            margin: 14px 0 4px;
+            font-size: 12pt;
+            color: var(--cz-tinta);
+        }
+
+        .doc table.cz td.codi {
+            font-family: var(--cz-mono);
+            font-weight: bold;
+            font-size: 12pt;
+            color: var(--cz-verd);
+            white-space: nowrap;
+        }
+
+        .doc table.cz td.url {
+            font-family: var(--cz-mono);
+            font-size: 8.5pt;
+            word-break: break-all;
+        }
+
+        .doc a {
+            color: var(--cz-blau);
+        }
+
+        .sol {
+            padding: 6px 12px;
+            margin: 4px 0 8px;
+            border-left: 4px solid var(--cz-verd);
+            background: var(--cz-verd-clar);
+            font-size: 10.5pt;
+        }
+
+        .pista {
+            padding: 6px 12px;
+            margin: 4px 0 8px;
+            border-left: 4px solid #d4b84a;
+            background: var(--cz-groc-clar);
+            font-size: 10.5pt;
+        }
+
+        @media print {
+            .doc {
+                width: auto;
+                margin: 0;
+                padding: 12mm 14mm;
+                box-shadow: none;
+            }
+
+            .doc h2 {
+                break-after: avoid;
+            }
+
+            .sol,
+            .pista,
+            table.cz tr {
+                break-inside: avoid;
+            }
+
+            @page {
+                margin: 0;
+            }
+        }
+
+        @media screen and (max-width: 820px) {
+            .doc {
+                width: 100%;
+                padding: 18px 14px;
+            }
+        }
+    </style>
+</head>
+
+<body class="cz">
+    <nav class="cz-eines">
+        <a href="../index.html" class="secundari">Terminal de l'alumnat</a>
+        <a href="materials.html">📦 Materials per a imprimir</a>
+        <button type="button" onclick="window.print()">🖨️ Imprimir la guia</button>
+    </nav>
+
+    <article class="doc">
+        <h1>💻 Codi Zero: el virus de l'institut</h1>
+        <p class="petit">Escape room de 1r ESO (TRDR) · 2 sessions de 55 min · equips de 3-4 · Guia del professorat (no
+            enllaçada des de la web pública)</p>
+
+        <h2>1. Resum</h2>
+        <p>Un virus ha bloquejat el servidor de l'institut i amenaça d'esborrar les fotos del viatge de fi de curs.
+            Cada equip resol <b>8 proves en paper</b> sobre conceptes bàsics d'informàtica. Cada prova dona un
+            <b>codi</b> que s'escriu en un <b>terminal web</b>: si és correcte, el terminal dona un <b>fragment</b>
+            (una lletra) i desbloqueja la prova següent. Amb els 8 fragments es forma la paraula final,
+            <b>SORPRESA</b>, que obri la pantalla de victòria… i el premi dolç.</p>
+        <table class="cz">
+            <tr><th>Sabers</th><td>Maquinari (components), perifèrics d'entrada, eixida i E/S, sistema binari, unitats
+                    d'informació, arxius i extensions, cerca i contrast d'informació, contrasenyes segures i dreceres de
+                    teclat.</td></tr>
+            <tr><th>Eines en línia</th><td>Terminal de l'escape room, cercador i Viquipèdia (prova 6), extensions (prova
+                    5), comprovador de contrasenyes (prova 7), calculadora (prova 4) i Writer o el Bloc de notes (prova
+                    8).</td></tr>
+            <tr><th>Agrupament</th><td>Equips heterogenis de 3-4, amb un ordinador per equip. Rols opcionals:
+                    <b>lector/a</b> (llig en veu alta), <b>secretari/ària</b> (escriu en el full),
+                    <b>tècnic/a</b> (usa l'ordinador) i <b>portaveu</b> (demana els sobres i els comodins). Els rols
+                    roten a cada prova.</td></tr>
+        </table>
+
+        <h2>2. Preparació (abans de la sessió 1)</h2>
+        <ul>
+            <li><b>Imprimir</b> des de <a href="materials.html">materials.html</a> un joc per equip: full de l'equip i
+                proves 1 a 8. Una sola vegada: targetes de pista, comodins, etiquetes de sobres i full de seguiment.
+                En el diàleg d'impressió marqueu «Gràfics de fons» perquè isquen els colors.</li>
+            <li><b>Sobres</b>: 8 per equip, numerats amb les etiquetes. Dins de cada sobre va la prova del mateix
+                número. El sobre 1 es reparteix obert al principi.</li>
+            <li><b>Comodins</b>: 3 per equip.</li>
+            <li><b>Ordinadors</b>: obriu el terminal <span class="mono">vicentf.webprofes.com/escaperooms/codi-zero/</span>
+                en un ordinador per equip. El progrés es guarda <b>en eixe navegador</b> (localStorage): en la sessió 2
+                cada equip ha de tornar al <b>mateix ordinador</b> amb el mateix usuari. Si cal, apunteu quin ordinador
+                té cada equip en el full de seguiment.</li>
+            <li><b>Reiniciar un ordinador</b> (proves o una altra classe): obriu
+                <span class="mono">…/codi-zero/index.html?reinicia</span> i confirmeu.</li>
+            <li><b>Premi</b>: una bossa de xuxes o de xocolatines per equip, o una caixa «cofre» amb una porció per
+                alumne/a. ⚠️ <b>Pregunteu abans per al·lèrgies i intoleràncies</b> (gluten, lactosa, fruits secs) i
+                per si algú no menja gelatina de porc. Tingueu alternatives (xuxes sense gluten, «halal», adhesius o
+                un punt positiu).</li>
+        </ul>
+
+        <h2>3. Temporització</h2>
+        <h3>Sessió 1 (55 min)</h3>
+        <table class="cz">
+            <tr><th style="width:22mm">Minuts</th><th>Què es fa</th></tr>
+            <tr><td>0-8</td><td>Equips i rols. Lectura dramatitzada de la història (projectada) i normes: comodins,
+                    sobres i terminal. Cada equip connecta el seu nom en el terminal.</td></tr>
+            <tr><td>8-18</td><td>Prova 1 · Desmunta l'ordinador</td></tr>
+            <tr><td>18-28</td><td>Prova 2 · Entrada o eixida?</td></tr>
+            <tr><td>28-40</td><td>Prova 3 · Missatge en binari</td></tr>
+            <tr><td>40-50</td><td>Prova 4 · Quant hi cap?</td></tr>
+            <tr><td>50-55</td><td>Punt de control: es guarden els sobres i els fulls en la carpeta de l'equip, s'apunta
+                    en el full de seguiment la prova on ha arribat cada equip i es recullen els comodins.</td></tr>
+        </table>
+        <h3>Sessió 2 (55 min)</h3>
+        <table class="cz">
+            <tr><th style="width:22mm">Minuts</th><th>Què es fa</th></tr>
+            <tr><td>0-3</td><td>Recordatori. Cada equip torna al seu ordinador: el terminal recorda el progrés.</td></tr>
+            <tr><td>3-11</td><td>Prova 5 · L'arxiu sospitós (o les proves pendents de la sessió 1)</td></tr>
+            <tr><td>11-23</td><td>Prova 6 · Detectius de la història 🔍</td></tr>
+            <tr><td>23-35</td><td>Prova 7 · Contrasenyes 🔍</td></tr>
+            <tr><td>35-43</td><td>Prova 8 · Dreceres màgiques 💻</td></tr>
+            <tr><td>43-48</td><td>Paraula final, pantalla de victòria i premi.</td></tr>
+            <tr><td>48-55</td><td>Tancament: correcció conjunta en veu alta de les proves que han costat més i una
+                    pregunta de reflexió per equip («Què heu après que no sabíeu?», «Quina contrasenya canviaríeu
+                    hui?»).</td></tr>
+        </table>
+        <p class="petit">Si un equip va retardat, en la sessió 2 podeu donar-li un comodí extra o deixar que salte la
+            part 2 de la prova 4 o la part 4 de la prova 7, que no entren en el codi.</p>
+
+        <h2>4. Codis, fragments i enllaços</h2>
+        <p>El terminal accepta els codis en majúscules o minúscules, amb accents o sense i amb espais. Els codis no
+            estan escrits en el codi font de la web: només el seu resum (hash). Si un equip no pot usar l'ordinador,
+            valideu el codi vosaltres amb esta taula i doneu-li el fragment i el sobre.</p>
+        <table class="cz">
+            <tr><th>Prova</th><th>Codi</th><th>Fragment</th><th>Enllaç de la prova (s'obri amb el codi de l'anterior)</th></tr>
+            <tr><td>1 · Desmunta l'ordinador</td><td class="codi">CABLES</td><td class="codi">R</td><td class="url"><a href="../prova-1.html">escaperooms/codi-zero/prova-1.html</a></td></tr>
+            <tr><td>2 · Entrada o eixida?</td><td class="codi">77</td><td class="codi">S</td><td class="url"><a href="../p-c719614297.html">escaperooms/codi-zero/p-c719614297.html</a></td></tr>
+            <tr><td>3 · Missatge en binari</td><td class="codi">HARDWARE</td><td class="codi">A</td><td class="url"><a href="../p-7740f842b6.html">escaperooms/codi-zero/p-7740f842b6.html</a></td></tr>
+            <tr><td>4 · Quant hi cap?</td><td class="codi">2758</td><td class="codi">O</td><td class="url"><a href="../p-783fb241ae.html">escaperooms/codi-zero/p-783fb241ae.html</a></td></tr>
+            <tr><td>5 · L'arxiu sospitós</td><td class="codi">BLACKOUT</td><td class="codi">E</td><td class="url"><a href="../p-1b1736f66e.html">escaperooms/codi-zero/p-1b1736f66e.html</a></td></tr>
+            <tr><td>6 · Detectius de la història</td><td class="codi">468998</td><td class="codi">P</td><td class="url"><a href="../p-e8a1e104c2.html">escaperooms/codi-zero/p-e8a1e104c2.html</a></td></tr>
+            <tr><td>7 · Contrasenyes</td><td class="codi">SEGURA</td><td class="codi">S</td><td class="url"><a href="../p-837a7556db.html">escaperooms/codi-zero/p-837a7556db.html</a></td></tr>
+            <tr><td>8 · Dreceres màgiques</td><td class="codi">PROTEGIT</td><td class="codi">R</td><td class="url"><a href="../p-95b47d8ebf.html">escaperooms/codi-zero/p-95b47d8ebf.html</a></td></tr>
+            <tr><td><b>Paraula final</b> (anagrama de R S A O E P S R)</td><td class="codi">SORPRESA</td><td>—</td><td class="url"><a href="../final-fe639b8552.html">escaperooms/codi-zero/final-fe639b8552.html</a></td></tr>
+        </table>
+        <p class="petit">El terminal només accepta la paraula final quan aquell ordinador té les 8 proves superades.</p>
+
+        <h2>5. Solucionari i pistes</h2>
+
+        <h3>Prova 1 · Desmunta l'ordinador → CABLES</h3>
+        <div class="sol"><b>Dibuix:</b> 1 placa base · 2 memòria RAM · 3 font d'alimentació · 4 disc dur · 5 processador
+            (CPU) · 6 targeta gràfica · 7 ventilador.<br>
+            <b>Pistes:</b> 1 CPU <b>C</b> · 2 RAM <b>A</b> · 3 disc dur/SSD <b>B</b> · 4 font <b>L</b> · 5 targeta
+            gràfica <b>E</b> · 6 placa base <b>S</b>. No s'usen el ventilador (O) ni la targeta de xarxa (T).</div>
+        <div class="pista">🃏 La RAM i el disc guarden dades, però només un les manté quan apagueu l'ordinador. El
+            ventilador i la targeta de xarxa no s'usen. El codi és una paraula que es pot connectar a un endoll.</div>
+
+        <h3>Prova 2 · Entrada o eixida? → 77</h3>
+        <div class="sol"><b>Entrada (blau, 9):</b> teclat, micròfon, escàner, ratolí, càmera web (fila 1 sencera),
+            lector de codis de barres, comandament de videojocs, tauleta gràfica i lector d'empremtes → formen un
+            <b>7</b>.<br>
+            <b>E/S (X, 7):</b> memòria USB, pantalla tàctil, disc dur extern, impressora multifunció, auriculars amb
+            micròfon, ulleres de realitat virtual i encaminador.<br>
+            <b>Eixida (blanc, 9):</b> monitor, altaveus, impressora, projector, auriculars, impressora 3D, televisor,
+            barra de so i plotter.<br>
+            <i>Debat interessant:</i> alguns comandaments vibren (eixida), i l'encaminador és un dispositiu de
+            comunicació. Per al codi, compten com en la llista.</div>
+        <div class="pista">🃏 Pregunteu-vos: «Jo li done informació a l'ordinador o ell me la dona a mi?». La
+            primera fila sencera és d'entrada. Els aparells que guarden dades (USB, disc extern) són d'E/S.</div>
+
+        <h3>Prova 3 · Missatge en binari → HARDWARE</h3>
+        <div class="sol">01000 = 8 = H · 00001 = 1 = A · 10010 = 18 = R · 00100 = 4 = D · 10111 = 23 = W · 00001 = A ·
+            10010 = R · 00101 = 5 = E.</div>
+        <div class="pista">🃏 Només sumeu els valors on hi ha un 1. Exemple: 10010 → 16 + 2 = 18 → R. La paraula és el
+            nom en anglés de la part física de l'ordinador.</div>
+
+        <h3>Prova 4 · Quant hi cap? → 2758</h3>
+        <div class="sol"><b>Ordre:</b> bit &lt; byte &lt; KB &lt; MB &lt; GB &lt; TB.<br>
+            <b>Unitats:</b> missatge → bytes · foto → MB · mòbil → GB.<br>
+            <b>Càlculs:</b> a) 8 · b) 1000 ÷ 4 = 250 · c) 1000 ÷ 2 = 500 · d) 10 000 ÷ 5 = 2000.
+            8 + 250 + 500 + 2000 = <b>2758</b>.</div>
+        <div class="pista">🃏 Passeu tot a la mateixa unitat abans de dividir: 1 GB = 1000 MB, 1 TB = 1000 GB,
+            10 GB = 10 000 MB. El codi té 4 xifres.</div>
+
+        <h3>Prova 5 · L'arxiu sospitós → BLACKOUT</h3>
+        <div class="sol">.jpg imatge <b>B</b> · .mp3 música <b>L</b> · .mp4 vídeo <b>A</b> · .odt text (Writer)
+            <b>C</b> · .ods full de càlcul (Calc) <b>K</b> · .odp presentació (Impress) <b>O</b> · .pdf <b>U</b> ·
+            .zip comprimit <b>T</b>. L'arxiu 9 és un <b>programa (.exe)</b> disfressat de foto: si s'obri, s'executa
+            el virus.</div>
+        <div class="pista">🃏 .odt és de Writer, .ods de Calc i .odp d'Impress (com .docx, .xlsx i .pptx de
+            Microsoft). El codi és el nom del virus i comença per B.</div>
+
+        <h3>Prova 6 · Detectius de la història → 468998</h3>
+        <div class="sol">ENIAC: presentat al públic el <b>1946</b> · Proposta de la WWW de Tim Berners-Lee al CERN:
+            <b>1989</b> · Fundació de Google: <b>1998</b>.<br>
+            Extres: CPU = <i>Central Processing Unit</i> (unitat central de processament). Ada Lovelace (segle XIX)
+            va escriure el primer algorisme pensat per a una màquina: se la considera la primera programadora.<br>
+            <i>Errors típics:</i> 1945 per a l'ENIAC (any en què es va acabar de construir) o 1990-1991 per a la web
+            (primera web en funcionament). Aprofiteu-ho per a parlar de llegir la pregunta amb atenció i contrastar
+            fonts.</div>
+        <div class="pista">🃏 Busqueu amb paraules clau: «ENIAC presentació», «Tim Berners-Lee proposta WWW»,
+            «Google fundació». Els tres anys són del segle XX i van en ordre de més antic a més nou.</div>
+
+        <h3>Prova 7 · Contrasenyes → SEGURA</h3>
+        <div class="sol">
+            <table class="cz" style="margin:4px 0">
+                <tr><th>Contrasenya</th><th>Punts</th><th>Lletra</th></tr>
+                <tr><td class="mono">123456</td><td>només número = 1</td><td><b>S</b></td></tr>
+                <tr><td class="mono">maria2012</td><td>≥8, min, núm (3) − 1 (nom i data) = 2</td><td><b>E</b></td></tr>
+                <tr><td class="mono">Barcelona1</td><td>≥8, MAJ, min, núm (4) − 1 (lloc) = 3</td><td><b>G</b></td></tr>
+                <tr><td class="mono">Gat#Verd</td><td>≥8, MAJ, min, símbol = 4</td><td><b>U</b></td></tr>
+                <tr><td class="mono">Tr3s-Gats-Blaus</td><td>15 caràcters: ≥8, ≥12, MAJ, min, núm, símbol = 6</td><td><b>R</b></td></tr>
+                <tr><td class="mono">Pinya!Lluna7_Tren_Groc</td><td>22 caràcters: ≥8, ≥12, ≥16, MAJ, min, núm, símbol = 7</td><td><b>A</b></td></tr>
+            </table>
+            Recordeu en veu alta: mai s'escriuen contrasenyes reals en webs de prova.</div>
+        <div class="pista">🃏 La més dèbil és 123456 i la més forta és la més llarga. Només maria2012 i Barcelona1
+            resten un punt. Compteu els caràcters amb el dit: Tr3s-Gats-Blaus en té 15.</div>
+
+        <h3>Prova 8 · Dreceres màgiques → PROTEGIT</h3>
+        <div class="sol">Copiar Ctrl+C <b>P</b> · Enganxar Ctrl+V <b>R</b> · Retallar Ctrl+X <b>O</b> · Desfer Ctrl+Z
+            <b>T</b> · Guardar Ctrl+S <b>E</b> · Imprimir Ctrl+P <b>G</b> · Seleccionar-ho tot Ctrl+A <b>I</b> ·
+            Cercar Ctrl+F <b>T</b>. No s'usen Alt+F4 (N) ni Alt+Tab (M).</div>
+        <div class="pista">🃏 Proveu-les de veritat en Writer: seleccioneu una paraula, Ctrl+C, aneu a un altre lloc i
+            Ctrl+V. La paraula final indica com queda el servidor quan s'acaba el virus.</div>
+
+        <h3>Paraula final → SORPRESA</h3>
+        <div class="sol">Fragments en l'ordre de les proves: R S A O E P S R. Anagrama: <b>SORPRESA</b>.</div>
+        <div class="pista">🃏 Comença per S i acaba per A. És el que vos espera si guanyeu…</div>
+
+        <h2>6. Gestió de l'aula</h2>
+        <ul>
+            <li><b>Comodins:</b> cada equip en té 3. Quan en gasta un, llegiu-li la pista de la prova (o doneu-li la
+                targeta). Cada comodí que sobra al final val 1 punt per al rànquing.</li>
+            <li><b>Equip encallat més de 5 minuts:</b> feu una pregunta que l'ajude («Quina part de l'ordinador
+                s'esborra en apagar-lo?») abans de gastar un comodí.</li>
+            <li><b>Equips ràpids:</b> el repte extra de la prova 3, inventar una contrasenya de 7 punts o ajudar un
+                altre equip sense dir la solució.</li>
+            <li><b>Validar a mà:</b> si un ordinador falla, comproveu el codi amb la taula de l'apartat 4, apunteu el
+                fragment en el full de l'equip i doneu-li el sobre.</li>
+            <li><b>Premi:</b> tots els equips que acaben reben premi. L'ordre de recollida depèn del rànquing (proves
+                superades, comodins que els sobren i hora d'acabar). Els equips que no acaben poden tenir un premi
+                xicotet de consolació.</li>
+        </ul>
+
+        <h2>7. Avaluació (opcional)</h2>
+        <p>Si voleu que compte en la nota, podeu fer una observació per equip amb tres ítems (0-3 cadascun):
+            <b>proves superades</b>, <b>treball en equip</b> (tots participen, respecten els rols) i <b>ús responsable
+            de les eines en línia</b> (cerca amb paraules clau i fonts, cap contrasenya real). El full de l'equip
+            omplit serveix d'evidència.</p>
+    </article>
+</body>
+
+</html>

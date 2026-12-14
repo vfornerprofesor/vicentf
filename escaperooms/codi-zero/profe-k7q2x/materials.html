@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ca">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Codi Zero · Materials per a imprimir</title>
+    <link rel="stylesheet" href="../css/codi-zero.css">
+    <style>
+        .avis-carrega {
+            max-width: 210mm;
+            margin: 0 auto 16px;
+            padding: 10px 14px;
+            background: #fff;
+            border-radius: 8px;
+            font-size: 10.5pt;
+        }
+
+        .registre td {
+            height: 11mm;
+        }
+
+        .comodins-equip {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .comodins-equip span {
+            width: 22mm;
+            height: 14mm;
+            border: 2px dashed #d4b84a;
+            border-radius: 6px;
+            background: var(--cz-groc-clar);
+            text-align: center;
+            font-size: 18pt;
+            line-height: 14mm;
+        }
+
+        .final-caixes {
+            display: flex;
+            gap: 6px;
+        }
+
+        .final-caixes span {
+            width: 14mm;
+            height: 15mm;
+            border: 2px solid var(--cz-verd);
+            border-radius: 5px;
+        }
+
+        /* Targetes retallables */
+        .retalla {
+            display: grid;
+            gap: 0;
+        }
+
+        .retalla > div {
+            border: 1px dashed #8a94a6;
+            padding: 6mm;
+        }
+
+        .pistes {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .pistes > div {
+            min-height: 52mm;
+            font-size: 10.5pt;
+        }
+
+        .pistes b.t {
+            display: block;
+            margin-bottom: 4px;
+            color: #9a7d12;
+            font-family: var(--cz-mono);
+        }
+
+        .tokens {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .tokens > div {
+            height: 30mm;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: var(--cz-groc-clar);
+            text-align: center;
+            font-family: var(--cz-mono);
+            font-weight: bold;
+            font-size: 10pt;
+        }
+
+        .tokens > div span {
+            font-size: 22pt;
+        }
+
+        .sobres {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .sobres > div {
+            height: 30mm;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sobres .n {
+            width: 18mm;
+            height: 18mm;
+            border-radius: 50%;
+            background: var(--cz-tinta);
+            color: #7ee2b8;
+            text-align: center;
+            line-height: 18mm;
+            font-family: var(--cz-mono);
+            font-weight: bold;
+            font-size: 18pt;
+            flex: none;
+        }
+
+        .sobres small {
+            display: block;
+            color: var(--cz-suau);
+        }
+
+        .seguiment th,
+        .seguiment td {
+            text-align: center;
+            height: 11mm;
+        }
+
+        .seguiment td:first-child {
+            text-align: left;
+            width: 45mm;
+        }
+    </style>
+</head>
+
+<body class="cz">
+    <nav class="cz-eines">
+        <a href="guia.html" class="secundari">← Guia del professorat</a>
+        <button type="button" onclick="window.print()">🖨️ Imprimir-ho tot</button>
+    </nav>
+    <p class="avis-carrega no-imprimir">Per a cada equip: <b>full de l'equip + proves 1 a 8</b> (9 fulls). Una sola
+        vegada: <b>targetes de pista, comodins, etiquetes de sobres i full de seguiment</b>. En el diàleg
+        d'impressió, trieu les pàgines que vulgueu i activeu «Gràfics de fons».
+        <span id="estat-carrega">Carregant les proves…</span></p>
+
+    <!-- ============ FULL DE L'EQUIP ============ -->
+    <section class="full">
+        <header class="cz-cap">
+            <span class="logo">CODI_ZERO</span>
+            <span class="titol">Full de l'equip tècnic</span>
+            <span class="num">1r ESO</span>
+        </header>
+
+        <p class="cz-missio"><strong>&gt; SISTEMA BLOQUEJAT.</strong> Quan acabe la segona sessió esborraré totes les
+            fotos del viatge de fi de curs. Ningú no em pot aturar. <br><strong>— ??????</strong></p>
+
+        <p>Un virus desconegut ha entrat al servidor de l'institut. Vosaltres sou l'<b>equip tècnic d'emergència</b>.
+            Resoleu les 8 proves, escriviu cada codi en el <b>terminal</b> i recupereu els 8 fragments de la clau de
+            l'antivirus.</p>
+
+        <h2 class="cz">L'equip</h2>
+        <table class="cz">
+            <tr><th style="width:40mm">Nom de l'equip</th><td colspan="3"></td></tr>
+            <tr><th>Membres</th><td></td><td></td><td></td></tr>
+            <tr><th>Ordinador núm.</th><td colspan="3"></td></tr>
+        </table>
+        <p class="petit">Rols (canvien a cada prova): 📖 lector/a · ✏️ secretari/ària · 💻 tècnic/a · 📣 portaveu</p>
+
+        <h2 class="cz">Normes</h2>
+        <ul class="cz-passos">
+            <li>Només es pot obrir el sobre que el terminal vos diga.</li>
+            <li>Tot l'equip participa: el portaveu és l'únic que s'alça a demanar coses.</li>
+            <li>L'ordinador s'usa per al terminal i per a les proves amb 🔍 o 💻.</li>
+            <li>Teniu 3 comodins de pista. Els que no gasteu sumen punts al final.</li>
+            <li>Mai escriviu contrasenyes reals en cap web.</li>
+        </ul>
+
+        <h2 class="cz">Registre de l'antivirus</h2>
+        <table class="cz registre">
+            <tr><th style="width:18mm">Prova</th><th>Codi</th><th style="width:26mm">Fragment</th><th style="width:28mm">Hora</th></tr>
+            <tr><td>1</td><td></td><td></td><td></td></tr>
+            <tr><td>2</td><td></td><td></td><td></td></tr>
+            <tr><td>3</td><td></td><td></td><td></td></tr>
+            <tr><td>4</td><td></td><td></td><td></td></tr>
+            <tr><td>5</td><td></td><td></td><td></td></tr>
+            <tr><td>6</td><td></td><td></td><td></td></tr>
+            <tr><td>7</td><td></td><td></td><td></td></tr>
+            <tr><td>8</td><td></td><td></td><td></td></tr>
+        </table>
+
+        <div class="dues-col" style="align-items:center; margin-top:8px">
+            <div>
+                <h3 class="cz">Comodins gastats (ratlleu-los)</h3>
+                <div class="comodins-equip"><span>🃏</span><span>🃏</span><span>🃏</span></div>
+            </div>
+            <div>
+                <h3 class="cz">PARAULA FINAL</h3>
+                <div class="final-caixes"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ PROVES 1-8 (es carreguen de les pàgines de cada prova) ============ -->
+    <div id="proves"></div>
+
+    <!-- ============ TARGETES DE PISTA (professorat) ============ -->
+    <section class="full">
+        <header class="cz-cap">
+            <span class="logo">CODI_ZERO</span>
+            <span class="titol">Targetes de pista (professorat)</span>
+            <span class="num">✂️</span>
+        </header>
+        <div class="retalla pistes">
+            <div><b class="t">🃏 PROVA 1 · Desmunta l'ordinador</b>La RAM i el disc guarden dades, però només un les manté
+                quan apagueu l'ordinador. El ventilador i la targeta de xarxa no s'usen. El codi és una paraula que es
+                pot connectar a un endoll.</div>
+            <div><b class="t">🃏 PROVA 2 · Entrada o eixida?</b>Pregunteu-vos: «Jo li done informació a l'ordinador o
+                ell me la dona a mi?». La primera fila sencera és d'entrada. Els aparells que guarden dades (USB, disc
+                extern) són d'E/S.</div>
+            <div><b class="t">🃏 PROVA 3 · Missatge en binari</b>Només sumeu els valors on hi ha un 1. Exemple: 10010 →
+                16 + 2 = 18 → R. La paraula és el nom en anglés de la part física de l'ordinador.</div>
+            <div><b class="t">🃏 PROVA 4 · Quant hi cap?</b>Passeu tot a la mateixa unitat abans de dividir: 1 GB = 1000
+                MB, 1 TB = 1000 GB, 10 GB = 10 000 MB. El codi té 4 xifres.</div>
+            <div><b class="t">🃏 PROVA 5 · L'arxiu sospitós</b>.odt és de Writer, .ods de Calc i .odp d'Impress (com
+                .docx, .xlsx i .pptx de Microsoft). El codi és el nom del virus i comença per B.</div>
+            <div><b class="t">🃏 PROVA 6 · Detectius de la història</b>Busqueu amb paraules clau: «ENIAC presentació»,
+                «Tim Berners-Lee proposta WWW», «Google fundació». Els tres anys són del segle XX i van de més antic a
+                més nou.</div>
+            <div><b class="t">🃏 PROVA 7 · Contrasenyes</b>La més dèbil és 123456 i la més forta és la més llarga. Només
+                maria2012 i Barcelona1 resten un punt. Tr3s-Gats-Blaus té 15 caràcters.</div>
+            <div><b class="t">🃏 PROVA 8 · Dreceres màgiques</b>Proveu-les de veritat en Writer: seleccioneu una paraula,
+                Ctrl+C, aneu a un altre lloc i Ctrl+V. La paraula final diu com queda el servidor sense el virus.</div>
+        </div>
+    </section>
+
+    <!-- ============ COMODINS I ETIQUETES DE SOBRES ============ -->
+    <section class="full">
+        <header class="cz-cap">
+            <span class="logo">CODI_ZERO</span>
+            <span class="titol">Comodins i etiquetes de sobres</span>
+            <span class="num">✂️</span>
+        </header>
+        <h2 class="cz">Comodins de pista (3 per equip · 4 equips)</h2>
+        <div class="retalla tokens">
+            <div><span>🃏</span>COMODÍ DE PISTA</div><div><span>🃏</span>COMODÍ DE PISTA</div><div><span>🃏</span>COMODÍ DE PISTA</div><div><span>🃏</span>COMODÍ DE PISTA</div>
+            <div><span>🃏</span>COMODÍ DE PISTA</div><div><span>🃏</span>COMODÍ DE PISTA</div><div><span>🃏</span>COMODÍ DE PISTA</div><div><span>🃏</span>COMODÍ DE PISTA</div>
+            <div><span>🃏</span>COMODÍ DE PISTA</div><div><span>🃏</span>COMODÍ DE PISTA</div><div><span>🃏</span>COMODÍ DE PISTA</div><div><span>🃏</span>COMODÍ DE PISTA</div>
+        </div>
+        <h2 class="cz">Etiquetes dels sobres (un joc per equip)</h2>
+        <div class="retalla sobres">
+            <div><span class="n">1</span><div><b>Desmunta l'ordinador</b><small>Obriu-lo quan comence l'escape room.</small></div></div>
+            <div><span class="n">2</span><div><b>Entrada o eixida?</b><small>No l'obriu fins que el terminal ho diga.</small></div></div>
+            <div><span class="n">3</span><div><b>Missatge en binari</b><small>No l'obriu fins que el terminal ho diga.</small></div></div>
+            <div><span class="n">4</span><div><b>Quant hi cap?</b><small>No l'obriu fins que el terminal ho diga.</small></div></div>
+            <div><span class="n">5</span><div><b>L'arxiu sospitós</b><small>No l'obriu fins que el terminal ho diga.</small></div></div>
+            <div><span class="n">6</span><div><b>Detectius de la història 🔍</b><small>No l'obriu fins que el terminal ho diga.</small></div></div>
+            <div><span class="n">7</span><div><b>Contrasenyes 🔍</b><small>No l'obriu fins que el terminal ho diga.</small></div></div>
+            <div><span class="n">8</span><div><b>Dreceres màgiques 💻</b><small>No l'obriu fins que el terminal ho diga.</small></div></div>
+        </div>
+    </section>
+
+    <!-- ============ FULL DE SEGUIMENT ============ -->
+    <section class="full">
+        <header class="cz-cap">
+            <span class="logo">CODI_ZERO</span>
+            <span class="titol">Full de seguiment de la classe</span>
+            <span class="num">PROFE</span>
+        </header>
+        <div class="cz-equip"><span>Grup:</span><span>Data sessió 1:</span><span>Data sessió 2:</span></div>
+        <table class="cz seguiment">
+            <tr><th>Equip (ordinador)</th><th>P1</th><th>P2</th><th>P3</th><th>P4</th><th>P5</th><th>P6</th><th>P7</th><th>P8</th><th>Final</th><th>Comodins que sobren</th><th>Hora</th></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </table>
+
+        <h2 class="cz">Codis (per a validar a mà)</h2>
+        <table class="cz">
+            <tr><th>P1</th><th>P2</th><th>P3</th><th>P4</th><th>P5</th><th>P6</th><th>P7</th><th>P8</th><th>Final</th></tr>
+            <tr class="mono" style="font-weight:bold">
+                <td>CABLES</td><td>77</td><td>HARDWARE</td><td>2758</td><td>BLACKOUT</td><td>468998</td><td>SEGURA</td><td>PROTEGIT</td><td>SORPRESA</td>
+            </tr>
+            <tr class="mono"><td>R</td><td>S</td><td>A</td><td>O</td><td>E</td><td>P</td><td>S</td><td>R</td><td>—</td></tr>
+        </table>
+        <p class="petit">Rànquing: 1r proves superades · 2n comodins que sobren · 3r hora d'acabar.</p>
+    </section>
+
+    <script>
+        // Carrega les 8 proves des de les seues pàgines (una sola font per a cada prova).
+        (function () {
+            var PAGINES = ['prova-1.html', 'p-c719614297.html', 'p-7740f842b6.html', 'p-783fb241ae.html',
+                'p-1b1736f66e.html', 'p-e8a1e104c2.html', 'p-837a7556db.html', 'p-95b47d8ebf.html'];
+            var desti = document.getElementById('proves');
+            var estat = document.getElementById('estat-carrega');
+
+            Promise.all(PAGINES.map(function (p) {
+                return fetch('../' + p).then(function (r) {
+                    if (!r.ok) { throw new Error(p); }
+                    return r.text();
+                });
+            })).then(function (textos) {
+                var vistos = {};
+                textos.forEach(function (html) {
+                    var doc = new DOMParser().parseFromString(html, 'text/html');
+                    doc.querySelectorAll('head style').forEach(function (s) {
+                        if (!vistos[s.textContent]) {
+                            vistos[s.textContent] = true;
+                            document.head.appendChild(s.cloneNode(true));
+                        }
+                    });
+                    doc.querySelectorAll('section.full').forEach(function (s) {
+                        desti.appendChild(document.importNode(s, true));
+                    });
+                });
+                estat.textContent = '✔ Proves carregades.';
+            }).catch(function (e) {
+                estat.textContent = '⚠️ No s\'ha pogut carregar ' + e.message +
+                    '. Obriu esta pàgina des del servidor (no com a fitxer local).';
+            });
+        })();
+    </script>
+</body>
+
+</html>

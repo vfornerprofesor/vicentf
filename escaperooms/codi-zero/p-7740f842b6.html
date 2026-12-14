@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ca">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Codi Zero · Prova 3 · Missatge en binari</title>
+    <link rel="stylesheet" href="css/codi-zero.css">
+    <style>
+        .bombetes {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 6px 0;
+        }
+
+        .bombetes div {
+            width: 24mm;
+            padding: 6px 0;
+            border: 2px solid var(--cz-tinta);
+            border-radius: 8px;
+            text-align: center;
+            font-family: var(--cz-mono);
+            font-weight: bold;
+        }
+
+        .bombetes div.on {
+            background: #ffe680;
+        }
+
+        .bombetes small {
+            display: block;
+            font-weight: normal;
+            font-size: 9pt;
+        }
+
+        .abc td {
+            padding: 3px 0;
+            text-align: center;
+            font-family: var(--cz-mono);
+            font-size: 10pt;
+        }
+
+        .abc tr:nth-child(odd) td {
+            font-weight: bold;
+            background: var(--cz-blau-clar);
+        }
+
+        .missatge td.bin {
+            font-family: var(--cz-mono);
+            font-size: 14pt;
+            letter-spacing: .25em;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body class="cz">
+    <nav class="cz-eines">
+        <a class="secundari" href="index.html">← Terminal</a>
+        <button type="button" onclick="window.print()">🖨️ Imprimir</button>
+    </nav>
+
+    <section class="full amb-codi" data-prova="3">
+        <header class="cz-cap">
+            <span class="logo">CODI_ZERO</span>
+            <span class="titol">Missatge en binari</span>
+            <span class="num">PROVA 3/8</span>
+        </header>
+        <div class="cz-equip"><span>Equip:</span><span>Hora d'inici:</span></div>
+
+        <p class="cz-missio"><strong>&gt; MISSATGE INTERCEPTAT:</strong> hem capturat un missatge que el virus s'envia
+            a si mateix. Està escrit en <b>binari</b>, l'idioma dels ordinadors: només zeros i uns.</p>
+
+        <h2 class="cz">Com es llig el binari?</h2>
+        <p>Cada posició és una bombeta amb un valor. Si hi ha un <b>1</b>, la bombeta està encesa i el seu valor es
+            suma. Si hi ha un <b>0</b>, està apagada i no compta.</p>
+
+        <div class="bombetes">
+            <div>0<small>val 16</small></div>
+            <div class="on">1<small>val 8</small></div>
+            <div class="on">1<small>val 4</small></div>
+            <div>0<small>val 2</small></div>
+            <div class="on">1<small>val 1</small></div>
+        </div>
+        <p class="centre mono"><b>01101</b> → 8 + 4 + 1 = <b>13</b> → la lletra número 13 és la <b>M</b></p>
+
+        <table class="cz abc">
+            <tr><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td></tr>
+            <tr><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td></tr>
+            <tr><td>N</td><td>O</td><td>P</td><td>Q</td><td>R</td><td>S</td><td>T</td><td>U</td><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td></tr>
+            <tr><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td></tr>
+        </table>
+
+        <h2 class="cz">Desxifra el missatge</h2>
+        <table class="cz missatge">
+            <tr><th style="width:10mm">#</th><th>Binari</th><th>Suma (16 · 8 · 4 · 2 · 1)</th><th style="width:20mm">Número</th><th class="lletra">Lletra</th></tr>
+            <tr><td>1</td><td class="bin">01000</td><td></td><td></td><td></td></tr>
+            <tr><td>2</td><td class="bin">00001</td><td></td><td></td><td></td></tr>
+            <tr><td>3</td><td class="bin">10010</td><td></td><td></td><td></td></tr>
+            <tr><td>4</td><td class="bin">00100</td><td></td><td></td><td></td></tr>
+            <tr><td>5</td><td class="bin">10111</td><td></td><td></td><td></td></tr>
+            <tr><td>6</td><td class="bin">00001</td><td></td><td></td><td></td></tr>
+            <tr><td>7</td><td class="bin">10010</td><td></td><td></td><td></td></tr>
+            <tr><td>8</td><td class="bin">00101</td><td></td><td></td><td></td></tr>
+        </table>
+
+        <p class="cz-sabies">💡 <b>Sabies que…?</b> Cada 0 o 1 és un <b>bit</b>. Amb 8 bits es forma un <b>byte</b>,
+            que és el que ocupa una lletra en un arxiu de text. <b>Repte extra:</b> escriviu la inicial del vostre nom
+            en binari: <span class="linia"></span></p>
+
+        <div class="cz-codi">
+            <div class="etq">CODI DE LA PROVA 3<small>Les 8 lletres del missatge, en ordre.</small></div>
+            <div class="caixes"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+    </section>
+</body>
+
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ca">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Codi Zero · Prova 2 · Entrada o eixida?</title>
+    <link rel="stylesheet" href="css/codi-zero.css">
+    <style>
+        .graella {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0;
+            margin: 8px auto 10px;
+            border: 3px solid var(--cz-tinta);
+            max-width: 175mm;
+        }
+
+        .graella div {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            aspect-ratio: 1.15;
+            padding: 4px;
+            border: 1px solid var(--cz-vora);
+            text-align: center;
+            font-size: 10pt;
+            line-height: 1.15;
+        }
+
+        .graella div b {
+            display: block;
+            font-size: 20pt;
+            line-height: 1.2;
+            font-weight: normal;
+        }
+
+        .llegenda {
+            display: flex;
+            gap: 6px 18px;
+            justify-content: center;
+            flex-wrap: wrap;
+            font-size: 10.5pt;
+        }
+
+        .llegenda > span {
+            display: inline-block;
+            white-space: nowrap;
+        }
+
+        .llegenda .mostra {
+            margin-right: 6px;
+            vertical-align: middle;
+            text-align: center;
+            font-style: normal;
+            line-height: 14px;
+        }
+
+        .mostra {
+            display: inline-block;
+            width: 22px;
+            height: 16px;
+            border: 1px solid var(--cz-tinta);
+        }
+    </style>
+</head>
+
+<body class="cz">
+    <nav class="cz-eines">
+        <a class="secundari" href="index.html">← Terminal</a>
+        <button type="button" onclick="window.print()">🖨️ Imprimir</button>
+    </nav>
+
+    <section class="full amb-codi" data-prova="2">
+        <header class="cz-cap">
+            <span class="logo">CODI_ZERO</span>
+            <span class="titol">Entrada o eixida?</span>
+            <span class="num">PROVA 2/8</span>
+        </header>
+        <div class="cz-equip"><span>Equip:</span><span>Hora d'inici:</span></div>
+
+        <p class="cz-missio"><strong>&gt; ALERTA:</strong> el virus ha barrejat tots els perifèrics de l'aula. El
+            servidor només acceptarà ordres si sabem quins aparells li <b>envien</b> informació i quins la
+            <b>reben</b>.</p>
+
+        <ul class="cz-passos">
+            <li><b>Entrada:</b> envia informació <i>cap a</i> l'ordinador (tu li dones dades).</li>
+            <li><b>Eixida:</b> trau informació <i>de</i> l'ordinador (te la mostra o la fa sonar o la imprimeix).</li>
+            <li><b>Entrada i eixida (E/S):</b> fa les dues coses.</li>
+        </ul>
+
+        <div class="llegenda">
+            <span><i class="mostra" style="background:#2b5ea7"></i> Pinta de <b>blau</b> les caselles d'ENTRADA</span>
+            <span><i class="mostra" style="background:#fff">✗</i> Marca amb una <b>X</b> les d'E/S</span>
+            <span><i class="mostra" style="background:#fff"></i> Deixa en <b>blanc</b> les d'EIXIDA</span>
+        </div>
+
+        <div class="graella">
+            <div><b>⌨️</b>Teclat</div>
+            <div><b>🎤</b>Micròfon</div>
+            <div><b>📠</b>Escàner</div>
+            <div><b>🖱️</b>Ratolí</div>
+            <div><b>📷</b>Càmera web</div>
+
+            <div><b>🖥️</b>Monitor</div>
+            <div><b>🔌</b>Memòria USB</div>
+            <div><b>🔊</b>Altaveus</div>
+            <div><b>🏷️</b>Lector de codis de barres</div>
+            <div><b>🖨️</b>Impressora</div>
+
+            <div><b>📱</b>Pantalla tàctil</div>
+            <div><b>📽️</b>Projector</div>
+            <div><b>🎮</b>Comandament de videojocs</div>
+            <div><b>🎧</b>Auriculars</div>
+            <div><b>💽</b>Disc dur extern</div>
+
+            <div><b>🧊</b>Impressora 3D</div>
+            <div><b>✍️</b>Tauleta gràfica (per a dibuixar)</div>
+            <div><b>🖨️</b>Impressora multifunció (imprimeix i escaneja)</div>
+            <div><b>📺</b>Televisor</div>
+            <div><b>🎧</b>Auriculars amb micròfon</div>
+
+            <div><b>☝️</b>Lector d'empremtes</div>
+            <div><b>🔈</b>Barra de so</div>
+            <div><b>🥽</b>Ulleres de realitat virtual</div>
+            <div><b>📐</b>Plotter (impressora gegant de plànols)</div>
+            <div><b>📶</b>Encaminador (router)</div>
+        </div>
+
+        <table class="cz" style="width:auto; margin: 0 auto;">
+            <tr>
+                <th>Quin número forma el color blau?</th><td style="width:22mm"></td>
+                <th>Quantes caselles tenen una X?</th><td style="width:22mm"></td>
+            </tr>
+        </table>
+
+        <div class="cz-codi">
+            <div class="etq">CODI DE LA PROVA 2<small>Primer el número que forma el blau i després quantes X heu posat.</small></div>
+            <div class="caixes"><span></span><span></span></div>
+        </div>
+    </section>
+</body>
+
+</html>

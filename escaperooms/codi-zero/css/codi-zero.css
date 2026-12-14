@@ -1,0 +1,359 @@
+/* Codi Zero · escape room de 1r ESO
+   Fulls A4 per a imprimir o per a vore en pantalla.
+   Cada <section class="full"> és una pàgina A4. */
+
+:root {
+    --cz-tinta: #1b2433;
+    --cz-suau: #5b6577;
+    --cz-blau: #1d4e89;
+    --cz-blau-clar: #e6eef8;
+    --cz-verd: #1f8a70;
+    --cz-verd-clar: #e3f4ee;
+    --cz-roig: #c0392b;
+    --cz-roig-clar: #fbe9e7;
+    --cz-groc-clar: #fff6d6;
+    --cz-vora: #c9d1dc;
+    --cz-fons: #dfe4ea;
+    --cz-mono: "Courier New", Courier, monospace;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+body.cz {
+    margin: 0;
+    padding: 24px 0;
+    background: var(--cz-fons);
+    color: var(--cz-tinta);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 11.5pt;
+    line-height: 1.4;
+}
+
+/* ---------- Barra d'eines (només en pantalla) ---------- */
+.cz-eines {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 0 auto 18px;
+}
+
+.cz-eines a,
+.cz-eines button {
+    padding: 8px 16px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--cz-blau);
+    color: #fff;
+    font: inherit;
+    font-size: 10.5pt;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.cz-eines a.secundari {
+    background: #fff;
+    color: var(--cz-blau);
+    border: 1px solid var(--cz-blau);
+}
+
+/* ---------- Full A4 ---------- */
+.full {
+    position: relative;
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto 24px;
+    padding: 14mm 15mm 16mm;
+    background: #fff;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, .15);
+    overflow: hidden;
+}
+
+@page {
+    size: A4;
+    margin: 0;
+}
+
+@media print {
+    body.cz {
+        padding: 0;
+        background: #fff;
+    }
+
+    .cz-eines,
+    .no-imprimir {
+        display: none !important;
+    }
+
+    .full {
+        margin: 0;
+        box-shadow: none;
+        height: 297mm;
+        page-break-after: always;
+        break-after: page;
+    }
+
+    .full:last-of-type {
+        page-break-after: auto;
+        break-after: auto;
+    }
+}
+
+@media screen and (max-width: 820px) {
+    .full {
+        width: 100%;
+        min-height: 0;
+        padding: 18px 16px 24px;
+    }
+}
+
+/* ---------- Capçalera de cada full ---------- */
+.cz-cap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    padding: 8px 12px;
+    background: var(--cz-tinta);
+    color: #fff;
+    border-radius: 8px;
+}
+
+.cz-cap .logo {
+    font-family: var(--cz-mono);
+    font-weight: bold;
+    font-size: 13pt;
+    letter-spacing: .08em;
+    color: #7ee2b8;
+}
+
+.cz-cap .titol {
+    flex: 1;
+    font-size: 15pt;
+    font-weight: 700;
+}
+
+.cz-cap .num {
+    padding: 2px 10px;
+    border: 2px solid #7ee2b8;
+    border-radius: 999px;
+    font-family: var(--cz-mono);
+    font-weight: bold;
+    color: #7ee2b8;
+    white-space: nowrap;
+}
+
+.cz-equip {
+    display: flex;
+    gap: 18px;
+    margin-bottom: 10px;
+    font-size: 10pt;
+    color: var(--cz-suau);
+}
+
+.cz-equip span {
+    flex: 1;
+    border-bottom: 1px dotted var(--cz-suau);
+}
+
+h2.cz,
+h3.cz {
+    margin: 12px 0 6px;
+    color: var(--cz-blau);
+}
+
+h2.cz {
+    font-size: 13pt;
+}
+
+h3.cz {
+    font-size: 11.5pt;
+}
+
+.full p {
+    margin: 4px 0 8px;
+}
+
+/* ---------- Caixes ---------- */
+.cz-missio {
+    margin: 0 0 10px;
+    padding: 8px 12px;
+    background: var(--cz-roig-clar);
+    border-left: 5px solid var(--cz-roig);
+    border-radius: 4px;
+    font-family: var(--cz-mono);
+    font-size: 10.5pt;
+}
+
+.cz-missio strong {
+    color: var(--cz-roig);
+}
+
+.cz-passos {
+    margin: 6px 0 10px;
+    padding: 8px 12px 8px 30px;
+    background: var(--cz-blau-clar);
+    border-radius: 6px;
+}
+
+.cz-passos li {
+    margin: 2px 0;
+}
+
+.cz-sabies {
+    margin: 10px 0;
+    padding: 8px 12px;
+    background: var(--cz-groc-clar);
+    border: 1px dashed #d4b84a;
+    border-radius: 6px;
+    font-size: 10pt;
+}
+
+.cz-online {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: var(--cz-verd);
+    color: #fff;
+    font-size: 9pt;
+    font-weight: 600;
+    vertical-align: middle;
+}
+
+/* ---------- Taules ---------- */
+table.cz {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6px 0 10px;
+    font-size: 10.5pt;
+}
+
+table.cz th,
+table.cz td {
+    padding: 5px 7px;
+    border: 1px solid var(--cz-vora);
+    vertical-align: middle;
+}
+
+table.cz th {
+    background: var(--cz-blau-clar);
+    text-align: left;
+}
+
+table.cz td.buit {
+    min-width: 28mm;
+}
+
+table.cz td.lletra,
+table.cz th.lletra {
+    width: 14mm;
+    text-align: center;
+}
+
+.caixeta {
+    display: inline-block;
+    width: 8mm;
+    height: 8mm;
+    border: 1.5px solid var(--cz-tinta);
+    border-radius: 3px;
+    vertical-align: middle;
+}
+
+/* ---------- Codi de la prova (peu) ---------- */
+.cz-codi {
+    position: absolute;
+    left: 15mm;
+    right: 15mm;
+    bottom: 12mm;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 14px;
+    background: var(--cz-verd-clar);
+    border: 2px solid var(--cz-verd);
+    border-radius: 10px;
+}
+
+.cz-codi .etq {
+    font-weight: 700;
+    color: var(--cz-verd);
+    line-height: 1.2;
+}
+
+.cz-codi .etq small {
+    display: block;
+    font-weight: normal;
+    color: var(--cz-suau);
+    font-size: 9pt;
+}
+
+.cz-codi .caixes {
+    display: flex;
+    gap: 5px;
+    flex: 1;
+    justify-content: flex-end;
+}
+
+.cz-codi .caixes span {
+    width: 10mm;
+    height: 11mm;
+    background: #fff;
+    border: 2px solid var(--cz-verd);
+    border-radius: 4px;
+}
+
+/* En pantalla estreta el peu ja no pot ser absolut */
+@media screen and (max-width: 820px) {
+    .cz-codi {
+        position: static;
+        margin-top: 16px;
+        flex-wrap: wrap;
+    }
+
+    .cz-codi .caixes span {
+        width: 30px;
+        height: 34px;
+    }
+}
+
+/* Deixa lloc al peu del codi */
+.full.amb-codi {
+    padding-bottom: 40mm;
+}
+
+/* ---------- Utilitats ---------- */
+.dues-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.mono {
+    font-family: var(--cz-mono);
+}
+
+.centre {
+    text-align: center;
+}
+
+.petit {
+    font-size: 9.5pt;
+    color: var(--cz-suau);
+}
+
+.linia {
+    display: inline-block;
+    min-width: 30mm;
+    border-bottom: 1px solid var(--cz-tinta);
+}
+
+.linia.llarga {
+    min-width: 70mm;
+}

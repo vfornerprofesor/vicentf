@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ca">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Codi Zero · Prova 5 · L'arxiu sospitós</title>
+    <link rel="stylesheet" href="css/codi-zero.css">
+    <style>
+        .carpeta td.arxiu {
+            font-family: var(--cz-mono);
+            font-size: 11pt;
+        }
+
+        .tipus {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin: 6px 0 10px;
+        }
+
+        .tipus span {
+            padding: 5px 8px;
+            border: 1px solid var(--cz-vora);
+            border-radius: 6px;
+            background: var(--cz-blau-clar);
+        }
+
+        .sospitos {
+            background: var(--cz-roig-clar);
+        }
+    </style>
+</head>
+
+<body class="cz">
+    <nav class="cz-eines">
+        <a class="secundari" href="index.html">← Terminal</a>
+        <button type="button" onclick="window.print()">🖨️ Imprimir</button>
+    </nav>
+
+    <section class="full amb-codi" data-prova="5">
+        <header class="cz-cap">
+            <span class="logo">CODI_ZERO</span>
+            <span class="titol">L'arxiu sospitós</span>
+            <span class="num">PROVA 5/8</span>
+        </header>
+        <div class="cz-equip"><span>Equip:</span><span>Hora d'inici:</span></div>
+
+        <p class="cz-missio"><strong>&gt; ALERTA:</strong> hem entrat en la carpeta compartida de 1r ESO. El virus s'hi
+            amaga, disfressat d'arxiu normal. L'<b>extensió</b> (les lletres després del punt) ens diu de quin tipus
+            és cada arxiu… i ens ajudarà a desemmascarar-lo.</p>
+
+        <h2 class="cz">1. Tipus d'arxiu (cada tipus té una lletra secreta)</h2>
+        <div class="tipus">
+            <span>💻 Programa <b class="mono">[X]</b></span>
+            <span>🎵 Música <b class="mono">[L]</b></span>
+            <span>📊 Full de càlcul <b class="mono">[K]</b></span>
+            <span>🖼️ Imatge <b class="mono">[B]</b></span>
+            <span>📕 PDF <b class="mono">[U]</b></span>
+            <span>🎬 Vídeo <b class="mono">[A]</b></span>
+            <span>📽️ Presentació <b class="mono">[O]</b></span>
+            <span>🗜️ Arxiu comprimit <b class="mono">[T]</b></span>
+            <span>📝 Document de text <b class="mono">[C]</b></span>
+        </div>
+
+        <h2 class="cz">2. Què hi ha en la carpeta?</h2>
+        <p>Escriviu de quin tipus és cada arxiu i la seua lletra secreta. Podeu buscar en Internet les extensions que no
+            conegueu <span class="cz-online">🔍 en línia</span></p>
+        <table class="cz carpeta">
+            <tr><th style="width:8mm">#</th><th>Arxiu</th><th>Tipus</th><th>Amb quin programa l'obriríeu?</th><th class="lletra">Lletra</th></tr>
+            <tr><td>1</td><td class="arxiu">vacances.jpg</td><td></td><td></td><td></td></tr>
+            <tr><td>2</td><td class="arxiu">canco_favorita.mp3</td><td></td><td></td><td></td></tr>
+            <tr><td>3</td><td class="arxiu">gol_final.mp4</td><td></td><td></td><td></td></tr>
+            <tr><td>4</td><td class="arxiu">redaccio.odt</td><td></td><td></td><td></td></tr>
+            <tr><td>5</td><td class="arxiu">notes.ods</td><td></td><td></td><td></td></tr>
+            <tr><td>6</td><td class="arxiu">exposicio.odp</td><td></td><td></td><td></td></tr>
+            <tr><td>7</td><td class="arxiu">horari.pdf</td><td></td><td></td><td></td></tr>
+            <tr><td>8</td><td class="arxiu">fotos_excursio.zip</td><td></td><td></td><td></td></tr>
+            <tr class="sospitos"><td>9</td><td class="arxiu">fotos_viatge.jpg.exe</td><td></td><td></td><td></td></tr>
+        </table>
+
+        <h2 class="cz">3. Desemmascareu el virus</h2>
+        <p>L'arxiu 9 sembla una foto, però <b>la que mana és l'última extensió</b>. Què passaria si algú li fera doble
+            clic? <span class="linia llarga"></span></p>
+        <p style="border-bottom:1px solid var(--cz-tinta); height:7mm"></p>
+
+        <p class="cz-sabies">💡 <b>Consell de seguretat:</b> no obriu mai arxius <b>.exe</b> que vos arriben per correu
+            o per missatge, encara que semblen fotos o vídeos. Si dubteu, pregunteu abans.</p>
+
+        <div class="cz-codi">
+            <div class="etq">CODI DE LA PROVA 5<small>Les lletres dels arxius 1 a 8, en ordre. És el nom del virus!</small></div>
+            <div class="caixes"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+    </section>
+</body>
+
+</html>

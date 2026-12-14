@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ca">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Codi Zero · Prova 1 · Desmunta l'ordinador</title>
+    <link rel="stylesheet" href="css/codi-zero.css">
+</head>
+
+<body class="cz">
+    <nav class="cz-eines">
+        <a class="secundari" href="index.html">← Terminal</a>
+        <button type="button" onclick="window.print()">🖨️ Imprimir</button>
+    </nav>
+
+    <section class="full amb-codi" data-prova="1">
+        <header class="cz-cap">
+            <span class="logo">CODI_ZERO</span>
+            <span class="titol">Desmunta l'ordinador</span>
+            <span class="num">PROVA 1/8</span>
+        </header>
+        <div class="cz-equip"><span>Equip:</span><span>Hora d'inici:</span></div>
+
+        <p class="cz-missio"><strong>&gt; ALERTA:</strong> el virus ha apagat el servidor de l'institut. Per a engegar-lo
+            de nou, l'equip tècnic ha d'obrir la caixa i saber què fa cada peça. Si les confoneu, el servidor no
+            arrancarà.</p>
+
+        <h2 class="cz">1. Posa nom a les peces</h2>
+        <p>Escriu al costat de cada número el nom de la peça. Tens els noms en el banc de paraules de baix.</p>
+
+        <div class="dues-col" style="grid-template-columns: 1.45fr 1fr; align-items: center;">
+            <svg viewBox="0 0 600 340" role="img" aria-label="Interior d'un ordinador amb 7 peces numerades"
+                style="width:100%; height:auto;">
+                <!-- Caixa -->
+                <rect x="8" y="8" width="584" height="324" rx="14" fill="#eef1f5" stroke="#1b2433" stroke-width="4" />
+                <!-- Font d'alimentació (3) -->
+                <rect x="28" y="26" width="170" height="86" rx="6" fill="#c9d1dc" stroke="#1b2433" stroke-width="3" />
+                <circle cx="80" cy="69" r="30" fill="#fff" stroke="#1b2433" stroke-width="3" />
+                <path d="M80 45 L80 93 M56 69 L104 69 M63 52 L97 86 M97 52 L63 86" stroke="#1b2433" stroke-width="2" />
+                <path d="M150 44 l-14 26 h12 l-8 24 l22 -32 h-12 l10 -18 z" fill="#f4c430" stroke="#1b2433" stroke-width="2" />
+                <!-- Disc dur (4) -->
+                <rect x="28" y="214" width="170" height="96" rx="8" fill="#c9d1dc" stroke="#1b2433" stroke-width="3" />
+                <circle cx="100" cy="262" r="34" fill="#fff" stroke="#1b2433" stroke-width="3" />
+                <circle cx="100" cy="262" r="6" fill="#1b2433" />
+                <line x1="150" y1="232" x2="112" y2="258" stroke="#1b2433" stroke-width="5" stroke-linecap="round" />
+                <!-- Placa base (1) -->
+                <rect x="222" y="26" width="350" height="284" rx="6" fill="#bfe3cf" stroke="#1b2433" stroke-width="3" />
+                <path d="M240 300 h60 v-30 h40 M480 40 v40 h70 M240 120 h40 v60" stroke="#6aa88a" stroke-width="3" fill="none" />
+                <!-- CPU (5) -->
+                <rect x="262" y="52" width="92" height="92" rx="4" fill="#9aa5b1" stroke="#1b2433" stroke-width="3" />
+                <rect x="282" y="72" width="52" height="52" fill="#d8dde3" stroke="#1b2433" stroke-width="2" />
+                <g stroke="#1b2433" stroke-width="2">
+                    <line x1="272" y1="52" x2="272" y2="44" /><line x1="290" y1="52" x2="290" y2="44" />
+                    <line x1="308" y1="52" x2="308" y2="44" /><line x1="326" y1="52" x2="326" y2="44" />
+                    <line x1="344" y1="52" x2="344" y2="44" />
+                    <line x1="272" y1="144" x2="272" y2="152" /><line x1="290" y1="144" x2="290" y2="152" />
+                    <line x1="308" y1="144" x2="308" y2="152" /><line x1="326" y1="144" x2="326" y2="152" />
+                    <line x1="344" y1="144" x2="344" y2="152" />
+                </g>
+                <!-- RAM (2) -->
+                <rect x="386" y="44" width="14" height="118" fill="#2b5ea7" stroke="#1b2433" stroke-width="2" />
+                <rect x="408" y="44" width="14" height="118" fill="#2b5ea7" stroke="#1b2433" stroke-width="2" />
+                <g fill="#f4c430"><rect x="389" y="60" width="8" height="10" /><rect x="389" y="84" width="8" height="10" /><rect x="389" y="108" width="8" height="10" /><rect x="389" y="132" width="8" height="10" /><rect x="411" y="60" width="8" height="10" /><rect x="411" y="84" width="8" height="10" /><rect x="411" y="108" width="8" height="10" /><rect x="411" y="132" width="8" height="10" /></g>
+                <!-- Ventilador (7) -->
+                <circle cx="512" cy="98" r="40" fill="#fff" stroke="#1b2433" stroke-width="3" />
+                <path d="M512 98 q-6 -30 18 -30 M512 98 q30 -6 30 18 M512 98 q6 30 -18 30 M512 98 q-30 6 -30 -18" stroke="#1b2433" stroke-width="3" fill="none" />
+                <!-- Targeta gràfica (6) -->
+                <rect x="252" y="214" width="300" height="56" rx="6" fill="#3a3f47" stroke="#1b2433" stroke-width="3" />
+                <circle cx="330" cy="242" r="20" fill="#9aa5b1" stroke="#fff" stroke-width="2" />
+                <circle cx="420" cy="242" r="20" fill="#9aa5b1" stroke="#fff" stroke-width="2" />
+                <rect x="252" y="270" width="160" height="10" fill="#f4c430" stroke="#1b2433" stroke-width="2" />
+                <!-- Números -->
+                <g font-family="Arial" font-weight="bold" font-size="22" text-anchor="middle">
+                    <circle cx="540" cy="292" r="17" fill="#c0392b" /><text x="540" y="300" fill="#fff">1</text>
+                    <circle cx="452" cy="60" r="17" fill="#c0392b" /><text x="452" y="68" fill="#fff">2</text>
+                    <circle cx="180" cy="130" r="17" fill="#c0392b" /><text x="180" y="138" fill="#fff">3</text>
+                    <circle cx="180" cy="196" r="17" fill="#c0392b" /><text x="180" y="204" fill="#fff">4</text>
+                    <circle cx="308" cy="178" r="17" fill="#c0392b" /><text x="308" y="186" fill="#fff">5</text>
+                    <circle cx="500" cy="242" r="17" fill="#c0392b" /><text x="500" y="250" fill="#fff">6</text>
+                    <circle cx="560" cy="160" r="17" fill="#c0392b" /><text x="560" y="168" fill="#fff">7</text>
+                </g>
+            </svg>
+
+            <table class="cz">
+                <tr><th style="width:12mm">Núm.</th><th>Nom de la peça</th></tr>
+                <tr><td class="centre">1</td><td class="buit"></td></tr>
+                <tr><td class="centre">2</td><td class="buit"></td></tr>
+                <tr><td class="centre">3</td><td class="buit"></td></tr>
+                <tr><td class="centre">4</td><td class="buit"></td></tr>
+                <tr><td class="centre">5</td><td class="buit"></td></tr>
+                <tr><td class="centre">6</td><td class="buit"></td></tr>
+                <tr><td class="centre">7</td><td class="buit"></td></tr>
+            </table>
+        </div>
+
+        <h3 class="cz">Banc de paraules (cada peça té una lletra secreta)</h3>
+        <table class="cz">
+            <tr>
+                <td>Targeta de xarxa <b class="mono">[T]</b></td>
+                <td>Memòria RAM <b class="mono">[A]</b></td>
+                <td>Ventilador <b class="mono">[O]</b></td>
+                <td>Placa base <b class="mono">[S]</b></td>
+            </tr>
+            <tr>
+                <td>Processador (CPU) <b class="mono">[C]</b></td>
+                <td>Font d'alimentació <b class="mono">[L]</b></td>
+                <td>Disc dur / SSD <b class="mono">[B]</b></td>
+                <td>Targeta gràfica <b class="mono">[E]</b></td>
+            </tr>
+        </table>
+
+        <h2 class="cz">2. Qui fa què?</h2>
+        <p>Llig cada pista, decideix de quina peça parla i escriu la seua <b>lletra secreta</b>. Una peça del dibuix i una del banc no s'usen.</p>
+        <table class="cz">
+            <tr><th style="width:8mm">#</th><th>Pista</th><th class="lletra">Lletra</th></tr>
+            <tr><td>1</td><td>És el «cervell»: fa els càlculs i executa les instruccions dels programes.</td><td></td></tr>
+            <tr><td>2</td><td>Guarda les dades dels programes oberts mentre treballes. Quan apagues l'ordinador, s'esborra.</td><td></td></tr>
+            <tr><td>3</td><td>Guarda els arxius per sempre (fotos, treballs, jocs), encara que apagues l'ordinador.</td><td></td></tr>
+            <tr><td>4</td><td>Agafa el corrent de l'endoll i el prepara perquè funcionen totes les peces.</td><td></td></tr>
+            <tr><td>5</td><td>Crea les imatges que veus en la pantalla. Als jugadors els agrada que siga molt potent.</td><td></td></tr>
+            <tr><td>6</td><td>És la placa gran on es connecten totes les altres peces.</td><td></td></tr>
+        </table>
+
+        <div class="cz-codi">
+            <div class="etq">CODI DE LA PROVA 1<small>Les 6 lletres en l'ordre de les pistes. Escriviu-lo al terminal.</small></div>
+            <div class="caixes"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+    </section>
+</body>
+
+</html>

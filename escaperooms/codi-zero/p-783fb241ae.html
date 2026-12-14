@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ca">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Codi Zero · Prova 4 · Quant hi cap?</title>
+    <link rel="stylesheet" href="css/codi-zero.css">
+    <style>
+        .targetes {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 6px 0 10px;
+        }
+
+        .targetes span {
+            padding: 4px 14px;
+            border: 2px dashed var(--cz-blau);
+            border-radius: 6px;
+            font-family: var(--cz-mono);
+            font-weight: bold;
+            font-size: 13pt;
+        }
+
+        .escala {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 6px;
+            margin: 4px 0 4px;
+        }
+
+        .escala div {
+            width: 24mm;
+            border: 2px solid var(--cz-tinta);
+            border-bottom-width: 4px;
+            background: var(--cz-blau-clar);
+            font-size: 9pt;
+            color: var(--cz-suau);
+            text-align: center;
+            padding-top: 2px;
+        }
+
+        .problema {
+            display: grid;
+            grid-template-columns: 8mm 1fr 30mm;
+            gap: 6px;
+            align-items: center;
+            padding: 6px 0;
+            border-bottom: 1px solid var(--cz-vora);
+        }
+
+        .problema .lletra {
+            font-weight: bold;
+            color: var(--cz-blau);
+        }
+
+        .problema .resp {
+            height: 9mm;
+            border: 1.5px solid var(--cz-tinta);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body class="cz">
+    <nav class="cz-eines">
+        <a class="secundari" href="index.html">← Terminal</a>
+        <button type="button" onclick="window.print()">🖨️ Imprimir</button>
+    </nav>
+
+    <section class="full amb-codi" data-prova="4">
+        <header class="cz-cap">
+            <span class="logo">CODI_ZERO</span>
+            <span class="titol">Quant hi cap?</span>
+            <span class="num">PROVA 4/8</span>
+        </header>
+        <div class="cz-equip"><span>Equip:</span><span>Hora d'inici:</span></div>
+
+        <p class="cz-missio"><strong>&gt; ALERTA:</strong> per a salvar les fotos del viatge hem de copiar-les abans
+            que el virus les esborre. Però hem de saber si caben! Calculeu bé o les perdrem.</p>
+
+        <h2 class="cz">1. Ordeneu les unitats de més menuda a més gran</h2>
+        <div class="targetes"><span>GB</span><span>bit</span><span>TB</span><span>KB</span><span>byte</span><span>MB</span></div>
+        <div class="escala">
+            <div style="height:12mm">1</div>
+            <div style="height:17mm">2</div>
+            <div style="height:22mm">3</div>
+            <div style="height:27mm">4</div>
+            <div style="height:32mm">5</div>
+            <div style="height:37mm">6</div>
+        </div>
+
+        <table class="cz" style="font-size:10pt">
+            <tr><th colspan="5">Taula d'equivalències (per a fer-ho fàcil, en este escape room usem 1000)</th></tr>
+            <tr class="mono">
+                <td>1 byte = 8 bits</td><td>1 KB = 1000 bytes</td><td>1 MB = 1000 KB</td><td>1 GB = 1000 MB</td><td>1 TB = 1000 GB</td>
+            </tr>
+        </table>
+
+        <h2 class="cz">2. Quina unitat usaríeu?</h2>
+        <table class="cz">
+            <tr><td>Un missatge de WhatsApp de dues paraules</td><td style="width:30mm"></td></tr>
+            <tr><td>Una foto feta amb el mòbil</td><td></td></tr>
+            <tr><td>Tot l'espai d'un mòbil nou</td><td></td></tr>
+        </table>
+
+        <h2 class="cz">3. Calculeu <span class="cz-online">podeu usar la calculadora de l'ordinador</span></h2>
+        <div class="problema"><span class="lletra">a)</span><span>Quants <b>bits</b> té 1 byte?</span><span class="resp"></span></div>
+        <div class="problema"><span class="lletra">b)</span><span>Una cançó en MP3 ocupa <b>4 MB</b>. Quantes cançons caben en un llapis USB de <b>1 GB</b>?</span><span class="resp"></span></div>
+        <div class="problema"><span class="lletra">c)</span><span>Una pel·lícula ocupa <b>2 GB</b>. Quantes pel·lícules caben en un disc dur de <b>1 TB</b>?</span><span class="resp"></span></div>
+        <div class="problema"><span class="lletra">d)</span><span>Al mòbil de l'Aina li queden <b>10 GB</b> lliures. Cada foto del viatge ocupa <b>5 MB</b>. Quantes fotos hi cabran?</span><span class="resp"></span></div>
+
+        <p class="cz-sabies">💡 <b>Sabies que…?</b> En realitat els ordinadors compten de 1024 en 1024 (1 KB = 1024
+            bytes), perquè treballen en binari: 1024 = 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2.</p>
+
+        <div class="cz-codi">
+            <div class="etq">CODI DE LA PROVA 4<small>Sumeu les 4 respostes: a + b + c + d.</small></div>
+            <div class="caixes"><span></span><span></span><span></span><span></span></div>
+        </div>
+    </section>
+</body>
+
+</html>
