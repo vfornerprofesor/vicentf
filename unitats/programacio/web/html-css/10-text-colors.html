@@ -463,15 +463,21 @@
             </vf-list>
             <vf-text>*CSS.* Write these rules:</vf-text>
             <vf-list>
-                <li><vf-text>the whole page must have the background colour <code>#ff7f50</code> and the font Noto Sans from Google Fonts (with <code>sans-serif</code> as the backup font);</vf-text></li>
-                <li><vf-text>the box must have a <code>white</code> background, be <code>500px</code> wide, have <code>40px</code> of space above and below, be centred on the page, have <code>20px</code> of space inside, rounded corners of <code>6px</code> and the text centred;</vf-text></li>
+                <li><vf-text>the whole page must have the background colour <code>#ff7f50</code>, the font Noto Sans from Google Fonts (with <code>sans-serif</code> as the backup font), no margin, the text colour <code>#2c2c2c</code> and a line height of <code>1.5</code>;</vf-text></li>
+                <li><vf-text>the box must have a <code>white</code> background, be <code>500px</code> wide, have <code>32px</code> of space above and below, be centred on the page, have <code>28px</code> of space inside at the top and bottom and <code>24px</code> on the sides, rounded corners of <code>12px</code>, the text centred and the shadow <code>0 12px 30px rgba(0, 0, 0, 0.14)</code>;</vf-text></li>
+                <li><vf-text>the <code>&lt;h1&gt;</code> must have no margin except <code>4px</code> below, a size of <code>1.9rem</code> and <code>0.04em</code> of space between letters;</vf-text></li>
+                <li><vf-text>the <code>&lt;h2&gt;</code> must have no margin except <code>24px</code> below, a size of <code>1.05rem</code>, a weight of <code>600</code> and an opacity of <code>0.85</code>;</vf-text></li>
                 <li><vf-text>the two titles and all the labels must have the colour <code>#ff7f50</code>, and the two titles must be in capitals;</vf-text></li>
-                <li><vf-text>every label must take a whole line (the field goes under it);</vf-text></li>
-                <li><vf-text>the fields where you write (text, date, email, password and number) must be <code>300px</code> wide, with a solid border of <code>1px</code> in <code>#ff7f50</code> and rounded corners of <code>3px</code>;</vf-text></li>
-                <li><vf-text>when you click on a field to write in it, it must show a solid outline of <code>2px</code> in <code>#ff7f50</code>;</vf-text></li>
-                <li><vf-text>the button must be <code>300px</code> wide, with the background colour <code>#ff7f50</code>, <code>white</code> text, no border, a size of <code>1.2rem</code> and in capitals.</vf-text></li>
+                <li><vf-text>every label must take a whole line (the field goes under it), with <code>14px</code> of space above and <code>6px</code> below, a size of <code>0.9rem</code> and a weight of <code>600</code>;</vf-text></li>
+                <li><vf-text>the fields where you write (text, date, email, password and number) must take the whole width up to a maximum of <code>340px</code>, with a solid border of <code>1px</code> in <code>#ff7f50</code>, rounded corners of <code>8px</code>, <code>10px</code> of space inside at the top and bottom and <code>12px</code> on the sides, the same font as the page and a size of <code>0.95rem</code>;</vf-text></li>
+                <li><vf-text>the paragraphs must have <code>16px</code> of space above and below and a size of <code>0.95rem</code>;</vf-text></li>
+                <li><vf-text>the label inside a paragraph (“Gender:”) must stay in the same line, with a margin of <code>0 10px 0 4px</code>, a normal weight (<code>400</code>) and the colour <code>#2c2c2c</code>;</vf-text></li>
+                <li><vf-text>when you click on a field to write in it, it must show no outline, the border colour <code>#e5673b</code> and the shadow <code>0 0 0 3px rgba(255, 127, 80, 0.25)</code>;</vf-text></li>
+                <li><vf-text>the radio buttons and the checkbox must have the accent colour <code>#ff7f50</code> and the hand cursor (<code>pointer</code>);</vf-text></li>
+                <li><vf-text>the button must take the whole width up to a maximum of <code>340px</code>, with the background colour <code>#ff7f50</code>, <code>white</code> text, no border, a size of <code>1.2rem</code>, in capitals, <code>12px</code> of space above, <code>12px</code> of space inside at the top and bottom and <code>18px</code> on the sides, rounded corners of <code>8px</code>, a weight of <code>700</code>, <code>0.04em</code> of space between letters and the hand cursor;</vf-text></li>
+                <li><vf-text>when the mouse is over the button, its background must change to <code>#e5673b</code>.</vf-text></li>
             </vf-list>
-            <vf-text>To choose only some types of <code>&lt;input&gt;</code> you need attribute selectors: look for them in Advanced selectors.</vf-text>
+            <vf-text>To choose only some types of <code>&lt;input&gt;</code> you need attribute selectors: look for them in Advanced selectors. Some properties (<code>box-shadow</code>, <code>max-width</code>, <code>opacity</code>, <code>accent-color</code>, <code>cursor</code>) are explained later or are new: look them up or copy the values as they are.</vf-text>
         </vf-content>
 
         <vf-hr></vf-hr>
